@@ -1,0 +1,13 @@
+[UEOT-2D3D-CAE-Z3-R3] Z3 Version: 5.5.0
+[UEOT-2D3D-CAE-Z3-R3] Fault Inject: True
+  - Joint Consistency + Pump Witness: sat (expected sat) -> PASS
+  - V-01: unsat (expected unsat) -> PASS | core=['EXT-01', 'VIOLATION_V-01']
+  - V-02: unsat (expected unsat) -> PASS | core=['EXT-03', 'VIOLATION_V-02']
+  - V-03: unsat (expected unsat) -> PASS | core=['AX-07', 'AX-12', 'VIOLATION_V-03']
+  - V-04: sat (expected unsat) -> FAIL | core=[]
+  - V-05: unsat (expected unsat) -> PASS | core=['AX-09', 'VIOLATION_V-05']
+  - V-06: unsat (expected unsat) -> PASS | core=['EXT-06', 'VIOLATION_V-06']
+  - V-07: unsat (expected unsat) -> PASS | core=['EXT-07', 'VIOLATION_V-07']
+  - V-08: unsat (expected unsat) -> PASS | core=['EXT-02', 'VIOLATION_V-08']
+  - V-09: unsat (expected unsat) -> PASS | core=['EXT-07', 'VIOLATION_V-09']
+[UEOT-2D3D-CAE-Z3-R3] VERIFICATION FAILED (expected under --fault-inject). Exiting with code 1.

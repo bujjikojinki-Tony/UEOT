@@ -1,0 +1,11 @@
+  - T-R3-01: [PASS] R2-H1(R2-A07) GranularityMapping 不可变冻结与防覆盖 mid
+  - T-R3-02: [PASS] R2-H2(R2-C10) GranularityMapping 禁止改 cfg/src/dst 劫持另一配置
+  - T-R3-03: [PASS] R2-H3(R2-B04) QualifiedAssertion 不可变冻结、深拷贝与受控 supersede
+  - T-R3-04: [PASS] R2-H4(R2-B08) & R2-M4(R2-B07) Actor 不可变冻结与禁止同 ID 覆盖注册
+  - T-R3-05: [PASS] R2-M1(R2-A02) check_2d3d_cae_consistency 非法 key_params fail-closed BLOCK_SET
+  - T-R3-06: [PASS] R2-M2(R2-B01) & R2-M5(R2-B10) 移除 allow_calculated 后门与只读属性视图封装
+  - T-R3-07: [PASS] R2-M3(R2-B02) 移除模块级 _INTERNAL_STATUS_TOKEN 防伪造 PROMOTED
+  - T-R3-08: [PASS] R2-M6(R2-C04) & R2-M7(R2-C05) 快照 payload 与历史回放深拷贝隔离
+  - T-R3-09: [PASS] D-M11(R3) Z3 EXT-07 成员与 1:1/1:N/N:1 基数约束 + V-09 unsat + 7/7 消融
+[R3-IMMUTABILITY] JSON written to: r3_immutability_results.json
+[R3-IMMUTABILITY] Overall: R3_IMMUTABILITY_ALL_PASSED_PENDING_SUNNY_R3_RETEST (9/9)

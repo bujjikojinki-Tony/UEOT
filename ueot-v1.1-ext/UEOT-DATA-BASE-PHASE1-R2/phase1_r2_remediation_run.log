@@ -1,0 +1,7 @@
+[PASS] T-R2-H1a: P1-H1: Direct UPDATE/INSERT/DELETE on business tables detected as INVALID
+[PASS] T-R2-H1b: P1-H1: Audit tail DELETE, wipe & external checkpoint joint-rollback detection
+[PASS] T-R2-M1: P1-M1: Well-formed empty DEXPI/STEP files fail-closed with ValueError
+[PASS] T-R2-M2: P1-M2: occupies cross-layer check (t_valid=None) traverses ALL active links
+[PASS] T-R2-M3: P1-M3: promote_cae_output single-transaction atomicity (PROMOTED & NCR)
+[PASS] T-R2-L1: P1-L1: HTTP API malformed/non-object JSON returns 400 + checkpoint endpoints
+SUMMARY: 6/6 PASS (evidence_tag=SYNTHETIC_OPEN_FORMAT_SAMPLE_ONLY)

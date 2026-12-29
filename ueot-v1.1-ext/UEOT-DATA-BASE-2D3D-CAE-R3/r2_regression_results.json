@@ -1,0 +1,109 @@
+{
+  "document_id": "UEOT-DATA-BASE-2D3D-CAE-R2-REGRESSION-ON-R3-20261216",
+  "timestamp_utc": "2026-12-16T10:06:30.927081+00:00",
+  "redlines": {
+    "UEOT-V1.0": "READ_ONLY",
+    "Extension_Status": "UEOT-V1.1-EXT_CANDIDATE_ONLY",
+    "Revision": "R3_IMMUTABILITY_HARDENING_PENDING_INDEPENDENT_RETEST",
+    "Evidence_Tag": "SYNTHETIC_PROTOTYPE_MATCH_ONLY",
+    "theory_PASS": 0,
+    "Baseline_Update": "NO_GO",
+    "MAJOR_REVISION": "YES",
+    "Industrial_Validation": "NOT_RUN",
+    "Global_Originality_Claim": "NOT_CLAIMED",
+    "CL-010a": "UNPROVEN",
+    "CL-010b": "UNPROVEN"
+  },
+  "total_tests": 7,
+  "passed_tests": 7,
+  "overall_status": "R2_REGRESSION_ALL_PASSED_PENDING_SUNNY_R3_RETEST",
+  "tests": [
+    {
+      "id": "T-R2-01",
+      "title": "D-H1(A-05) & D-M2(A-08) invariant_params 强制并入防缩小/空参数绕过",
+      "passed": true,
+      "detail": {
+        "subset_result": "CROSS_REP_MISMATCH",
+        "empty_with_map": "CROSS_REP_MISMATCH",
+        "empty_no_map": "EMPTY_KEY_PARAMS"
+      }
+    },
+    {
+      "id": "T-R2-02",
+      "title": "D-M3(A-09) & D-L1(A-12) 空/不存在 UEO 与空表示集 fail-closed",
+      "passed": true,
+      "detail": {
+        "unknown_ueo": "INVALID_OR_UNKNOWN_UEO",
+        "empty_ueo": "INVALID_OR_UNKNOWN_UEO",
+        "empty_reps": "EMPTY_REPRESENTATION_SET"
+      }
+    },
+    {
+      "id": "T-R2-03",
+      "title": "D-H2(A-06) & D-M1(A-02) & D-L3(A-11) GranMap 结构校验与显式 1:1 映射",
+      "passed": true,
+      "detail": {
+        "no_map_1to1": "UNCOVERED_GRANULARITY_DIFF",
+        "rejected_empty_dst": true,
+        "rejected_ghost": true,
+        "rejected_cross_ueo": true,
+        "explicit_1to1_ok": "VALID_EXPLICIT_1_TO_1_MAP"
+      }
+    },
+    {
+      "id": "T-R2-04",
+      "title": "D-H3(B-05) CAE 跨对象证据重放阻断",
+      "passed": true,
+      "detail": {
+        "promoted": false,
+        "failed_gates": [
+          "I_identity"
+        ]
+      }
+    },
+    {
+      "id": "T-R2-05",
+      "title": "D-H4(B-06) & D-M6/7/8/10 & D-L2 Calculated 独占通道、空白串、状态机与注册人类签核",
+      "passed": true,
+      "detail": {
+        "blocked_direct_calc": true,
+        "blocked_forged_init": true,
+        "blocked_status_mutate": true,
+        "whitespace_failed_gates": [
+          "E_evidence_closure"
+        ],
+        "bot_spoof_failed_gates": [
+          "A_human_authority"
+        ],
+        "late_record_failed_gates": [
+          "T_bitemporal"
+        ]
+      }
+    },
+    {
+      "id": "T-R2-06",
+      "title": "D-H5(C-05) & D-M5(B-02) & D-M9(C-08) 重叠断言冲突吸收、追加式快照与双时态前瞻边界",
+      "passed": true,
+      "detail": {
+        "overlap_blocked": true,
+        "block_set_count": 1,
+        "snapshot_history_len": 2,
+        "old_snapshot_status": "SUPERSEDED",
+        "default_prospective_hits": 0,
+        "explicit_prospective_hits": 1
+      }
+    },
+    {
+      "id": "T-R2-07",
+      "title": "D-M11..D-M15 Z3 5.5.0 对齐、GranMap(EXT-07)、跨对象(EXT-02)消融与故障注入",
+      "passed": true,
+      "detail": {
+        "z3_version": "5.5.0",
+        "violations_passed": "9/9",
+        "ablation_passed": "7/7",
+        "fault_inject_v04": "sat",
+        "fault_inject_v03": "unsat"
+      }
+    }
+  ]
+}

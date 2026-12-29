@@ -1,0 +1,294 @@
+{
+  "document_id": "UEOT-DATA-BASE-2D3D-CAE-PROTOTYPE-R3-20261216",
+  "timestamp_utc": "2026-12-16T10:06:26.079002+00:00",
+  "fault_inject_mode": false,
+  "redlines": {
+    "UEOT-V1.0": "READ_ONLY",
+    "Extension_Status": "UEOT-V1.1-EXT_CANDIDATE_ONLY",
+    "Revision": "R3_IMMUTABILITY_HARDENING_PENDING_INDEPENDENT_RETEST",
+    "Evidence_Tag": "SYNTHETIC_PROTOTYPE_MATCH_ONLY",
+    "theory_PASS": 0,
+    "Baseline_Update": "NO_GO",
+    "MAJOR_REVISION": "YES",
+    "Industrial_Validation": "NOT_RUN",
+    "Global_Originality_Claim": "NOT_CLAIMED",
+    "CL-010a": "UNPROVEN",
+    "CL-010b": "UNPROVEN"
+  },
+  "total_scenarios": 6,
+  "passed_scenarios": 6,
+  "overall_status": "SYNTHETIC_PROTOTYPE_ALL_6_SCENARIOS_MATCHED",
+  "scenarios": {
+    "SC-01": {
+      "title": "合法多粒度映射(1:4聚合+4:1集总)零误报",
+      "expected": "CONSISTENT",
+      "actual": {
+        "status": "CONSISTENT",
+        "reason": "VALID_GRANULARITY_ABSTRACTION",
+        "ueo_id": "UEO_SSC_001",
+        "cfg": "CFG_BL_03",
+        "rep_counts": {
+          "REP_CAE_MODEL": 1,
+          "REP_3D_GEOMETRY": 4,
+          "REP_2D_TOPOLOGY": 1
+        },
+        "effective_params": [
+          "rated_flow",
+          "dn"
+        ],
+        "approved_maps": [
+          "GM_2D_TO_3D_BL03",
+          "GM_3D_TO_CAE_BL03"
+        ],
+        "conflicts": []
+      },
+      "passed": true
+    },
+    "SC-02": {
+      "title": "2D/3D关键参数失配(510 vs 500)进入BLOCK_SET阻断",
+      "expected": "BLOCK_SET",
+      "actual": {
+        "status": "BLOCK_SET",
+        "reason": "CROSS_REP_MISMATCH",
+        "ueo_id": "UEO_SSC_001",
+        "cfg": "CFG_BL_04",
+        "rep_counts": {
+          "REP_3D_GEOMETRY": 1,
+          "REP_2D_TOPOLOGY": 1
+        },
+        "effective_params": [
+          "rated_flow",
+          "dn"
+        ],
+        "uncovered_reps": [],
+        "conflicts": [
+          {
+            "param": "rated_flow",
+            "values_by_class": {
+              "REP_2D_TOPOLOGY": [
+                510
+              ],
+              "REP_3D_GEOMETRY": [
+                500
+              ]
+            }
+          }
+        ]
+      },
+      "passed": true
+    },
+    "SC-03": {
+      "title": "CAE未签核ToolOutput被AX-12人类权威门控严格拒绝",
+      "expected": "REJECT(A_human_authority)",
+      "actual": {
+        "promoted": false,
+        "decision": "REJECT",
+        "kleene_verdict": "F",
+        "failed_gates": [
+          "A_human_authority"
+        ],
+        "gates": {
+          "I_identity": "T",
+          "M_semantic_match": "T",
+          "C_context_cfg": "T",
+          "B_baseline_snapshot": "T",
+          "T_bitemporal": "T",
+          "E_evidence_closure": "T",
+          "A_human_authority": "F",
+          "P_policy_margin": "T"
+        },
+        "ax08_gate_mapping": {
+          "I_identity": {
+            "ax08_gate": "g1_applicability (subject & rep anchor binding)",
+            "layer_note": "原型对象/表示锚定校验（含 D-H3 防跨对象重放），对应 AX-03/EXT-02 及 g1 前置适用性"
+          },
+          "M_semantic_match": {
+            "ax08_gate": "g5_governance / g8_disposition_compat",
+            "layer_note": "原型属性与量纲语义完整性校验，对应治理模式与处置语义相容"
+          },
+          "C_context_cfg": {
+            "ax08_gate": "g1_applicability (configuration context)",
+            "layer_note": "原型目标配置基线匹配校验"
+          },
+          "B_baseline_snapshot": {
+            "ax08_gate": "g6_config_consistency",
+            "layer_note": "原型 CAE 输入快照哈希锁校验，对应 EXT-04/EXT-05 与配置一致性门控 g6"
+          },
+          "T_bitemporal": {
+            "ax08_gate": "g1_applicability (bitemporal validity)",
+            "layer_note": "原型双时态半开区间与记录边界校验（AX-06）"
+          },
+          "E_evidence_closure": {
+            "ax08_gate": "g2_evidence",
+            "layer_note": "原型求解收敛/版本/网格/边界证据闭包校验"
+          },
+          "A_human_authority": {
+            "ax08_gate": "g3_authority",
+            "layer_note": "原型注册人类治理权威签核校验（AX-12 / EXT-05）"
+          },
+          "P_policy_margin": {
+            "ax08_gate": "g4_assurance / g7_no_blocking_conflict",
+            "layer_note": "原型工程安全裕量与无阻断冲突校核"
+          }
+        },
+        "pkg_status": "RAW_TOOL_OUTPUT"
+      },
+      "passed": true
+    },
+    "SC-04": {
+      "title": "CAE过期输入快照(BL-03->BL-04)被拒且旧断言SUPERSEDED保留历史可查",
+      "expected": "REJECT(B_baseline_snapshot) + STALE_INPUT + HISTORICAL_REPLAY_OK",
+      "actual": {
+        "gate_result": {
+          "promoted": false,
+          "decision": "REJECT",
+          "kleene_verdict": "F",
+          "failed_gates": [
+            "C_context_cfg",
+            "B_baseline_snapshot",
+            "E_evidence_closure"
+          ],
+          "gates": {
+            "I_identity": "T",
+            "M_semantic_match": "T",
+            "C_context_cfg": "F",
+            "B_baseline_snapshot": "F",
+            "T_bitemporal": "T",
+            "E_evidence_closure": "F",
+            "A_human_authority": "T",
+            "P_policy_margin": "T"
+          },
+          "ax08_gate_mapping": {
+            "I_identity": {
+              "ax08_gate": "g1_applicability (subject & rep anchor binding)",
+              "layer_note": "原型对象/表示锚定校验（含 D-H3 防跨对象重放），对应 AX-03/EXT-02 及 g1 前置适用性"
+            },
+            "M_semantic_match": {
+              "ax08_gate": "g5_governance / g8_disposition_compat",
+              "layer_note": "原型属性与量纲语义完整性校验，对应治理模式与处置语义相容"
+            },
+            "C_context_cfg": {
+              "ax08_gate": "g1_applicability (configuration context)",
+              "layer_note": "原型目标配置基线匹配校验"
+            },
+            "B_baseline_snapshot": {
+              "ax08_gate": "g6_config_consistency",
+              "layer_note": "原型 CAE 输入快照哈希锁校验，对应 EXT-04/EXT-05 与配置一致性门控 g6"
+            },
+            "T_bitemporal": {
+              "ax08_gate": "g1_applicability (bitemporal validity)",
+              "layer_note": "原型双时态半开区间与记录边界校验（AX-06）"
+            },
+            "E_evidence_closure": {
+              "ax08_gate": "g2_evidence",
+              "layer_note": "原型求解收敛/版本/网格/边界证据闭包校验"
+            },
+            "A_human_authority": {
+              "ax08_gate": "g3_authority",
+              "layer_note": "原型注册人类治理权威签核校验（AX-12 / EXT-05）"
+            },
+            "P_policy_margin": {
+              "ax08_gate": "g4_assurance / g7_no_blocking_conflict",
+              "layer_note": "原型工程安全裕量与无阻断冲突校核"
+            }
+          },
+          "pkg_status": "STALE_INPUT"
+        },
+        "old_assertion_state": {
+          "aid": "ASN_CAE_BL03_CALC",
+          "status": "SUPERSEDED",
+          "deleted": false,
+          "is_false": false,
+          "historically_queryable": true
+        },
+        "historical_replay_count": 1
+      },
+      "passed": true
+    },
+    "SC-05": {
+      "title": "BL-04锁定快照重算+人类签核合法升格为Calculated断言(8路全T)",
+      "expected": "PROMOTED(8-way T)",
+      "actual": {
+        "promoted": true,
+        "decision": "SUPPORTED_AND_AUTHORIZED_CALCULATED_ASSERTION",
+        "kleene_verdict": "T",
+        "failed_gates": [],
+        "gates": {
+          "I_identity": "T",
+          "M_semantic_match": "T",
+          "C_context_cfg": "T",
+          "B_baseline_snapshot": "T",
+          "T_bitemporal": "T",
+          "E_evidence_closure": "T",
+          "A_human_authority": "T",
+          "P_policy_margin": "T"
+        },
+        "ax08_gate_mapping": {
+          "I_identity": {
+            "ax08_gate": "g1_applicability (subject & rep anchor binding)",
+            "layer_note": "原型对象/表示锚定校验（含 D-H3 防跨对象重放），对应 AX-03/EXT-02 及 g1 前置适用性"
+          },
+          "M_semantic_match": {
+            "ax08_gate": "g5_governance / g8_disposition_compat",
+            "layer_note": "原型属性与量纲语义完整性校验，对应治理模式与处置语义相容"
+          },
+          "C_context_cfg": {
+            "ax08_gate": "g1_applicability (configuration context)",
+            "layer_note": "原型目标配置基线匹配校验"
+          },
+          "B_baseline_snapshot": {
+            "ax08_gate": "g6_config_consistency",
+            "layer_note": "原型 CAE 输入快照哈希锁校验，对应 EXT-04/EXT-05 与配置一致性门控 g6"
+          },
+          "T_bitemporal": {
+            "ax08_gate": "g1_applicability (bitemporal validity)",
+            "layer_note": "原型双时态半开区间与记录边界校验（AX-06）"
+          },
+          "E_evidence_closure": {
+            "ax08_gate": "g2_evidence",
+            "layer_note": "原型求解收敛/版本/网格/边界证据闭包校验"
+          },
+          "A_human_authority": {
+            "ax08_gate": "g3_authority",
+            "layer_note": "原型注册人类治理权威签核校验（AX-12 / EXT-05）"
+          },
+          "P_policy_margin": {
+            "ax08_gate": "g4_assurance / g7_no_blocking_conflict",
+            "layer_note": "原型工程安全裕量与无阻断冲突校核"
+          }
+        },
+        "aid": "ASN_CAE_BL04_CALC",
+        "pkg_status": "PROMOTED"
+      },
+      "passed": true
+    },
+    "SC-06": {
+      "title": "跨2D->3D->CAE菱形并行变更传播(DIS-L1-001)保活下游重算且双账本零污染",
+      "expected": "NODE_CAE_STRESS_CHECK in P_sigma + historical_ledger_untouched",
+      "actual": {
+        "propagation": {
+          "start_node": "NODE_2D_PID_CHANGE",
+          "R_sigma_reachable": [
+            "NODE_3D_GEOM_ENVELOPE",
+            "NODE_CAE_STRESS_CHECK",
+            "NODE_PROC_BOUNDARY"
+          ],
+          "P_sigma_potential_impact": [
+            "NODE_3D_GEOM_ENVELOPE",
+            "NODE_CAE_STRESS_CHECK",
+            "NODE_PROC_BOUNDARY"
+          ],
+          "stopped_edges": [
+            "E2_3D_ENV_TO_CAE"
+          ],
+          "subset_invariant_P_subseteq_R": true
+        },
+        "historical_ledger_hash_before": "ac1062a494268962ac3f22f35a36c85784c68e046e9439a0f112f3b39fca24d8",
+        "historical_ledger_hash_after": "ac1062a494268962ac3f22f35a36c85784c68e046e9439a0f112f3b39fca24d8",
+        "historical_ledger_untouched": true,
+        "recalc_ledger_entries": 3
+      },
+      "passed": true
+    }
+  }
+}

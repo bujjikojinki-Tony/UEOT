@@ -1,0 +1,160 @@
+{
+  "validator": "validate_pilot_package.py",
+  "validator_version": "Route-C-R3",
+  "mode": "full_validation",
+  "validated_at_utc": "2026-12-17T02:18:33Z",
+  "overall_status": "PASS",
+  "redlines_enforced": {
+    "UEOT-V1.0": "READ_ONLY",
+    "Baseline_Update": "NO_GO",
+    "Verdict": "MAJOR_REVISION / NO_GO",
+    "theory_PASS": 0,
+    "Industrial_Validation": "NOT_RUN",
+    "CL-010a": "UNPROVEN",
+    "CL-010b": "UNPROVEN",
+    "global_originality_claim": "NOT_CLAIMED",
+    "template_status": "PRE_PILOT_TEMPLATE_NOT_RUN",
+    "execution_mode": "SYNTHETIC_DRY_RUN_ONLY"
+  },
+  "checks": {
+    "template_integrity": {
+      "passed": true,
+      "dimension_count": 7,
+      "iso_checklist_count": 6,
+      "errors": []
+    },
+    "redlines_and_dossier": {
+      "passed": true,
+      "checked_documents": [
+        "UEOT_V1_1_EXT_CANDIDATE_DOSSIER.md",
+        "PILOT_PROTOCOL_SSC_CHANGE.md",
+        "EXPERT_REVIEW_RUBRIC.md",
+        "REMEDIATION_ROUTE_C_R3_NOTES.md"
+      ],
+      "errors": []
+    },
+    "archived_dry_run_consistency": {
+      "passed": true,
+      "summary": {
+        "execution_mode": "SYNTHETIC_DRY_RUN_ONLY",
+        "all_dry_run_checks_passed": true,
+        "pipeline_checks_passed": 12,
+        "pipeline_checks_total": 12,
+        "historical_ledger_count": 1,
+        "json_head_seq": 33,
+        "json_head_hash": "24da99b82a37f8b722efab444fc122b13b830e61ea8a824907ee08b108ecea2e",
+        "log_head_seq": 33,
+        "log_head_hash": "24da99b82a37f8b722efab444fc122b13b830e61ea8a824907ee08b108ecea2e",
+        "log_json_head_match": true
+      },
+      "errors": []
+    },
+    "fresh_synthetic_dry_run": {
+      "passed": true,
+      "exit_code": 0,
+      "stdout": "[SYNTHETIC_DRY_RUN_ONLY] Pilot pipeline checks: 12/12 PASSED\nP-07 supersede historical_ledger=1 preserves_history=True\nAudit checkpoint: seq=33 head_hash=7667f5591de4f6064adc1b204b9625613e49ba6bcbb62488833ca06d5139d32f\nReport written to: /var/folders/98/xt5mwss958j8dk5h96_6j3cw0000gn/T/ueot_validate_fresh_dryrun_dj_t7ie4/fresh_dry_run_report.json",
+      "stderr": "",
+      "report_summary": {
+        "execution_mode": "SYNTHETIC_DRY_RUN_ONLY",
+        "all_dry_run_checks_passed": true,
+        "pipeline_checks_passed": 12,
+        "pipeline_checks_total": 12,
+        "historical_ledger_count": 1,
+        "json_head_seq": 33,
+        "json_head_hash": "7667f5591de4f6064adc1b204b9625613e49ba6bcbb62488833ca06d5139d32f",
+        "log_head_seq": 33,
+        "log_head_hash": "7667f5591de4f6064adc1b204b9625613e49ba6bcbb62488833ca06d5139d32f",
+        "log_json_head_match": true
+      },
+      "errors": []
+    },
+    "upstream_9_dirs_zero_diff": {
+      "passed": true,
+      "checked_upstream_dirs": 9,
+      "local_bytecode_artifacts": [],
+      "directories": [
+        {
+          "directory": "UEOT-DATA-BASE-2D3D-CAE",
+          "expected_file_count": 9,
+          "verified_ok_count": 9,
+          "expected_manifest_sha256": "1da30d54b22c3c064fe994e1c01d42b66dce94d8147e0baa9a06ffd817b69b13",
+          "actual_manifest_sha256": "1da30d54b22c3c064fe994e1c01d42b66dce94d8147e0baa9a06ffd817b69b13",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "directory": "UEOT-DATA-BASE-2D3D-CAE-R2",
+          "expected_file_count": 13,
+          "verified_ok_count": 13,
+          "expected_manifest_sha256": "605e41e13072fe41890fe5f916bf3a3b5b8b1c4be9c67649eb18ccc150c7e027",
+          "actual_manifest_sha256": "605e41e13072fe41890fe5f916bf3a3b5b8b1c4be9c67649eb18ccc150c7e027",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "directory": "UEOT-DATA-BASE-2D3D-CAE-R3",
+          "expected_file_count": 16,
+          "verified_ok_count": 16,
+          "expected_manifest_sha256": "23c094271bdc85e16eb8b8e17be56cac0671fdd3489b55e2e2a325c6b8068a6a",
+          "actual_manifest_sha256": "23c094271bdc85e16eb8b8e17be56cac0671fdd3489b55e2e2a325c6b8068a6a",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "directory": "UEOT-DATA-BASE-PHASE1",
+          "expected_file_count": 20,
+          "verified_ok_count": 20,
+          "expected_manifest_sha256": "0b4045fb958a6ff9e346db490b7f9a0beb71231e04ca271576ad20f1e319a1fa",
+          "actual_manifest_sha256": "0b4045fb958a6ff9e346db490b7f9a0beb71231e04ca271576ad20f1e319a1fa",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "directory": "UEOT-DATA-BASE-PHASE1-R2",
+          "expected_file_count": 24,
+          "verified_ok_count": 24,
+          "expected_manifest_sha256": "51e451523e6a0de23b2a2269d3006dca3ff7b638c9674992aa9b75754d4931ae",
+          "actual_manifest_sha256": "51e451523e6a0de23b2a2269d3006dca3ff7b638c9674992aa9b75754d4931ae",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "directory": "UEOT-LEAN4-FORMALIZATION",
+          "expected_file_count": 14,
+          "verified_ok_count": 14,
+          "expected_manifest_sha256": "d7e2e09d9aa9a6c8ba39b360636e1d1fc1ad3eb26e5180722b57ae1e1dbb973e",
+          "actual_manifest_sha256": "d7e2e09d9aa9a6c8ba39b360636e1d1fc1ad3eb26e5180722b57ae1e1dbb973e",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "directory": "UEOT-LEAN4-FORMALIZATION-R2",
+          "expected_file_count": 15,
+          "verified_ok_count": 15,
+          "expected_manifest_sha256": "b57a42ed885dc9fdbd973b0f6d4ec7aabd9ef08ad09078ee87931a5588f35859",
+          "actual_manifest_sha256": "b57a42ed885dc9fdbd973b0f6d4ec7aabd9ef08ad09078ee87931a5588f35859",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "directory": "UEOT-PILOT-AND-SYNTHESIS",
+          "expected_file_count": 10,
+          "verified_ok_count": 10,
+          "expected_manifest_sha256": "57a4ed51c18b7b2542acfb83a2b66336858e1c723458c4830695a578dc811e65",
+          "actual_manifest_sha256": "57a4ed51c18b7b2542acfb83a2b66336858e1c723458c4830695a578dc811e65",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "directory": "UEOT-PILOT-AND-SYNTHESIS-R2",
+          "expected_file_count": 13,
+          "verified_ok_count": 13,
+          "expected_manifest_sha256": "4b0f78edf1fb645bcd10c3d23fb2b11ef5657b3e14a9c1bc6ccaa08ac277a8cc",
+          "actual_manifest_sha256": "4b0f78edf1fb645bcd10c3d23fb2b11ef5657b3e14a9c1bc6ccaa08ac277a8cc",
+          "passed": true,
+          "errors": []
+        }
+      ]
+    }
+  }
+}

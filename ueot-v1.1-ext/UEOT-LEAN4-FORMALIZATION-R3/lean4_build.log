@@ -1,0 +1,43 @@
+# UEOT-LEAN4-FORMALIZATION-R3 Build Log
+# lean: Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+# lake: Lake version 5.0.0-src+8ace68f (Lean version 4.37.0)
+✔ [3/17] Built UEOT.Propagation (1.5s)
+✔ [5/17] Built UEOT.Core (1.6s)
+✔ [7/17] Built UEOT.GranMap (241ms)
+✔ [9/17] Built UEOT.Promotion (430ms)
+✔ [11/17] Built UEOT.Witness (285ms)
+ℹ [13/17] Built UEOT.AxiomAudit (129ms)
+info: UEOT/AxiomAudit.lean:17:0: 'UEOT.thm_ext01_rep_class_disjoint' does not depend on any axioms
+info: UEOT/AxiomAudit.lean:18:0: 'UEOT.thm_ext01_representation_record_disjoint' does not depend on any axioms
+info: UEOT/AxiomAudit.lean:19:0: 'UEOT.thm_ext02_no_cross_object_replay' does not depend on any axioms
+info: UEOT/AxiomAudit.lean:20:0: 'UEOT.thm_ext02_promoted_subject_matches_package' does not depend on any axioms
+info: UEOT/AxiomAudit.lean:23:0: 'UEOT.thm_ext07_cardinality_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UEOT/AxiomAudit.lean:24:0: 'UEOT.thm_l4l4_granmap_requires_human_authority' does not depend on any axioms
+info: UEOT/AxiomAudit.lean:25:0: 'UEOT.thm_ext03_mismatch_forces_block' does not depend on any axioms
+info: UEOT/AxiomAudit.lean:26:0: 'UEOT.thm_l4l2_missing_param_blocks' does not depend on any axioms
+info: UEOT/AxiomAudit.lean:29:0: 'UEOT.Kleene3.thm_kleene_and_comm' depends on axioms: [propext, Classical.choice]
+info: UEOT/AxiomAudit.lean:30:0: 'UEOT.Kleene3.thm_kleene_and_assoc' depends on axioms: [propext, Classical.choice]
+info: UEOT/AxiomAudit.lean:31:0: 'UEOT.Kleene3.thm_kleene_and_false_dom_left' depends on axioms: [propext, Classical.choice]
+info: UEOT/AxiomAudit.lean:32:0: 'UEOT.Kleene3.thm_kleene_and_false_dom_right' depends on axioms: [propext, Classical.choice]
+info: UEOT/AxiomAudit.lean:33:0: 'UEOT.Kleene3.thm_kleene_and_eq_T_iff' depends on axioms: [propext, Classical.choice]
+info: UEOT/AxiomAudit.lean:34:0: 'UEOT.Kleene3.thm_kleene_list_eq_T_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UEOT/AxiomAudit.lean:35:0: 'UEOT.Kleene3.thm_kleene_list_unknown_not_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UEOT/AxiomAudit.lean:36:0: 'UEOT.thm_l4l1_empty_gates_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UEOT/AxiomAudit.lean:37:0: 'UEOT.thm_ext05_promotion_requires_human_and_fresh_snapshot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UEOT/AxiomAudit.lean:38:0: 'UEOT.thm_dl4_margin_fail_blocks_calculated' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UEOT/AxiomAudit.lean:39:0: 'UEOT.thm_dl5_unknown_gate_blocks_promotion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UEOT/AxiomAudit.lean:40:0: 'UEOT.thm_bitemporal_no_lookahead' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UEOT/AxiomAudit.lean:41:0: 'UEOT.thm_active_non_overlap' does not depend on any axioms
+info: UEOT/AxiomAudit.lean:42:0: 'UEOT.thm_l4r2l1_deleted_not_queryable' does not depend on any axioms
+info: UEOT/AxiomAudit.lean:43:0: 'UEOT.thm_ax09_supersede_preserves_history' depends on axioms: [propext, Quot.sound]
+info: UEOT/AxiomAudit.lean:44:0: 'UEOT.thm_v05_no_historical_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UEOT/AxiomAudit.lean:47:0: 'UEOT.thm_confirmed_subset_potential' does not depend on any axioms
+info: UEOT/AxiomAudit.lean:48:0: 'UEOT.thm_potential_subset_reachable' does not depend on any axioms
+info: UEOT/AxiomAudit.lean:49:0: 'UEOT.thm_parallel_bypass_preserved' depends on axioms: [propext]
+info: UEOT/AxiomAudit.lean:50:0: 'UEOT.thm_parallel_bypass_preserved_edge' depends on axioms: [propext]
+info: UEOT/AxiomAudit.lean:51:0: 'UEOT.thm_cut_set_blocks_impact' depends on axioms: [propext]
+info: UEOT/AxiomAudit.lean:52:0: 'UEOT.thm_stop_endpoint_blocks_propagation' depends on axioms: [propext]
+info: UEOT/AxiomAudit.lean:53:0: 'UEOT.thm_stopped_edge_blocks_propagation' depends on axioms: [propext]
+info: UEOT/AxiomAudit.lean:56:0: 'UEOT.thm_model_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [15/17] Built UEOT (138ms)
+Build completed successfully (17 jobs).

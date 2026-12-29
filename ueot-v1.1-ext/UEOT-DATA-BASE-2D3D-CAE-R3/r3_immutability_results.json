@@ -1,0 +1,139 @@
+{
+  "document_id": "UEOT-DATA-BASE-2D3D-CAE-R3-IMMUTABILITY-20261216",
+  "timestamp_utc": "2026-12-16T10:06:32.428982+00:00",
+  "redlines": {
+    "UEOT-V1.0": "READ_ONLY",
+    "Extension_Status": "UEOT-V1.1-EXT_CANDIDATE_ONLY",
+    "Revision": "R3_IMMUTABILITY_HARDENING_PENDING_INDEPENDENT_RETEST",
+    "Evidence_Tag": "SYNTHETIC_PROTOTYPE_MATCH_ONLY",
+    "theory_PASS": 0,
+    "Baseline_Update": "NO_GO",
+    "MAJOR_REVISION": "YES",
+    "Industrial_Validation": "NOT_RUN",
+    "Global_Originality_Claim": "NOT_CLAIMED",
+    "CL-010a": "UNPROVEN",
+    "CL-010b": "UNPROVEN"
+  },
+  "total_tests": 9,
+  "passed_tests": 9,
+  "overall_status": "R3_IMMUTABILITY_ALL_PASSED_PENDING_SUNNY_R3_RETEST",
+  "tests": [
+    {
+      "id": "T-R3-01",
+      "title": "R2-H1(R2-A07) GranularityMapping 不可变冻结与防覆盖 mid",
+      "passed": true,
+      "detail": {
+        "flip_blocked": true,
+        "overwrite_blocked": true,
+        "consistency_after_attack": "UNCOVERED_GRANULARITY_DIFF"
+      }
+    },
+    {
+      "id": "T-R3-02",
+      "title": "R2-H2(R2-C10) GranularityMapping 禁止改 cfg/src/dst 劫持另一配置",
+      "passed": true,
+      "detail": {
+        "blocked_fields": [
+          "cfg",
+          "src_reps",
+          "dst_reps"
+        ],
+        "cfg_b_status": "UNCOVERED_GRANULARITY_DIFF"
+      }
+    },
+    {
+      "id": "T-R3-03",
+      "title": "R2-H3(R2-B04) QualifiedAssertion 不可变冻结、深拷贝与受控 supersede",
+      "passed": true,
+      "detail": {
+        "role_mutate_blocked": true,
+        "prov_mutate_blocked": true,
+        "replay_isolated": true,
+        "supersede_replaced_immutable": true
+      }
+    },
+    {
+      "id": "T-R3-04",
+      "title": "R2-H4(R2-B08) & R2-M4(R2-B07) Actor 不可变冻结与禁止同 ID 覆盖注册",
+      "passed": true,
+      "detail": {
+        "actor_mutate_blocked": true,
+        "actor_overwrite_blocked": true,
+        "bot_promotion_rejected": true
+      }
+    },
+    {
+      "id": "T-R3-05",
+      "title": "R2-M1(R2-A02) check_2d3d_cae_consistency 非法 key_params fail-closed BLOCK_SET",
+      "passed": true,
+      "detail": {
+        "None": "INVALID_KEY_PARAMS_TYPE",
+        "bare_str": "INVALID_KEY_PARAMS_TYPE",
+        "bytes": "INVALID_KEY_PARAMS_TYPE",
+        "int": "INVALID_KEY_PARAMS_TYPE",
+        "list_with_int": "INVALID_KEY_PARAMS_TYPE"
+      }
+    },
+    {
+      "id": "T-R3-06",
+      "title": "R2-M2(R2-B01) & R2-M5(R2-B10) 移除 allow_calculated 后门与只读属性视图封装",
+      "passed": true,
+      "detail": {
+        "no_record_assertion_internal": true,
+        "cap_bypass_blocked": true,
+        "readonly_views_blocked": [
+          "assertions",
+          "actors",
+          "gran_maps",
+          "reps",
+          "ueos",
+          "cfg_snapshots"
+        ]
+      }
+    },
+    {
+      "id": "T-R3-07",
+      "title": "R2-M3(R2-B02) 移除模块级 _INTERNAL_STATUS_TOKEN 防伪造 PROMOTED",
+      "passed": true,
+      "detail": {
+        "module_token_removed": true,
+        "unbound_transition_blocked": true,
+        "forged_pkg_register_blocked": true,
+        "forged_pkg_promote_rejected": true,
+        "prebound_pkg_promote_rejected": true
+      }
+    },
+    {
+      "id": "T-R3-08",
+      "title": "R2-M6(R2-C04) & R2-M7(R2-C05) 快照 payload 与历史回放深拷贝隔离",
+      "passed": true,
+      "detail": {
+        "payload_isolated_and_hash_consistent": true,
+        "history_deepcopy_isolated": true,
+        "history_len_intact": 2
+      }
+    },
+    {
+      "id": "T-R3-09",
+      "title": "D-M11(R3) Z3 EXT-07 成员与 1:1/1:N/N:1 基数约束 + V-09 unsat + 7/7 消融",
+      "passed": true,
+      "detail": {
+        "z3_version": "5.5.0",
+        "violations_passed": "9/9",
+        "ablation_passed": "7/7",
+        "v09_core": [
+          "EXT-07",
+          "VIOLATION_V-09"
+        ],
+        "ext07_ablation_v07_v09": [
+          "sat",
+          "sat"
+        ],
+        "witness_1_to_2_and_2_to_1": {
+          "GM_2D_3D_BL04": "1:2",
+          "GM_3D_CAE_BL04": "2:1"
+        }
+      }
+    }
+  ]
+}

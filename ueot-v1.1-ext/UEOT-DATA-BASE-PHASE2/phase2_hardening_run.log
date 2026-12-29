@@ -1,0 +1,8 @@
+[PASS] T-P2-01: H2 O(1) incremental 12-table state_hash bit-exact equivalence (0.018s)
+[PASS] T-P2-02: H2 12/12 audited tables silent SQL tamper detection (36 cases + meta) (0.2279s)
+[PASS] T-P2-03: H1 bare register_occupies() 4p/8p WAL race (AX-02 violations = 0) (0.5088s)
+[PASS] T-P2-04: H1 bare add_assertion() 4p/8p WAL race (same_aid + overlap D-H5 = 0) (0.7203s)
+[PASS] T-P2-05: H1 low busy_timeout SQLITE_BUSY exponential backoff retry recovery (0.2151s)
+[PASS] T-P2-06: H3 composite secondary indexes EXPLAIN QUERY PLAN verification (0.0125s)
+[PASS] T-P2-07: WAL checkpoint(TRUNCATE) + 3 rollback recovery zero-drift verification (0.0163s)
+SUMMARY: 7/7 PASS (evidence_tag=SYNTHETIC_BENCHMARK_ONLY)

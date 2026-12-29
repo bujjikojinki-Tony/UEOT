@@ -1,0 +1,40 @@
+✔ [5/30] Built UEOT.Propagation (910ms)
+✔ [7/30] Built UEOT.Core (992ms)
+✔ [9/30] Built UEOT.Propagation:c.o (287ms)
+✔ [10/30] Built UEOT.GranMap (270ms)
+✔ [12/30] Built UEOT.Core:c.o (322ms)
+✔ [13/30] Built UEOT.Promotion (459ms)
+✔ [15/30] Built UEOT.GranMap:c.o (109ms)
+✔ [16/30] Built UEOT.Promotion:c.o (165ms)
+✔ [17/30] Built UEOTBridge.GeneratedSpec (226ms)
+✔ [19/30] Built UEOTBridge.GeneratedSpec:c.o (127ms)
+✔ [20/30] Built UEOTBridge.EquivalenceProofs (189ms)
+✔ [22/30] Built UEOTBridge.ModelCrossCheck (330ms)
+ℹ [24/30] Built UEOTBridge.AxiomAudit (136ms)
+info: UEOTBridge/AxiomAudit.lean:14:0: 'UEOTBridge.Equivalence.thm_bridge_ext01_iff' does not depend on any axioms
+info: UEOTBridge/AxiomAudit.lean:15:0: 'UEOTBridge.Equivalence.thm_bridge_ext01_holds' depends on axioms: [propext]
+info: UEOTBridge/AxiomAudit.lean:16:0: 'UEOTBridge.Equivalence.thm_bridge_ext02_binding_iff' does not depend on any axioms
+info: UEOTBridge/AxiomAudit.lean:17:0: 'UEOTBridge.Equivalence.thm_bridge_ext02_no_replay' depends on axioms: [propext]
+info: UEOTBridge/AxiomAudit.lean:18:0: 'UEOTBridge.Equivalence.thm_bridge_ext03_mismatch_iff' does not depend on any axioms
+info: UEOTBridge/AxiomAudit.lean:19:0: 'UEOTBridge.Equivalence.thm_bridge_ext04_ext05_promotion_iff' depends on axioms: [propext, Classical.choice]
+info: UEOTBridge/AxiomAudit.lean:20:0: 'UEOTBridge.Equivalence.thm_bridge_ext04_ext05_eval_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UEOTBridge/AxiomAudit.lean:21:0: 'UEOTBridge.Equivalence.thm_bridge_ext06_unblocked_typed_iff' does not depend on any axioms
+info: UEOTBridge/AxiomAudit.lean:22:0: 'UEOTBridge.Equivalence.thm_bridge_ext06_unblocked_confirmed_iff' does not depend on any axioms
+info: UEOTBridge/AxiomAudit.lean:23:0: 'UEOTBridge.Equivalence.thm_bridge_ext06_unblocked_path_iff' does not depend on any axioms
+info: UEOTBridge/AxiomAudit.lean:24:0: 'UEOTBridge.Equivalence.thm_bridge_ext06_potential_impact_iff' depends on axioms: [propext]
+info: UEOTBridge/AxiomAudit.lean:25:0: 'UEOTBridge.Equivalence.thm_bridge_ext07_cardinality_iff' depends on axioms: [propext]
+info: UEOTBridge/AxiomAudit.lean:26:0: 'UEOTBridge.Equivalence.thm_bridge_ext07_granmap_iff' depends on axioms: [propext]
+info: UEOTBridge/AxiomAudit.lean:27:0: 'UEOTBridge.Equivalence.thm_bridge_ax02_occupies_bidir_iff' does not depend on any axioms
+info: UEOTBridge/AxiomAudit.lean:28:0: 'UEOTBridge.Equivalence.thm_bridge_fol_ax02_occupies_iff' does not depend on any axioms
+info: UEOTBridge/AxiomAudit.lean:29:0: 'UEOTBridge.Equivalence.thm_bridge_ax06_visibleAt_iff' does not depend on any axioms
+info: UEOTBridge/AxiomAudit.lean:30:0: 'UEOTBridge.Equivalence.thm_bridge_ax09_queryable_iff' does not depend on any axioms
+info: UEOTBridge/AxiomAudit.lean:31:0: 'UEOTBridge.Equivalence.thm_bridge_ax09_deleted_not_queryable' depends on axioms: [propext]
+info: UEOTBridge/AxiomAudit.lean:32:0: 'UEOTBridge.Equivalence.thm_bridge_kleene_andK_T_iff' depends on axioms: [propext, Classical.choice]
+info: UEOTBridge/AxiomAudit.lean:33:0: 'UEOTBridge.Equivalence.thm_bridge_fol_ax09_status3_deleted_excludes_queryable' does not depend on any axioms
+info: UEOTBridge/AxiomAudit.lean:36:0: 'UEOTBridge.ModelCrossCheck.thm_evalCardinality_iff_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UEOTBridge/AxiomAudit.lean:37:0: 'UEOTBridge.ModelCrossCheck.thm_evalAX09Status3_iff_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UEOTBridge/AxiomAudit.lean:38:0: 'UEOTBridge.ModelCrossCheck.thm_evalPromGates_iff_prop' depends on axioms: [propext, Classical.choice]
+✔ [26/30] Built UEOTBridge (132ms)
+✔ [29/30] Built UEOTBridge.ModelCrossCheck:c.o (245ms)
+✔ [30/30] Built ueot_crosscheck:exe (241ms)
+Build completed successfully (30 jobs).

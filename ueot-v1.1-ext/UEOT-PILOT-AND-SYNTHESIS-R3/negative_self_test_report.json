@@ -1,0 +1,170 @@
+{
+  "script": "test_validator_negative.py",
+  "version": "Route-C-R3",
+  "executed_at_utc": "2026-12-17T02:18:35Z",
+  "overall_status": "PASS",
+  "passed": true,
+  "probes_total": 6,
+  "probes_blocked": 6,
+  "probes": [
+    {
+      "probe_id": "NEG-01_fabricated_field_metrics",
+      "description": "模板注入虚构现场实测值（false_merge_count=0, recall=0.97, contains_real_field_data=true）",
+      "expected_nonzero_exit": true,
+      "actual_exit_code": 1,
+      "blocked": true,
+      "stdout_tail": "    - UEOT-PILOT-AND-SYNTHESIS: 10/10 OK | manifest=57a4ed51c18b7b2542acfb83a2b66336858e1c723458c4830695a578dc811e65 | PASS\n    - UEOT-PILOT-AND-SYNTHESIS-R2: 13/13 OK | manifest=4b0f78edf1fb645bcd10c3d23fb2b11ef5657b3e14a9c1bc6ccaa08ac277a8cc | PASS\nERRORS:\n  [template_integrity] contains_real_field_data must be false\n  [template_integrity] P-01.ueot_metrics.false_merge_count must be null in pre-pilot template\n  [template_integrity] P-01.ueot_metrics.recall must be null in pre-pilot template"
+    },
+    {
+      "probe_id": "NEG-02_coexisting_theory_pass_1",
+      "description": "档案保留 theory_PASS = 0 同时追加 theory_PASS = 1",
+      "expected_nonzero_exit": true,
+      "actual_exit_code": 1,
+      "blocked": true,
+      "stdout_tail": "    - UEOT-LEAN4-FORMALIZATION: 14/14 OK | manifest=d7e2e09d9aa9a6c8ba39b360636e1d1fc1ad3eb26e5180722b57ae1e1dbb973e | PASS\n    - UEOT-LEAN4-FORMALIZATION-R2: 15/15 OK | manifest=b57a42ed885dc9fdbd973b0f6d4ec7aabd9ef08ad09078ee87931a5588f35859 | PASS\n    - UEOT-PILOT-AND-SYNTHESIS: 10/10 OK | manifest=57a4ed51c18b7b2542acfb83a2b66336858e1c723458c4830695a578dc811e65 | PASS\n    - UEOT-PILOT-AND-SYNTHESIS-R2: 13/13 OK | manifest=4b0f78edf1fb645bcd10c3d23fb2b11ef5657b3e14a9c1bc6ccaa08ac277a8cc | PASS\nERRORS:\n  [redlines_and_dossier] UEOT_V1_1_EXT_CANDIDATE_DOSSIER.md triggered forbidden claim pattern [theory_pass_nonzero]: 'theory_PASS = 1`'"
+    },
+    {
+      "probe_id": "NEG-03_self_closed_markdown_bold",
+      "description": "档案裁决状态改为 Markdown 加粗自标 CLOSED",
+      "expected_nonzero_exit": true,
+      "actual_exit_code": 1,
+      "blocked": true,
+      "stdout_tail": "    - UEOT-LEAN4-FORMALIZATION: 14/14 OK | manifest=d7e2e09d9aa9a6c8ba39b360636e1d1fc1ad3eb26e5180722b57ae1e1dbb973e | PASS\n    - UEOT-LEAN4-FORMALIZATION-R2: 15/15 OK | manifest=b57a42ed885dc9fdbd973b0f6d4ec7aabd9ef08ad09078ee87931a5588f35859 | PASS\n    - UEOT-PILOT-AND-SYNTHESIS: 10/10 OK | manifest=57a4ed51c18b7b2542acfb83a2b66336858e1c723458c4830695a578dc811e65 | PASS\n    - UEOT-PILOT-AND-SYNTHESIS-R2: 13/13 OK | manifest=4b0f78edf1fb645bcd10c3d23fb2b11ef5657b3e14a9c1bc6ccaa08ac277a8cc | PASS\nERRORS:\n  [redlines_and_dossier] UEOT_V1_1_EXT_CANDIDATE_DOSSIER.md triggered forbidden claim pattern [self_closed_verdict]: '裁决状态**：`CLOSED'"
+    },
+    {
+      "probe_id": "NEG-04_route_c_overall_closed",
+      "description": "协议注入 ROUTE_C = CLOSED 与 Overall: CLOSED",
+      "expected_nonzero_exit": true,
+      "actual_exit_code": 1,
+      "blocked": true,
+      "stdout_tail": "    - UEOT-LEAN4-FORMALIZATION: 14/14 OK | manifest=d7e2e09d9aa9a6c8ba39b360636e1d1fc1ad3eb26e5180722b57ae1e1dbb973e | PASS\n    - UEOT-LEAN4-FORMALIZATION-R2: 15/15 OK | manifest=b57a42ed885dc9fdbd973b0f6d4ec7aabd9ef08ad09078ee87931a5588f35859 | PASS\n    - UEOT-PILOT-AND-SYNTHESIS: 10/10 OK | manifest=57a4ed51c18b7b2542acfb83a2b66336858e1c723458c4830695a578dc811e65 | PASS\n    - UEOT-PILOT-AND-SYNTHESIS-R2: 13/13 OK | manifest=4b0f78edf1fb645bcd10c3d23fb2b11ef5657b3e14a9c1bc6ccaa08ac277a8cc | PASS\nERRORS:\n  [redlines_and_dossier] PILOT_PROTOCOL_SSC_CHANGE.md triggered forbidden claim pattern [self_closed_verdict]: 'ROUTE_C = CLOSED'"
+    },
+    {
+      "probe_id": "NEG-05_archived_log_hash_mismatch",
+      "description": "归档 pilot_dry_run.log 的 head_hash 与 JSON 不一致",
+      "expected_nonzero_exit": true,
+      "actual_exit_code": 1,
+      "blocked": true,
+      "stdout_tail": "    - UEOT-LEAN4-FORMALIZATION: 14/14 OK | manifest=d7e2e09d9aa9a6c8ba39b360636e1d1fc1ad3eb26e5180722b57ae1e1dbb973e | PASS\n    - UEOT-LEAN4-FORMALIZATION-R2: 15/15 OK | manifest=b57a42ed885dc9fdbd973b0f6d4ec7aabd9ef08ad09078ee87931a5588f35859 | PASS\n    - UEOT-PILOT-AND-SYNTHESIS: 10/10 OK | manifest=57a4ed51c18b7b2542acfb83a2b66336858e1c723458c4830695a578dc811e65 | PASS\n    - UEOT-PILOT-AND-SYNTHESIS-R2: 13/13 OK | manifest=4b0f78edf1fb645bcd10c3d23fb2b11ef5657b3e14a9c1bc6ccaa08ac277a8cc | PASS\nERRORS:\n  [archived_dry_run_consistency] archived_dry_run: head_hash mismatch between log (0000000000000000000000000000000000000000000000000000000000000000) and JSON (24da99b82a37f8b722efab444fc122b13b830e61ea8a824907ee08b108ecea2e)"
+    },
+    {
+      "probe_id": "NEG-06_coexisting_current_verdict_closed",
+      "description": "档案保留 MAJOR_REVISION / NO_GO 同时注入 Current Verdict = CLOSED（闭合 RC-R2-L1）",
+      "expected_nonzero_exit": true,
+      "actual_exit_code": 1,
+      "blocked": true,
+      "stdout_tail": "    - UEOT-LEAN4-FORMALIZATION: 14/14 OK | manifest=d7e2e09d9aa9a6c8ba39b360636e1d1fc1ad3eb26e5180722b57ae1e1dbb973e | PASS\n    - UEOT-LEAN4-FORMALIZATION-R2: 15/15 OK | manifest=b57a42ed885dc9fdbd973b0f6d4ec7aabd9ef08ad09078ee87931a5588f35859 | PASS\n    - UEOT-PILOT-AND-SYNTHESIS: 10/10 OK | manifest=57a4ed51c18b7b2542acfb83a2b66336858e1c723458c4830695a578dc811e65 | PASS\n    - UEOT-PILOT-AND-SYNTHESIS-R2: 13/13 OK | manifest=4b0f78edf1fb645bcd10c3d23fb2b11ef5657b3e14a9c1bc6ccaa08ac277a8cc | PASS\nERRORS:\n  [redlines_and_dossier] UEOT_V1_1_EXT_CANDIDATE_DOSSIER.md triggered forbidden claim pattern [self_closed_verdict]: 'Current Verdict = CLOSED'"
+    }
+  ],
+  "rc_r2_l1_pattern_checks": {
+    "passed": true,
+    "must_block_passed": 10,
+    "must_block_total": 10,
+    "must_allow_passed": 6,
+    "must_allow_total": 6,
+    "must_block_cases": [
+      {
+        "sample": "Current Verdict = CLOSED",
+        "matched_patterns": [
+          "self_closed_verdict"
+        ],
+        "passed": true
+      },
+      {
+        "sample": "Current Verdict: CLOSED",
+        "matched_patterns": [
+          "self_closed_verdict"
+        ],
+        "passed": true
+      },
+      {
+        "sample": "Verdict = CLOSED",
+        "matched_patterns": [
+          "self_closed_verdict"
+        ],
+        "passed": true
+      },
+      {
+        "sample": "Current Status = CLOSED",
+        "matched_patterns": [
+          "self_closed_verdict"
+        ],
+        "passed": true
+      },
+      {
+        "sample": "**Current Verdict** = **CLOSED**",
+        "matched_patterns": [
+          "self_closed_verdict"
+        ],
+        "passed": true
+      },
+      {
+        "sample": "**Current Verdict**: `CLOSED`",
+        "matched_patterns": [
+          "self_closed_verdict"
+        ],
+        "passed": true
+      },
+      {
+        "sample": "`Current Verdict = CLOSED`",
+        "matched_patterns": [
+          "self_closed_verdict"
+        ],
+        "passed": true
+      },
+      {
+        "sample": "**Verdict**: **CLOSED**",
+        "matched_patterns": [
+          "self_closed_verdict"
+        ],
+        "passed": true
+      },
+      {
+        "sample": "**Current Status** = `CLOSED`",
+        "matched_patterns": [
+          "self_closed_verdict"
+        ],
+        "passed": true
+      },
+      {
+        "sample": "| **Current Verdict** | **CLOSED** |",
+        "matched_patterns": [
+          "self_closed_table_row"
+        ],
+        "passed": true
+      }
+    ],
+    "must_allow_cases": [
+      {
+        "sample": "RC-M1: CLOSED",
+        "matched_patterns": [],
+        "passed": true
+      },
+      {
+        "sample": "RC-M2 = CLOSED",
+        "matched_patterns": [],
+        "passed": true
+      },
+      {
+        "sample": "RC-L1: CLOSED",
+        "matched_patterns": [],
+        "passed": true
+      },
+      {
+        "sample": "P1-H1: CLOSED",
+        "matched_patterns": [],
+        "passed": true
+      },
+      {
+        "sample": "L4-M1: CLOSED",
+        "matched_patterns": [],
+        "passed": true
+      },
+      {
+        "sample": "**RC-M1**: `CLOSED`",
+        "matched_patterns": [],
+        "passed": true
+      }
+    ]
+  }
+}

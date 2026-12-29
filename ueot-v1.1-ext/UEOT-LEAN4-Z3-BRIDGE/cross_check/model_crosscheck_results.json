@@ -1,0 +1,417 @@
+{
+  "ir_id": "UEOT-V1.1-EXT-SSOT-FOL-IR-20261217",
+  "tcb_classification": "PARTIALLY_MECHANIZED_SSOT_WITH_EXPLICIT_TCB",
+  "status": "BRIDGE_SUBMITTED_PENDING_SUNNY_INDEPENDENT_REVIEW",
+  "redlines": {
+    "UEOT-V1.0": "READ_ONLY",
+    "Baseline_Update": "NO_GO",
+    "Current_Verdict": "MAJOR_REVISION / NO_GO",
+    "theory_PASS": 0,
+    "Industrial_Validation": "NOT_RUN",
+    "CL-010a": "UNPROVEN",
+    "CL-010b": "UNPROVEN",
+    "global_originality_claim": "NOT_CLAIMED"
+  },
+  "z3_version": "5.5.0",
+  "models_tested": 13,
+  "properties_per_model": 11,
+  "total_judgments": 143,
+  "agreements": 143,
+  "mismatches_count": 0,
+  "agreement_rate": "100.00%",
+  "elapsed_ms": 4678.87,
+  "mismatches": [],
+  "comparisons": [
+    {
+      "model_id": "M01_POS_ALL_VALID",
+      "lean4": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": true
+      },
+      "z3": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": true
+      },
+      "all_properties_match": true
+    },
+    {
+      "model_id": "M02_NEG_EXT01_OVERLAP",
+      "lean4": {
+        "EXT-01": false,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": true
+      },
+      "z3": {
+        "EXT-01": false,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": true
+      },
+      "all_properties_match": true
+    },
+    {
+      "model_id": "M03_NEG_EXT02_REPLAY",
+      "lean4": {
+        "EXT-01": true,
+        "EXT-02": false,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": true
+      },
+      "z3": {
+        "EXT-01": true,
+        "EXT-02": false,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": true
+      },
+      "all_properties_match": true
+    },
+    {
+      "model_id": "M04_NEG_EXT03_MISMATCH_UNBLOCKED",
+      "lean4": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": false,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": true
+      },
+      "z3": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": false,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": true
+      },
+      "all_properties_match": true
+    },
+    {
+      "model_id": "M05_NEG_EXT04_STALE_SNAP_CLAIMED_VALID",
+      "lean4": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": false,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": true
+      },
+      "z3": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": false,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": true
+      },
+      "all_properties_match": true
+    },
+    {
+      "model_id": "M06_NEG_EXT05_AI_SIGNER",
+      "lean4": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": false,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": true
+      },
+      "z3": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": false,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": true
+      },
+      "all_properties_match": true
+    },
+    {
+      "model_id": "M07_NEG_EXT06_BYPASS_MISSED",
+      "lean4": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": false,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": true
+      },
+      "z3": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": false,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": true
+      },
+      "all_properties_match": true
+    },
+    {
+      "model_id": "M08_NEG_EXT07_CARD_VIOLATION",
+      "lean4": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": false,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": true
+      },
+      "z3": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": false,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": true
+      },
+      "all_properties_match": true
+    },
+    {
+      "model_id": "M09_NEG_AX02_OCCUPIES_ASYM",
+      "lean4": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": false,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": true
+      },
+      "z3": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": false,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": true
+      },
+      "all_properties_match": true
+    },
+    {
+      "model_id": "M10_NEG_AX09_DELETED_QUERYABLE",
+      "lean4": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": false,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": true
+      },
+      "z3": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": false,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": true
+      },
+      "all_properties_match": true
+    },
+    {
+      "model_id": "M11_NEG_PROM_EMPTY_GATES",
+      "lean4": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": false,
+        "PROP-UNBLOCKED": true
+      },
+      "z3": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": false,
+        "PROP-UNBLOCKED": true
+      },
+      "all_properties_match": true
+    },
+    {
+      "model_id": "M12_NEG_PROM_UNKNOWN_GATE",
+      "lean4": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": false,
+        "PROP-UNBLOCKED": true
+      },
+      "z3": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": false,
+        "PROP-UNBLOCKED": true
+      },
+      "all_properties_match": true
+    },
+    {
+      "model_id": "M13_NEG_PROP_STOPPED_EDGE",
+      "lean4": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": false
+      },
+      "z3": {
+        "EXT-01": true,
+        "EXT-02": true,
+        "EXT-03": true,
+        "EXT-04": true,
+        "EXT-05": true,
+        "EXT-06": true,
+        "EXT-07": true,
+        "AX-02-OCCUPIES": true,
+        "AX-09-STATUS3": true,
+        "PROM-GATES": true,
+        "PROP-UNBLOCKED": false
+      },
+      "all_properties_match": true
+    }
+  ],
+  "overall_passed": true
+}

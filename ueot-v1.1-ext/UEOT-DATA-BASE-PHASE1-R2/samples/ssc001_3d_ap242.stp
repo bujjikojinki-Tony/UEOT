@@ -1,0 +1,38 @@
+ISO-10303-21;
+HEADER;
+/* SYNTHETIC_OPEN_FORMAT_SAMPLE: ISO 10303-21 STEP AP242 synthetic assembly (1 assembly + 4 sub-parts). */
+/* NOT real nuclear power plant production CAD data. */
+FILE_DESCRIPTION(('SYNTHETIC_OPEN_FORMAT_SAMPLE','UEOT Phase 1 3D Pump Assembly (1:4 Granularity Demo)'),'2;1');
+FILE_NAME('ssc001_3d_ap242.stp','2026-12-16T20:30:00+08:00',('UEOT-Phase1-Synthetic'),('UEOT-Lab'),'UEOT-P21-Gen','UEOT-Phase1','SYNTHETIC_ONLY');
+FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF'));
+ENDSEC;
+DATA;
+#10=PRODUCT('ASM_3D_PUMP_001','SIS_PUMP_001_ASSEMBLY','Synthetic Pump Top Assembly',(#1));
+#11=PRODUCT_DEFINITION_FORMATION('BL03','CFG_BL_03',#10);
+#12=PRODUCT_DEFINITION('PD_ASM_001','Top Assembly Definition',#11,#2);
+
+#20=PRODUCT('REP_3D_CAD_PART_01_CASING','PUMP_CASING','Volute Casing Sub-Part',(#1));
+#21=PRODUCT_DEFINITION_FORMATION('BL03','CFG_BL_03',#20);
+#22=PRODUCT_DEFINITION('PD_PART_01','Casing Definition',#21,#2);
+#23=NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO_01','CASING_INST','Casing in Pump Assembly',#12,#22,$);
+#24=PROPERTY_DEFINITION('ueot_params','anchor_ueo=UEO_SSC_001;cfg=CFG_BL_03;rated_flow=500;dn=200;material=SA-351-CF8M',#22);
+
+#30=PRODUCT('REP_3D_CAD_PART_02_IMPELLER','PUMP_IMPELLER','Centrifugal Impeller Sub-Part',(#1));
+#31=PRODUCT_DEFINITION_FORMATION('BL03','CFG_BL_03',#30);
+#32=PRODUCT_DEFINITION('PD_PART_02','Impeller Definition',#31,#2);
+#33=NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO_02','IMPELLER_INST','Impeller in Pump Assembly',#12,#32,$);
+#34=PROPERTY_DEFINITION('ueot_params','anchor_ueo=UEO_SSC_001;cfg=CFG_BL_03;rated_flow=500;dn=200;material=SA-351-CF8M',#32);
+
+#40=PRODUCT('REP_3D_CAD_PART_03_MOTOR','PUMP_MOTOR','Drive Motor Sub-Part',(#1));
+#41=PRODUCT_DEFINITION_FORMATION('BL03','CFG_BL_03',#40);
+#42=PRODUCT_DEFINITION('PD_PART_03','Motor Definition',#41,#2);
+#43=NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO_03','MOTOR_INST','Motor in Pump Assembly',#12,#42,$);
+#44=PROPERTY_DEFINITION('ueot_params','anchor_ueo=UEO_SSC_001;cfg=CFG_BL_03;rated_flow=500;dn=200;power_kw=450',#42);
+
+#50=PRODUCT('REP_3D_CAD_PART_04_BASEPLATE','PUMP_BASEPLATE','Seismic Baseplate Sub-Part',(#1));
+#51=PRODUCT_DEFINITION_FORMATION('BL03','CFG_BL_03',#50);
+#52=PRODUCT_DEFINITION('PD_PART_04','Baseplate Definition',#51,#2);
+#53=NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO_04','BASEPLATE_INST','Baseplate in Pump Assembly',#12,#52,$);
+#54=PROPERTY_DEFINITION('ueot_params','anchor_ueo=UEO_SSC_001;cfg=CFG_BL_03;rated_flow=500;dn=200;seismic_cat=SC1',#52);
+ENDSEC;
+END-ISO-10303-21;

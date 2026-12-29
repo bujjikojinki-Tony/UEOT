@@ -1,0 +1,4 @@
+[SYNTHETIC_DRY_RUN_ONLY] Pilot pipeline checks: 12/12 PASSED
+P-07 supersede historical_ledger=1 preserves_history=True
+Audit checkpoint: seq=33 head_hash=24da99b82a37f8b722efab444fc122b13b830e61ea8a824907ee08b108ecea2e
+Report written to: /Users/maolei/.openmausbot/task-workspaces/73bc71da-4bc4-49af-8125-b70c11f4b50d/e244b828-115a-4edd-b576-2fdadaf8090d/UEOT-PILOT-AND-SYNTHESIS-R3/pilot_package/pilot_dry_run_report.json

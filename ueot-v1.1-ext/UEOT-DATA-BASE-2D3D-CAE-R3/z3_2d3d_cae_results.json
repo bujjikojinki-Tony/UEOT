@@ -1,0 +1,229 @@
+{
+  "document_id": "UEOT-DATA-BASE-2D3D-CAE-Z3-R3-20261216",
+  "timestamp_utc": "2026-12-16T10:06:27.682982+00:00",
+  "z3_version": "5.5.0",
+  "fault_inject_mode": false,
+  "elapsed_ms": 1418.58,
+  "redlines": {
+    "UEOT-V1.0": "READ_ONLY",
+    "Extension_Status": "UEOT-V1.1-EXT_CANDIDATE_ONLY",
+    "Revision": "R3_IMMUTABILITY_AND_EXT07_CARDINALITY_PENDING_INDEPENDENT_RETEST",
+    "Evidence_Tag": "LOCAL_Z3_550_EXTENDED_VERIFIED_FINITE_DOMAIN_ONLY",
+    "theory_PASS": 0,
+    "Baseline_Update": "NO_GO",
+    "MAJOR_REVISION": "YES",
+    "Industrial_Validation": "NOT_RUN",
+    "Global_Originality_Claim": "NOT_CLAIMED",
+    "CL-010a": "UNPROVEN",
+    "CL-010b": "UNPROVEN"
+  },
+  "alignment_notes": {
+    "D-M10_ax08_vs_prototype_gates": "Z3 AX-08 (g1_applicability..g8_disposition_compat) encodes the abstract 8-way acceptance lattice, whereas prototype gates (I, M, C, B, T, E, A, P) implement operational promotion checks mapped onto AX-08; they are layered counterparts, not identical syntactic predicates.",
+    "D-M11_ext07_cardinality_and_1n_sets": "R3 upgrades EXT-07 to explicit finite-domain membership predicates gm_has_src(m, r) and gm_has_dst(m, r) with exact cardinality checks (1:1, 1:N with N>=2, N:1 with N>=2), non-emptiness, src/dst disjointness, scope anchoring, human approval, and cross-member invariant parameter blocking, verified via V-07 and V-09.",
+    "D-M12_ext06_scope": "EXT-06 is a 4-node diamond finite-graph instance witness encoding for DIS-L1-001, NOT a universal proof over unbounded general directed graphs (deferred to Lean 4).",
+    "D-M14_ext02_non_redundancy": "Original R1 EXT-02 (no self-anchoring) is already entailed as a theorem by AX-03 + EXT-01; R2/R3 upgrades EXT-02 to cross-object CAE replay prevention (asn_subject == anchor_ueo(pkg_rep_cae)), verified non-redundant via ablation against V-08.",
+    "D-M15_v03_fault_inject_honesty": "V-03 (non-human promotion) is protected in depth by core axioms AX-07 + AX-12 as well as EXT-05. --fault-inject weakens EXT-05 by removing the input snapshot lock (pkg_snapshot_valid), which specifically breaks V-04 (turning V-04 sat) while V-03 remains unsat under AX-07 + AX-12."
+  },
+  "axiom_count": 19,
+  "axiom_names": [
+    "AX-01",
+    "AX-02",
+    "AX-03",
+    "AX-04",
+    "AX-05",
+    "AX-06",
+    "AX-07",
+    "AX-08",
+    "AX-09",
+    "AX-10",
+    "AX-11",
+    "AX-12",
+    "EXT-01",
+    "EXT-02",
+    "EXT-03",
+    "EXT-04",
+    "EXT-05",
+    "EXT-06",
+    "EXT-07"
+  ],
+  "joint_consistency_with_pump_witness": {
+    "expected": "sat",
+    "actual": "sat",
+    "passed": true,
+    "witness": {
+      "REP_2D_PID_PUMP_anchor": "UEO_SSC_001",
+      "REP_3D_CAD_PUMP_anchor": "UEO_SSC_001",
+      "REP_3D_CAD_PUMP_2_anchor": "UEO_SSC_001",
+      "REP_CAE_NODE_PUMP_anchor": "UEO_SSC_001",
+      "GM_2D_3D_BL04_approved": "True",
+      "GM_2D_3D_BL04_src_count": 1,
+      "GM_2D_3D_BL04_dst_count": 2,
+      "GM_3D_CAE_BL04_src_count": 2,
+      "GM_3D_CAE_BL04_dst_count": 1,
+      "ASN_CAE_BL04_CALC_holder": "ACTOR_HumanChiefEngineer",
+      "ASN_CAE_BL03_HIST_status": "ST_SUPERSEDED",
+      "PKG_BL04_FRESH_promoted": "True",
+      "cae_node_in_potential_impact": "True"
+    }
+  },
+  "violation_checks": [
+    {
+      "id": "V-01",
+      "description": "表示类别两两混叠违例（D-M13 补齐 2D∧CAE）：同一表示同时属于 2D∧3D、2D∧CAE 或 3D∧CAE",
+      "expected": "unsat",
+      "actual": "unsat",
+      "unsat_core": [
+        "EXT-01",
+        "VIOLATION_V-01"
+      ],
+      "passed": true
+    },
+    {
+      "id": "V-02",
+      "description": "2D/3D 关键参数失配未阻断违例：同 UEO 同配置参数不等却未进入 BLOCK_SET",
+      "expected": "unsat",
+      "actual": "unsat",
+      "unsat_core": [
+        "EXT-03",
+        "VIOLATION_V-02"
+      ],
+      "passed": true
+    },
+    {
+      "id": "V-03",
+      "description": "CAE 非人类或 AI/Tool 签核升格违例（由核心公理 AX-07+AX-12 与 EXT-05 纵深双重保护）",
+      "expected": "unsat",
+      "actual": "unsat",
+      "unsat_core": [
+        "EXT-05",
+        "VIOLATION_V-03"
+      ],
+      "passed": true
+    },
+    {
+      "id": "V-04",
+      "description": "CAE 过期输入快照用于新基线升格违例（--fault-inject 削弱 EXT-05 时精确打穿本项）",
+      "expected": "unsat",
+      "actual": "unsat",
+      "unsat_core": [
+        "EXT-04",
+        "EXT-05",
+        "VIOLATION_V-04"
+      ],
+      "passed": true
+    },
+    {
+      "id": "V-05",
+      "description": "已取代历史 CAE 断言被删除、置假或不可历史查询违例（违背 AX-09）",
+      "expected": "unsat",
+      "actual": "unsat",
+      "unsat_core": [
+        "AX-09",
+        "VIOLATION_V-05"
+      ],
+      "passed": true
+    },
+    {
+      "id": "V-06",
+      "description": "4 节点菱形有限图实例单分支止损导致下游 CAE 漏报违例（EXT-06 实例见证编码，非无界一般图证明）",
+      "expected": "unsat",
+      "actual": "unsat",
+      "unsat_core": [
+        "EXT-06",
+        "VIOLATION_V-06"
+      ],
+      "passed": true
+    },
+    {
+      "id": "V-07",
+      "description": "已批准 GranMap 成员越界错锚或绕过不变量失配阻断违例（D-M11 基于 gm_has_src/gm_has_dst 集合编码）",
+      "expected": "unsat",
+      "actual": "unsat",
+      "unsat_core": [
+        "EXT-07",
+        "VIOLATION_V-07"
+      ],
+      "passed": true
+    },
+    {
+      "id": "V-08",
+      "description": "CAE 跨对象证据重放违例：升格断言主体 != CAE 表示锚定 UEO（D-M14/D-H3 新增，验证 EXT-02 非冗余）",
+      "expected": "unsat",
+      "actual": "unsat",
+      "unsat_core": [
+        "EXT-02",
+        "VIOLATION_V-08"
+      ],
+      "passed": true
+    },
+    {
+      "id": "V-09",
+      "description": "已批准 GranMap 基数/非空/互不相交违例（D-M11 R3 新增：空 src/dst、1:1/1:N/N:1 基数不符或 src∩dst≠∅）",
+      "expected": "unsat",
+      "actual": "unsat",
+      "unsat_core": [
+        "EXT-07",
+        "VIOLATION_V-09"
+      ],
+      "passed": true
+    }
+  ],
+  "violations_passed": 9,
+  "violations_total": 9,
+  "ablation_checks": [
+    {
+      "dropped_axiom": "EXT-01",
+      "target_violation": "V-01",
+      "expected_without_axiom": "sat",
+      "actual": "sat",
+      "independent_contribution_confirmed": true
+    },
+    {
+      "dropped_axiom": "EXT-02",
+      "target_violation": "V-08",
+      "expected_without_axiom": "sat",
+      "actual": "sat",
+      "independent_contribution_confirmed": true
+    },
+    {
+      "dropped_axiom": "EXT-03",
+      "target_violation": "V-02",
+      "expected_without_axiom": "sat",
+      "actual": "sat",
+      "independent_contribution_confirmed": true
+    },
+    {
+      "dropped_axiom": "EXT-04",
+      "target_violation": "V-04",
+      "expected_without_axiom": "sat",
+      "actual": "sat",
+      "independent_contribution_confirmed": true
+    },
+    {
+      "dropped_axiom": "EXT-05",
+      "target_violation": "V-04",
+      "expected_without_axiom": "sat",
+      "actual": "sat",
+      "independent_contribution_confirmed": true
+    },
+    {
+      "dropped_axiom": "EXT-06",
+      "target_violation": "V-06",
+      "expected_without_axiom": "sat",
+      "actual": "sat",
+      "independent_contribution_confirmed": true
+    },
+    {
+      "dropped_axiom": "EXT-07",
+      "target_violation": "V-07",
+      "expected_without_axiom": "sat",
+      "actual": "sat",
+      "independent_contribution_confirmed": true,
+      "secondary_target_violation": "V-09",
+      "secondary_actual": "sat"
+    }
+  ],
+  "ablation_passed": 7,
+  "ablation_total": 7,
+  "overall_status": "LOCAL_Z3_550_EXTENDED_CONSISTENCY_9_VIOLATIONS_AND_7_ABLATIONS_VERIFIED"
+}

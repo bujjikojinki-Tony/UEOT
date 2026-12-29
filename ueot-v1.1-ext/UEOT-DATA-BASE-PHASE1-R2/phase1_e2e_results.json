@@ -1,0 +1,152 @@
+{
+  "suite": "UEOT_PHASE1_E2E",
+  "evidence_tag": "SYNTHETIC_OPEN_FORMAT_SAMPLE_ONLY",
+  "fault_inject": false,
+  "redlines": {
+    "UEOT-V1.0": "READ_ONLY",
+    "Extension_Status": "UEOT-V1.1-EXT_CANDIDATE_ONLY",
+    "Phase": "PHASE1_R2_REMEDIATION_PENDING_SUNNY_REVIEW",
+    "Evidence_Tag": "SYNTHETIC_OPEN_FORMAT_SAMPLE_ONLY",
+    "theory_PASS": 0,
+    "Baseline_Update": "NO_GO",
+    "MAJOR_REVISION": "YES",
+    "Industrial_Validation": "NOT_RUN",
+    "Global_Originality_Claim": "NOT_CLAIMED",
+    "CL-010a": "UNPROVEN",
+    "CL-010b": "UNPROVEN"
+  },
+  "all_passed": true,
+  "passed_count": 12,
+  "total_count": 12,
+  "tests": {
+    "T-P1-01": {
+      "title": "SQLite persistence across reconnect",
+      "passed": true,
+      "detail": {
+        "counts": {
+          "actors": 2,
+          "ueos": 5,
+          "representations": 10,
+          "gran_maps": 2,
+          "occupies": 0,
+          "assertions": 0,
+          "cae_packages": 1,
+          "impact_edges": 4,
+          "block_set": 0,
+          "historical_ledger": 0,
+          "recalc_ledger": 0,
+          "audit_ledger": 25
+        },
+        "audit_head": "21a32057b63f9d361bc59913459b3fbff446d48725530da8c795777b5d441e68"
+      }
+    },
+    "T-P1-02": {
+      "title": "R3-L1 eliminated: fresh frozen objects per read",
+      "passed": true,
+      "detail": {
+        "distinct_instance_identity_verified": true,
+        "frozen_immutable_verified": true
+      }
+    },
+    "T-P1-03": {
+      "title": "Audit SHA-256 hash chain & tamper detection",
+      "passed": true,
+      "detail": {
+        "before_valid": true,
+        "tamper_detected": "ENTRY_HASH_TAMPERED",
+        "business_table_tamper_detected": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED",
+        "tail_truncation_detected": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+      }
+    },
+    "T-P1-04": {
+      "title": "Open-format DEXPI/STEP/CAE parsers & synthetic markers",
+      "passed": true,
+      "detail": {
+        "dexpi_reps": 5,
+        "step_3d_parts": 4,
+        "step_entities": 23,
+        "cae_pkg_id": "CAE_PKG_BL03_PASS"
+      }
+    },
+    "T-P1-05": {
+      "title": "2D/3D/CAE 1:4+4:1 consistency & R1/R2/R3 regression",
+      "passed": true,
+      "detail": {
+        "consistency_reason": "VALID_GRANULARITY_ABSTRACTION",
+        "r2_m1_m4_dh1_dh2": "PASS"
+      }
+    },
+    "T-P1-06": {
+      "title": "D-M4 occupies(FP, PhysicalInstance, cfg) & cross-layer check",
+      "passed": true,
+      "detail": {
+        "consistent_check": "OCCUPIES_CROSS_LAYER_CONSISTENT",
+        "mismatch_check": "OCCUPIES_CROSS_LAYER_PARAM_MISMATCH"
+      }
+    },
+    "T-P1-07": {
+      "title": "4-step CAE promotion, stale snap, cross-UEO, AI block (fault-inject target)",
+      "passed": true,
+      "detail": {
+        "human_promoted_aid": "ASN_CALC_BL03_001",
+        "stale_pkg_status": "STALE_INPUT",
+        "cross_ueo_gate_I": "F"
+      }
+    },
+    "T-P1-08": {
+      "title": "D-L4 NCR_DEGRADED path (fail-closed, no Calculated issued)",
+      "passed": true,
+      "detail": {
+        "ncr_aid": "NCR_SSC001_STRESS_001",
+        "value_role": "NCR_DEGRADED",
+        "promoted": false
+      }
+    },
+    "T-P1-09": {
+      "title": "D-L5 3-valued Strong Kleene T/F/U (HOLD_UNKNOWN_EVIDENCE)",
+      "passed": true,
+      "detail": {
+        "u_evidence_verdict": "U",
+        "u_signer_verdict": "U",
+        "f_dominates_u_verdict": "F"
+      }
+    },
+    "T-P1-10": {
+      "title": "D-H5 overlapping ACTIVE conflict & bitemporal replay/prospective guard",
+      "passed": true,
+      "detail": {
+        "overlap_blocked": true,
+        "prospective_blocked": true,
+        "superseded_replay_count": 1
+      }
+    },
+    "T-P1-11": {
+      "title": "D-L6 DIS-L1-001 path propagation (C_sigma ⊆ P_sigma ⊆ R_sigma)",
+      "passed": true,
+      "detail": {
+        "R_sigma": [
+          "UEO_HX_001",
+          "UEO_NOZZLE_001",
+          "UEO_VALVE_001"
+        ],
+        "P_sigma": [
+          "UEO_HX_001",
+          "UEO_NOZZLE_001"
+        ],
+        "C_sigma": [
+          "UEO_HX_001"
+        ]
+      }
+    },
+    "T-P1-12": {
+      "title": "Local HTTP API E2E read/write & clean shutdown",
+      "passed": true,
+      "detail": {
+        "base_url": "http://127.0.0.1:60578",
+        "forbidden_calc_status": 403,
+        "promote_status": 200,
+        "audit_entries": 27
+      }
+    }
+  }
+}

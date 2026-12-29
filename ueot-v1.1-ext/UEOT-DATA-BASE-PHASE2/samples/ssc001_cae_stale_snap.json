@@ -1,0 +1,21 @@
+{
+  "sample_classification": "SYNTHETIC_OPEN_FORMAT_SAMPLE",
+  "notice": "Synthetic CAE stale-snapshot sample for B_baseline_snapshot fail-closed verification ONLY.",
+  "pkg_id": "CAE_PKG_BL03_STALE_SNAP",
+  "rep_cae_id": "REP_CAE_LUMPED_PUMP_001",
+  "ueo_id": "UEO_SSC_001",
+  "prop": "peak_casing_stress",
+  "calc_value": 141.2,
+  "unit": "MPa",
+  "target_cfg": "CFG_BL_03",
+  "input_snapshot_hash": "000000000000000000000000000000000000000000000000000000000000dead",
+  "solver_ver": "SyntheticFEA-2026.1",
+  "mesh_fingerprint": "sha256:mesh_bl03_v0_stale",
+  "bc_hash": "sha256:bc_bl03_v0_stale",
+  "converged": true,
+  "margin_ok": true,
+  "rep_params": {
+    "rated_flow": 500,
+    "dn": 200
+  }
+}

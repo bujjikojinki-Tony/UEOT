@@ -1,0 +1,1267 @@
+{
+  "schema_version": "1.0.0",
+  "ir_id": "UEOT-V1.1-EXT-SSOT-FOL-IR-20261217",
+  "status": "BRIDGE_SUBMITTED_PENDING_SUNNY_INDEPENDENT_REVIEW",
+  "tcb_classification": "PARTIALLY_MECHANIZED_SSOT_WITH_EXPLICIT_TCB",
+  "redlines": {
+    "UEOT-V1.0": "READ_ONLY",
+    "Baseline_Update": "NO_GO",
+    "Current_Verdict": "MAJOR_REVISION / NO_GO",
+    "theory_PASS": 0,
+    "Industrial_Validation": "NOT_RUN",
+    "CL-010a": "UNPROVEN",
+    "CL-010b": "UNPROVEN",
+    "global_originality_claim": "NOT_CLAIMED"
+  },
+  "baselines": {
+    "lean4_r3_dir": "UEOT-LEAN4-FORMALIZATION-R3",
+    "lean4_r3_sha256sums_sha256": "426ca65cd55a603338c40d7dcb698a050fe6c77f483029e503a23c0adc5606e4",
+    "cae_r3_dir": "UEOT-DATA-BASE-2D3D-CAE-R3",
+    "cae_r3_sha256sums_sha256": "23c094271bdc85e16eb8b8e17be56cac0671fdd3489b55e2e2a325c6b8068a6a"
+  },
+  "sorts": [
+    {
+      "name": "Entity",
+      "kind": "enum",
+      "domain_annotation": "finite_enum_16_in_z3 / polymorphic_types_UEO_Rep_Actor_in_lean4",
+      "constructors": [
+        "UEO_SSC_001", "UEO_SSC_002", "FP_001", "TYPE_CentrifugalPump",
+        "ROLE_SafetyInjectionPumpRole", "FUNC_SafetyInjectionFunction",
+        "REP_2D_PID_PUMP", "REP_3D_CAD_PUMP", "REP_3D_CAD_PUMP_2", "REP_CAE_NODE_PUMP",
+        "PROJ_PBS_001", "ID_Design_001",
+        "ACTOR_HumanChiefEngineer", "ACTOR_CAE_Solver_Tool", "ACTOR_LLM_AI", "OUT_CAE_RAW_001"
+      ]
+    },
+    {
+      "name": "Config",
+      "kind": "enum",
+      "domain_annotation": "finite_enum_2_in_z3 / polymorphic_Cfg_in_lean4",
+      "constructors": ["CFG_BL_03", "CFG_BL_04"]
+    },
+    {
+      "name": "Snapshot",
+      "kind": "enum",
+      "domain_annotation": "finite_enum_2_in_z3 / polymorphic_Hash_in_lean4",
+      "constructors": ["SNAP_BL_03", "SNAP_BL_04"]
+    },
+    {
+      "name": "ValueRole",
+      "kind": "enum",
+      "domain_annotation": "exact_4_constructor_match_z3_and_lean4",
+      "constructors": ["VR_REQUIRED", "VR_DESIGN", "VR_CALCULATED", "VR_TESTED"]
+    },
+    {
+      "name": "LifecycleStatus",
+      "kind": "enum",
+      "domain_annotation": "cae_r3_2_constructor_enum_for_exact_z3_equiv",
+      "constructors": ["ST_ACTIVE", "ST_SUPERSEDED"]
+    },
+    {
+      "name": "AssertionStatus3",
+      "kind": "enum",
+      "domain_annotation": "l4_r2_l1_3_constructor_enum_matching_lean4_r3_AssertionStatus",
+      "constructors": ["AS3_ACTIVE", "AS3_SUPERSEDED", "AS3_DELETED"]
+    },
+    {
+      "name": "Kleene3",
+      "kind": "enum",
+      "domain_annotation": "exact_3_constructor_strong_kleene_match",
+      "constructors": ["K3_T", "K3_F", "K3_U"]
+    },
+    {
+      "name": "Assertion",
+      "kind": "enum",
+      "domain_annotation": "finite_enum_3_in_z3 / polymorphic_AssertionCore_in_lean4",
+      "constructors": ["ASN_DESIGN_BL04", "ASN_CAE_BL03_HIST", "ASN_CAE_BL04_CALC"]
+    },
+    {
+      "name": "CAEPackage",
+      "kind": "enum",
+      "domain_annotation": "finite_enum_2_in_z3 / polymorphic_CAEPackageCore_in_lean4",
+      "constructors": ["PKG_BL03_STALE", "PKG_BL04_FRESH"]
+    },
+    {
+      "name": "DecisionContext",
+      "kind": "enum",
+      "domain_annotation": "finite_enum_2_in_z3",
+      "constructors": ["DC_DesignReview_BL03", "DC_DesignReview_BL04"]
+    },
+    {
+      "name": "ThreadStep",
+      "kind": "enum",
+      "domain_annotation": "finite_enum_2_in_z3_ax10_only",
+      "constructors": ["STEP_BL03", "STEP_BL04"]
+    },
+    {
+      "name": "RelEdge",
+      "kind": "enum",
+      "domain_annotation": "finite_4_edge_diamond_in_z3 / unbounded_ImpactGraph_in_lean4",
+      "constructors": ["E_2D_3D", "E_3D_CAE_STOPPED", "E_2D_PROC", "E_PROC_CAE"]
+    },
+    {
+      "name": "GranMap",
+      "kind": "enum",
+      "domain_annotation": "finite_enum_2_in_z3 / polymorphic_GranMap_in_lean4",
+      "constructors": ["GM_2D_3D_BL04", "GM_3D_CAE_BL04"]
+    },
+    {
+      "name": "Cardinality",
+      "kind": "enum",
+      "domain_annotation": "exact_3_constructor_match_z3_and_lean4",
+      "constructors": ["CARD_1_1", "CARD_1_N", "CARD_N_1"]
+    }
+  ],
+  "functions": [
+    {"name": "is_ueo", "params": ["Entity"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "is_identifier", "params": ["Entity"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "is_functional_position", "params": ["Entity"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "is_type", "params": ["Entity"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "is_role", "params": ["Entity"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "is_function", "params": ["Entity"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "is_representation", "params": ["Entity"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "is_projection", "params": ["Entity"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "is_ai_or_tool", "params": ["Entity"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "is_tool_output", "params": ["Entity"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "is_engineering_assertion", "params": ["Entity"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "is_human_governed_authority", "params": ["Entity"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "has_engineering_authority", "params": ["Entity"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "grants_formal_approval", "params": ["Entity"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "is_rep_2d", "params": ["Entity"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "is_rep_3d", "params": ["Entity"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "is_rep_cae", "params": ["Entity"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "anchor_ueo", "params": ["Entity"], "ret": "Entity", "scope": "cae_r3"},
+    {"name": "resolves_to", "params": ["Entity"], "ret": "Entity", "scope": "cae_r3"},
+    {"name": "ueo_type", "params": ["Entity"], "ret": "Entity", "scope": "cae_r3"},
+    {"name": "ueo_role", "params": ["Entity"], "ret": "Entity", "scope": "cae_r3"},
+    {"name": "ueo_function", "params": ["Entity"], "ret": "Entity", "scope": "cae_r3"},
+    {"name": "has_governed_scheme", "params": ["Entity"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "rep_cfg", "params": ["Entity"], "ret": "Config", "scope": "cae_r3"},
+    {"name": "rep_param_flow", "params": ["Entity"], "ret": "Int", "scope": "cae_r3"},
+    {"name": "cross_rep_blocked", "params": ["Entity", "Config"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "gm_has_src", "params": ["GranMap", "Entity"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "gm_has_dst", "params": ["GranMap", "Entity"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "gm_ueo_scope", "params": ["GranMap"], "ret": "Entity", "scope": "cae_r3"},
+    {"name": "gm_cfg", "params": ["GranMap"], "ret": "Config", "scope": "cae_r3"},
+    {"name": "gm_card", "params": ["GranMap"], "ret": "Cardinality", "scope": "cae_r3"},
+    {"name": "gm_approved", "params": ["GranMap"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "gm_authority", "params": ["GranMap"], "ret": "Entity", "scope": "cae_r3"},
+    {"name": "asn_subject", "params": ["Assertion"], "ret": "Entity", "scope": "cae_r3"},
+    {"name": "asn_config", "params": ["Assertion"], "ret": "Config", "scope": "cae_r3"},
+    {"name": "asn_t_from", "params": ["Assertion"], "ret": "Int", "scope": "cae_r3"},
+    {"name": "asn_t_to", "params": ["Assertion"], "ret": "Int", "scope": "cae_r3"},
+    {"name": "asn_status", "params": ["Assertion"], "ret": "LifecycleStatus", "scope": "cae_r3"},
+    {"name": "asn_value_role", "params": ["Assertion"], "ret": "ValueRole", "scope": "cae_r3"},
+    {"name": "has_value_role", "params": ["Assertion"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "has_context", "params": ["Assertion"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "has_configuration", "params": ["Assertion"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "asn_has_provenance", "params": ["Assertion"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "asn_authority_holder", "params": ["Assertion"], "ret": "Entity", "scope": "cae_r3"},
+    {"name": "asn_deleted", "params": ["Assertion"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "asn_is_false", "params": ["Assertion"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "asn_historically_queryable", "params": ["Assertion"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "applicable_pred", "params": ["Assertion", "Config", "Int"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "g_applicability", "params": ["Assertion", "DecisionContext"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "g_evidence", "params": ["Assertion", "DecisionContext"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "g_authority", "params": ["Assertion", "DecisionContext"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "g_assurance", "params": ["Assertion", "DecisionContext"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "g_governance", "params": ["Assertion", "DecisionContext"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "g_config_consistency", "params": ["Assertion", "DecisionContext"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "g_no_blocking_conflict", "params": ["Assertion", "DecisionContext"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "g_disposition_compat", "params": ["Assertion", "DecisionContext"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "acceptable", "params": ["Assertion", "DecisionContext"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "step_ueo", "params": ["ThreadStep"], "ret": "Entity", "scope": "cae_r3"},
+    {"name": "edge_reachable", "params": ["RelEdge"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "edge_typed", "params": ["RelEdge"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "edge_ruled", "params": ["RelEdge"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "edge_stopped", "params": ["RelEdge"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "potential_impact_edge", "params": ["RelEdge"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "confirmed_impact_edge", "params": ["RelEdge"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "cae_node_in_potential_impact", "params": [], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "active_cfg_snap", "params": ["Config"], "ret": "Snapshot", "scope": "cae_r3"},
+    {"name": "pkg_rep_cae", "params": ["CAEPackage"], "ret": "Entity", "scope": "cae_r3"},
+    {"name": "pkg_target_cfg", "params": ["CAEPackage"], "ret": "Config", "scope": "cae_r3"},
+    {"name": "pkg_input_snap", "params": ["CAEPackage"], "ret": "Snapshot", "scope": "cae_r3"},
+    {"name": "pkg_evidence_closed", "params": ["CAEPackage"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "pkg_margin_ok", "params": ["CAEPackage"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "pkg_snapshot_valid", "params": ["CAEPackage", "Config"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "promoted_to_calc", "params": ["CAEPackage", "Assertion", "Config"], "ret": "Bool", "scope": "cae_r3"},
+    {"name": "occupies", "params": ["Entity", "Entity"], "ret": "Bool", "scope": "bridge_ext"},
+    {"name": "fp_occupied_by", "params": ["Entity", "Entity"], "ret": "Bool", "scope": "bridge_ext"},
+    {"name": "asn_status3", "params": ["Assertion"], "ret": "AssertionStatus3", "scope": "bridge_ext"},
+    {"name": "asn_hist_queryable3", "params": ["Assertion"], "ret": "Bool", "scope": "bridge_ext"}
+  ],
+  "fol_axioms": [
+    {
+      "id": "AX-01",
+      "scope": "cae_r3_core",
+      "domain_annotation": "bounded_Entity_in_z3",
+      "description": "UEO, Identifier, and FunctionalPosition pairwise disjoint; every Identifier resolves to a UEO.",
+      "formula": {
+        "op": "forall",
+        "vars": [["x", "Entity"]],
+        "body": {
+          "op": "and",
+          "args": [
+            {"op": "not", "arg": {"op": "and", "args": [{"op": "app", "fn": "is_ueo", "args": [{"op": "var", "name": "x"}]}, {"op": "app", "fn": "is_identifier", "args": [{"op": "var", "name": "x"}]}]}},
+            {"op": "not", "arg": {"op": "and", "args": [{"op": "app", "fn": "is_ueo", "args": [{"op": "var", "name": "x"}]}, {"op": "app", "fn": "is_functional_position", "args": [{"op": "var", "name": "x"}]}]}},
+            {"op": "not", "arg": {"op": "and", "args": [{"op": "app", "fn": "is_identifier", "args": [{"op": "var", "name": "x"}]}, {"op": "app", "fn": "is_functional_position", "args": [{"op": "var", "name": "x"}]}]}},
+            {"op": "implies", "lhs": {"op": "app", "fn": "is_identifier", "args": [{"op": "var", "name": "x"}]}, "rhs": {"op": "app", "fn": "is_ueo", "args": [{"op": "app", "fn": "resolves_to", "args": [{"op": "var", "name": "x"}]}]}}
+          ]
+        }
+      }
+    },
+    {
+      "id": "AX-02",
+      "scope": "cae_r3_core",
+      "domain_annotation": "bounded_Entity_in_z3",
+      "description": "Type, Role, and Function pairwise disjoint; every UEO has a Type, Role, and Function.",
+      "formula": {
+        "op": "forall",
+        "vars": [["x", "Entity"]],
+        "body": {
+          "op": "and",
+          "args": [
+            {"op": "not", "arg": {"op": "and", "args": [{"op": "app", "fn": "is_type", "args": [{"op": "var", "name": "x"}]}, {"op": "app", "fn": "is_role", "args": [{"op": "var", "name": "x"}]}]}},
+            {"op": "not", "arg": {"op": "and", "args": [{"op": "app", "fn": "is_type", "args": [{"op": "var", "name": "x"}]}, {"op": "app", "fn": "is_function", "args": [{"op": "var", "name": "x"}]}]}},
+            {"op": "not", "arg": {"op": "and", "args": [{"op": "app", "fn": "is_role", "args": [{"op": "var", "name": "x"}]}, {"op": "app", "fn": "is_function", "args": [{"op": "var", "name": "x"}]}]}},
+            {"op": "implies", "lhs": {"op": "app", "fn": "is_ueo", "args": [{"op": "var", "name": "x"}]}, "rhs": {"op": "and", "args": [
+              {"op": "app", "fn": "is_type", "args": [{"op": "app", "fn": "ueo_type", "args": [{"op": "var", "name": "x"}]}]},
+              {"op": "app", "fn": "is_role", "args": [{"op": "app", "fn": "ueo_role", "args": [{"op": "var", "name": "x"}]}]},
+              {"op": "app", "fn": "is_function", "args": [{"op": "app", "fn": "ueo_function", "args": [{"op": "var", "name": "x"}]}]}
+            ]}}
+          ]
+        }
+      }
+    },
+    {
+      "id": "AX-02-OCCUPIES",
+      "scope": "bridge_ext",
+      "domain_annotation": "bidirectional_occupies_relation_both_z3_and_lean4",
+      "description": "AX-02 bidirectional occupies relation: occupies(u, fp) implies is_ueo(u) and is_functional_position(fp), and fp_occupied_by(fp, u) <-> occupies(u, fp).",
+      "formula": {
+        "op": "forall",
+        "vars": [["u", "Entity"], ["fp", "Entity"]],
+        "body": {
+          "op": "and",
+          "args": [
+            {
+              "op": "implies",
+              "lhs": {"op": "app", "fn": "occupies", "args": [{"op": "var", "name": "u"}, {"op": "var", "name": "fp"}]},
+              "rhs": {"op": "and", "args": [
+                {"op": "app", "fn": "is_ueo", "args": [{"op": "var", "name": "u"}]},
+                {"op": "app", "fn": "is_functional_position", "args": [{"op": "var", "name": "fp"}]}
+              ]}
+            },
+            {
+              "op": "iff",
+              "lhs": {"op": "app", "fn": "fp_occupied_by", "args": [{"op": "var", "name": "fp"}, {"op": "var", "name": "u"}]},
+              "rhs": {"op": "app", "fn": "occupies", "args": [{"op": "var", "name": "u"}, {"op": "var", "name": "fp"}]}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AX-03",
+      "scope": "cae_r3_core",
+      "domain_annotation": "bounded_Entity_in_z3",
+      "description": "Representation and UEO are disjoint; every Representation anchors to a UEO.",
+      "formula": {
+        "op": "forall",
+        "vars": [["x", "Entity"]],
+        "body": {
+          "op": "and",
+          "args": [
+            {"op": "not", "arg": {"op": "and", "args": [{"op": "app", "fn": "is_representation", "args": [{"op": "var", "name": "x"}]}, {"op": "app", "fn": "is_ueo", "args": [{"op": "var", "name": "x"}]}]}},
+            {"op": "implies", "lhs": {"op": "app", "fn": "is_representation", "args": [{"op": "var", "name": "x"}]}, "rhs": {"op": "app", "fn": "is_ueo", "args": [{"op": "app", "fn": "anchor_ueo", "args": [{"op": "var", "name": "x"}]}]}}
+          ]
+        }
+      }
+    },
+    {
+      "id": "AX-04",
+      "scope": "cae_r3_core",
+      "domain_annotation": "bounded_Entity_in_z3",
+      "description": "Projection disjoint from Representation, Type, UEO; every Projection anchors to UEO and has governed scheme.",
+      "formula": {
+        "op": "forall",
+        "vars": [["x", "Entity"]],
+        "body": {
+          "op": "and",
+          "args": [
+            {"op": "not", "arg": {"op": "and", "args": [{"op": "app", "fn": "is_projection", "args": [{"op": "var", "name": "x"}]}, {"op": "app", "fn": "is_representation", "args": [{"op": "var", "name": "x"}]}]}},
+            {"op": "not", "arg": {"op": "and", "args": [{"op": "app", "fn": "is_projection", "args": [{"op": "var", "name": "x"}]}, {"op": "app", "fn": "is_type", "args": [{"op": "var", "name": "x"}]}]}},
+            {"op": "not", "arg": {"op": "and", "args": [{"op": "app", "fn": "is_projection", "args": [{"op": "var", "name": "x"}]}, {"op": "app", "fn": "is_ueo", "args": [{"op": "var", "name": "x"}]}]}},
+            {"op": "implies", "lhs": {"op": "app", "fn": "is_projection", "args": [{"op": "var", "name": "x"}]}, "rhs": {"op": "and", "args": [
+              {"op": "app", "fn": "is_ueo", "args": [{"op": "app", "fn": "anchor_ueo", "args": [{"op": "var", "name": "x"}]}]},
+              {"op": "app", "fn": "has_governed_scheme", "args": [{"op": "var", "name": "x"}]}
+            ]}}
+          ]
+        }
+      }
+    },
+    {
+      "id": "AX-05",
+      "scope": "cae_r3_core",
+      "domain_annotation": "bounded_Entity_in_z3",
+      "description": "UEO disjoint from Type, Role, and Function.",
+      "formula": {
+        "op": "forall",
+        "vars": [["x", "Entity"]],
+        "body": {
+          "op": "and",
+          "args": [
+            {"op": "not", "arg": {"op": "and", "args": [{"op": "app", "fn": "is_ueo", "args": [{"op": "var", "name": "x"}]}, {"op": "app", "fn": "is_type", "args": [{"op": "var", "name": "x"}]}]}},
+            {"op": "not", "arg": {"op": "and", "args": [{"op": "app", "fn": "is_ueo", "args": [{"op": "var", "name": "x"}]}, {"op": "app", "fn": "is_role", "args": [{"op": "var", "name": "x"}]}]}},
+            {"op": "not", "arg": {"op": "and", "args": [{"op": "app", "fn": "is_ueo", "args": [{"op": "var", "name": "x"}]}, {"op": "app", "fn": "is_function", "args": [{"op": "var", "name": "x"}]}]}}
+          ]
+        }
+      }
+    },
+    {
+      "id": "AX-06",
+      "scope": "cae_r3_core",
+      "domain_annotation": "half_open_interval_int_both_z3_and_lean4",
+      "description": "Half-open valid-time interval t_from < t_to and applicability predicate definition.",
+      "formula": {
+        "op": "forall",
+        "vars": [["a", "Assertion"], ["c", "Config"], ["t", "Int"]],
+        "body": {
+          "op": "and",
+          "args": [
+            {"op": "lt", "lhs": {"op": "app", "fn": "asn_t_from", "args": [{"op": "var", "name": "a"}]}, "rhs": {"op": "app", "fn": "asn_t_to", "args": [{"op": "var", "name": "a"}]}},
+            {
+              "op": "iff",
+              "lhs": {"op": "app", "fn": "applicable_pred", "args": [{"op": "var", "name": "a"}, {"op": "var", "name": "c"}, {"op": "var", "name": "t"}]},
+              "rhs": {"op": "and", "args": [
+                {"op": "eq", "lhs": {"op": "app", "fn": "asn_config", "args": [{"op": "var", "name": "a"}]}, "rhs": {"op": "var", "name": "c"}},
+                {"op": "le", "lhs": {"op": "app", "fn": "asn_t_from", "args": [{"op": "var", "name": "a"}]}, "rhs": {"op": "var", "name": "t"}},
+                {"op": "lt", "lhs": {"op": "var", "name": "t"}, "rhs": {"op": "app", "fn": "asn_t_to", "args": [{"op": "var", "name": "a"}]}}
+              ]}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AX-07",
+      "scope": "cae_r3_core",
+      "domain_annotation": "bounded_Assertion_in_z3",
+      "description": "Assertion qualification requirements including subject UEO and engineering authority holder.",
+      "formula": {
+        "op": "forall",
+        "vars": [["a", "Assertion"]],
+        "body": {
+          "op": "and",
+          "args": [
+            {"op": "app", "fn": "is_ueo", "args": [{"op": "app", "fn": "asn_subject", "args": [{"op": "var", "name": "a"}]}]},
+            {"op": "app", "fn": "has_value_role", "args": [{"op": "var", "name": "a"}]},
+            {"op": "app", "fn": "has_context", "args": [{"op": "var", "name": "a"}]},
+            {"op": "app", "fn": "has_configuration", "args": [{"op": "var", "name": "a"}]},
+            {"op": "app", "fn": "asn_has_provenance", "args": [{"op": "var", "name": "a"}]},
+            {"op": "app", "fn": "has_engineering_authority", "args": [{"op": "app", "fn": "asn_authority_holder", "args": [{"op": "var", "name": "a"}]}]}
+          ]
+        }
+      }
+    },
+    {
+      "id": "AX-08",
+      "scope": "cae_r3_core",
+      "domain_annotation": "8_gate_boolean_lattice_in_z3 / unbounded_Kleene3_in_lean4",
+      "description": "8-way acceptance gate conjunction.",
+      "formula": {
+        "op": "forall",
+        "vars": [["a", "Assertion"], ["d", "DecisionContext"]],
+        "body": {
+          "op": "iff",
+          "lhs": {"op": "app", "fn": "acceptable", "args": [{"op": "var", "name": "a"}, {"op": "var", "name": "d"}]},
+          "rhs": {
+            "op": "and",
+            "args": [
+              {"op": "app", "fn": "g_applicability", "args": [{"op": "var", "name": "a"}, {"op": "var", "name": "d"}]},
+              {"op": "app", "fn": "g_evidence", "args": [{"op": "var", "name": "a"}, {"op": "var", "name": "d"}]},
+              {"op": "app", "fn": "g_authority", "args": [{"op": "var", "name": "a"}, {"op": "var", "name": "d"}]},
+              {"op": "app", "fn": "g_assurance", "args": [{"op": "var", "name": "a"}, {"op": "var", "name": "d"}]},
+              {"op": "app", "fn": "g_governance", "args": [{"op": "var", "name": "a"}, {"op": "var", "name": "d"}]},
+              {"op": "app", "fn": "g_config_consistency", "args": [{"op": "var", "name": "a"}, {"op": "var", "name": "d"}]},
+              {"op": "app", "fn": "g_no_blocking_conflict", "args": [{"op": "var", "name": "a"}, {"op": "var", "name": "d"}]},
+              {"op": "app", "fn": "g_disposition_compat", "args": [{"op": "var", "name": "a"}, {"op": "var", "name": "d"}]}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "AX-09",
+      "scope": "cae_r3_core",
+      "domain_annotation": "cae_r3_2_constructor_LifecycleStatus",
+      "description": "Superseded assertions are never deleted, never marked false, and remain historically queryable.",
+      "formula": {
+        "op": "forall",
+        "vars": [["a", "Assertion"]],
+        "body": {
+          "op": "implies",
+          "lhs": {"op": "eq", "lhs": {"op": "app", "fn": "asn_status", "args": [{"op": "var", "name": "a"}]}, "rhs": {"op": "const", "sort": "LifecycleStatus", "name": "ST_SUPERSEDED"}},
+          "rhs": {
+            "op": "and",
+            "args": [
+              {"op": "not", "arg": {"op": "app", "fn": "asn_deleted", "args": [{"op": "var", "name": "a"}]}},
+              {"op": "not", "arg": {"op": "app", "fn": "asn_is_false", "args": [{"op": "var", "name": "a"}]}},
+              {"op": "app", "fn": "asn_historically_queryable", "args": [{"op": "var", "name": "a"}]}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "AX-09-STATUS3",
+      "scope": "bridge_ext",
+      "domain_annotation": "l4_r2_l1_3_constructor_AssertionStatus3_both_z3_and_lean4",
+      "description": "Three-constructor AssertionStatus (active | superseded | deleted) historical queryability biconditional matching Lean 4 R3 L4-R2-L1.",
+      "formula": {
+        "op": "forall",
+        "vars": [["a", "Assertion"]],
+        "body": {
+          "op": "iff",
+          "lhs": {"op": "app", "fn": "asn_hist_queryable3", "args": [{"op": "var", "name": "a"}]},
+          "rhs": {
+            "op": "and",
+            "args": [
+              {"op": "not", "arg": {"op": "app", "fn": "asn_deleted", "args": [{"op": "var", "name": "a"}]}},
+              {
+                "op": "or",
+                "args": [
+                  {"op": "eq", "lhs": {"op": "app", "fn": "asn_status3", "args": [{"op": "var", "name": "a"}]}, "rhs": {"op": "const", "sort": "AssertionStatus3", "name": "AS3_ACTIVE"}},
+                  {"op": "eq", "lhs": {"op": "app", "fn": "asn_status3", "args": [{"op": "var", "name": "a"}]}, "rhs": {"op": "const", "sort": "AssertionStatus3", "name": "AS3_SUPERSEDED"}}
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "AX-10",
+      "scope": "cae_r3_core",
+      "domain_annotation": "z3_only_ThreadStep_anchoring",
+      "description": "Every digital thread step anchors to a UEO.",
+      "formula": {
+        "op": "forall",
+        "vars": [["s", "ThreadStep"]],
+        "body": {"op": "app", "fn": "is_ueo", "args": [{"op": "app", "fn": "step_ueo", "args": [{"op": "var", "name": "s"}]}]}
+      }
+    },
+    {
+      "id": "AX-11",
+      "scope": "cae_r3_core",
+      "domain_annotation": "single_edge_subset_in_z3 / unbounded_path_closure_in_lean4",
+      "description": "Confirmed impact edge subset of potential impact edge subset of reachable, typed, ruled, unstopped edge.",
+      "formula": {
+        "op": "forall",
+        "vars": [["ed", "RelEdge"]],
+        "body": {
+          "op": "and",
+          "args": [
+            {"op": "implies", "lhs": {"op": "app", "fn": "confirmed_impact_edge", "args": [{"op": "var", "name": "ed"}]}, "rhs": {"op": "app", "fn": "potential_impact_edge", "args": [{"op": "var", "name": "ed"}]}},
+            {
+              "op": "implies",
+              "lhs": {"op": "app", "fn": "potential_impact_edge", "args": [{"op": "var", "name": "ed"}]},
+              "rhs": {
+                "op": "and",
+                "args": [
+                  {"op": "app", "fn": "edge_reachable", "args": [{"op": "var", "name": "ed"}]},
+                  {"op": "app", "fn": "edge_typed", "args": [{"op": "var", "name": "ed"}]},
+                  {"op": "app", "fn": "edge_ruled", "args": [{"op": "var", "name": "ed"}]},
+                  {"op": "not", "arg": {"op": "app", "fn": "edge_stopped", "args": [{"op": "var", "name": "ed"}]}}
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AX-12",
+      "scope": "cae_r3_core",
+      "domain_annotation": "human_authority_isolation",
+      "description": "AI/Tool has no engineering authority and grants no formal approval; engineering authority requires human governance; tool outputs are disjoint from engineering assertions.",
+      "formula": {
+        "op": "forall",
+        "vars": [["x", "Entity"]],
+        "body": {
+          "op": "and",
+          "args": [
+            {
+              "op": "implies",
+              "lhs": {"op": "app", "fn": "is_ai_or_tool", "args": [{"op": "var", "name": "x"}]},
+              "rhs": {"op": "and", "args": [
+                {"op": "not", "arg": {"op": "app", "fn": "has_engineering_authority", "args": [{"op": "var", "name": "x"}]}},
+                {"op": "not", "arg": {"op": "app", "fn": "grants_formal_approval", "args": [{"op": "var", "name": "x"}]}}
+              ]}
+            },
+            {
+              "op": "implies",
+              "lhs": {"op": "app", "fn": "has_engineering_authority", "args": [{"op": "var", "name": "x"}]},
+              "rhs": {"op": "app", "fn": "is_human_governed_authority", "args": [{"op": "var", "name": "x"}]}
+            },
+            {
+              "op": "not",
+              "arg": {"op": "and", "args": [
+                {"op": "app", "fn": "is_tool_output", "args": [{"op": "var", "name": "x"}]},
+                {"op": "app", "fn": "is_engineering_assertion", "args": [{"op": "var", "name": "x"}]}
+              ]}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "EXT-01",
+      "scope": "cae_r3_ext",
+      "domain_annotation": "fol_predicates_in_z3 / inductive_RepClass_disjointness_in_lean4",
+      "description": "2D, 3D, and CAE representation classes are subsets of Representation and pairwise disjoint.",
+      "formula": {
+        "op": "forall",
+        "vars": [["x", "Entity"]],
+        "body": {
+          "op": "and",
+          "args": [
+            {
+              "op": "implies",
+              "lhs": {"op": "or", "args": [
+                {"op": "app", "fn": "is_rep_2d", "args": [{"op": "var", "name": "x"}]},
+                {"op": "app", "fn": "is_rep_3d", "args": [{"op": "var", "name": "x"}]},
+                {"op": "app", "fn": "is_rep_cae", "args": [{"op": "var", "name": "x"}]}
+              ]},
+              "rhs": {"op": "app", "fn": "is_representation", "args": [{"op": "var", "name": "x"}]}
+            },
+            {"op": "not", "arg": {"op": "and", "args": [{"op": "app", "fn": "is_rep_2d", "args": [{"op": "var", "name": "x"}]}, {"op": "app", "fn": "is_rep_3d", "args": [{"op": "var", "name": "x"}]}]}},
+            {"op": "not", "arg": {"op": "and", "args": [{"op": "app", "fn": "is_rep_2d", "args": [{"op": "var", "name": "x"}]}, {"op": "app", "fn": "is_rep_cae", "args": [{"op": "var", "name": "x"}]}]}},
+            {"op": "not", "arg": {"op": "and", "args": [{"op": "app", "fn": "is_rep_3d", "args": [{"op": "var", "name": "x"}]}, {"op": "app", "fn": "is_rep_cae", "args": [{"op": "var", "name": "x"}]}]}}
+          ]
+        }
+      }
+    },
+    {
+      "id": "EXT-02",
+      "scope": "cae_r3_ext",
+      "domain_annotation": "cross_object_cae_replay_prevention",
+      "description": "Promoted CAE assertion subject must match the anchor UEO of the CAE package representation.",
+      "formula": {
+        "op": "forall",
+        "vars": [["p", "CAEPackage"], ["a", "Assertion"], ["c", "Config"]],
+        "body": {
+          "op": "implies",
+          "lhs": {"op": "app", "fn": "promoted_to_calc", "args": [{"op": "var", "name": "p"}, {"op": "var", "name": "a"}, {"op": "var", "name": "c"}]},
+          "rhs": {"op": "eq", "lhs": {"op": "app", "fn": "asn_subject", "args": [{"op": "var", "name": "a"}]}, "rhs": {"op": "app", "fn": "anchor_ueo", "args": [{"op": "app", "fn": "pkg_rep_cae", "args": [{"op": "var", "name": "p"}]}]}}
+        }
+      }
+    },
+    {
+      "id": "EXT-03",
+      "scope": "cae_r3_ext",
+      "domain_annotation": "total_int_flow_in_z3 / polymorphic_Option_Val_in_lean4",
+      "description": "2D/3D parameter mismatch under same UEO and Config triggers cross_rep_blocked.",
+      "formula": {
+        "op": "forall",
+        "vars": [["r1", "Entity"], ["r2", "Entity"]],
+        "body": {
+          "op": "implies",
+          "lhs": {
+            "op": "and",
+            "args": [
+              {"op": "app", "fn": "is_rep_2d", "args": [{"op": "var", "name": "r1"}]},
+              {"op": "app", "fn": "is_rep_3d", "args": [{"op": "var", "name": "r2"}]},
+              {"op": "eq", "lhs": {"op": "app", "fn": "anchor_ueo", "args": [{"op": "var", "name": "r1"}]}, "rhs": {"op": "app", "fn": "anchor_ueo", "args": [{"op": "var", "name": "r2"}]}},
+              {"op": "eq", "lhs": {"op": "app", "fn": "rep_cfg", "args": [{"op": "var", "name": "r1"}]}, "rhs": {"op": "app", "fn": "rep_cfg", "args": [{"op": "var", "name": "r2"}]}},
+              {"op": "neq", "lhs": {"op": "app", "fn": "rep_param_flow", "args": [{"op": "var", "name": "r1"}]}, "rhs": {"op": "app", "fn": "rep_param_flow", "args": [{"op": "var", "name": "r2"}]}}
+            ]
+          },
+          "rhs": {"op": "app", "fn": "cross_rep_blocked", "args": [{"op": "app", "fn": "anchor_ueo", "args": [{"op": "var", "name": "r1"}]}, {"op": "app", "fn": "rep_cfg", "args": [{"op": "var", "name": "r1"}]}]}
+        }
+      }
+    },
+    {
+      "id": "EXT-04",
+      "scope": "cae_r3_ext",
+      "domain_annotation": "cae_package_class_and_snapshot_freshness",
+      "description": "CAE package representation is repCAE; snapshot validity iff target_cfg == c and input_snap == active_cfg_snap(c).",
+      "formula": {
+        "op": "forall",
+        "vars": [["p", "CAEPackage"], ["c", "Config"]],
+        "body": {
+          "op": "and",
+          "args": [
+            {"op": "app", "fn": "is_rep_cae", "args": [{"op": "app", "fn": "pkg_rep_cae", "args": [{"op": "var", "name": "p"}]}]},
+            {
+              "op": "iff",
+              "lhs": {"op": "app", "fn": "pkg_snapshot_valid", "args": [{"op": "var", "name": "p"}, {"op": "var", "name": "c"}]},
+              "rhs": {"op": "and", "args": [
+                {"op": "eq", "lhs": {"op": "app", "fn": "pkg_target_cfg", "args": [{"op": "var", "name": "p"}]}, "rhs": {"op": "var", "name": "c"}},
+                {"op": "eq", "lhs": {"op": "app", "fn": "pkg_input_snap", "args": [{"op": "var", "name": "p"}]}, "rhs": {"op": "app", "fn": "active_cfg_snap", "args": [{"op": "var", "name": "c"}]}}
+              ]}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "EXT-05",
+      "scope": "cae_r3_ext",
+      "domain_annotation": "cae_promotion_gating_both_z3_and_lean4",
+      "description": "CAE promotion requires valid snapshot, evidence closure, margin OK, VR_CALCULATED, matching config, and human-governed non-AI authority.",
+      "formula": {
+        "op": "forall",
+        "vars": [["p", "CAEPackage"], ["a", "Assertion"], ["c", "Config"]],
+        "body": {
+          "op": "implies",
+          "lhs": {"op": "app", "fn": "promoted_to_calc", "args": [{"op": "var", "name": "p"}, {"op": "var", "name": "a"}, {"op": "var", "name": "c"}]},
+          "rhs": {
+            "op": "and",
+            "args": [
+              {"op": "app", "fn": "pkg_snapshot_valid", "args": [{"op": "var", "name": "p"}, {"op": "var", "name": "c"}]},
+              {"op": "app", "fn": "pkg_evidence_closed", "args": [{"op": "var", "name": "p"}]},
+              {"op": "app", "fn": "pkg_margin_ok", "args": [{"op": "var", "name": "p"}]},
+              {"op": "eq", "lhs": {"op": "app", "fn": "asn_value_role", "args": [{"op": "var", "name": "a"}]}, "rhs": {"op": "const", "sort": "ValueRole", "name": "VR_CALCULATED"}},
+              {"op": "eq", "lhs": {"op": "app", "fn": "asn_config", "args": [{"op": "var", "name": "a"}]}, "rhs": {"op": "var", "name": "c"}},
+              {"op": "app", "fn": "is_human_governed_authority", "args": [{"op": "app", "fn": "asn_authority_holder", "args": [{"op": "var", "name": "a"}]}]},
+              {"op": "not", "arg": {"op": "app", "fn": "is_ai_or_tool", "args": [{"op": "app", "fn": "asn_authority_holder", "args": [{"op": "var", "name": "a"}]}]}}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "EXT-06",
+      "scope": "cae_r3_ext",
+      "domain_annotation": "finite_4_node_diamond_in_z3 / unbounded_ImpactGraph_in_lean4",
+      "description": "4-node diamond parallel-bypass impact propagation biconditional.",
+      "formula": {
+        "op": "iff",
+        "lhs": {"op": "app", "fn": "cae_node_in_potential_impact", "args": []},
+        "rhs": {
+          "op": "or",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {"op": "app", "fn": "edge_reachable", "args": [{"op": "const", "sort": "RelEdge", "name": "E_2D_3D"}]},
+                {"op": "app", "fn": "edge_typed", "args": [{"op": "const", "sort": "RelEdge", "name": "E_2D_3D"}]},
+                {"op": "app", "fn": "edge_ruled", "args": [{"op": "const", "sort": "RelEdge", "name": "E_2D_3D"}]},
+                {"op": "not", "arg": {"op": "app", "fn": "edge_stopped", "args": [{"op": "const", "sort": "RelEdge", "name": "E_2D_3D"}]}},
+                {"op": "app", "fn": "edge_reachable", "args": [{"op": "const", "sort": "RelEdge", "name": "E_3D_CAE_STOPPED"}]},
+                {"op": "app", "fn": "edge_typed", "args": [{"op": "const", "sort": "RelEdge", "name": "E_3D_CAE_STOPPED"}]},
+                {"op": "app", "fn": "edge_ruled", "args": [{"op": "const", "sort": "RelEdge", "name": "E_3D_CAE_STOPPED"}]},
+                {"op": "not", "arg": {"op": "app", "fn": "edge_stopped", "args": [{"op": "const", "sort": "RelEdge", "name": "E_3D_CAE_STOPPED"}]}}
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {"op": "app", "fn": "edge_reachable", "args": [{"op": "const", "sort": "RelEdge", "name": "E_2D_PROC"}]},
+                {"op": "app", "fn": "edge_typed", "args": [{"op": "const", "sort": "RelEdge", "name": "E_2D_PROC"}]},
+                {"op": "app", "fn": "edge_ruled", "args": [{"op": "const", "sort": "RelEdge", "name": "E_2D_PROC"}]},
+                {"op": "not", "arg": {"op": "app", "fn": "edge_stopped", "args": [{"op": "const", "sort": "RelEdge", "name": "E_2D_PROC"}]}},
+                {"op": "app", "fn": "edge_reachable", "args": [{"op": "const", "sort": "RelEdge", "name": "E_PROC_CAE"}]},
+                {"op": "app", "fn": "edge_typed", "args": [{"op": "const", "sort": "RelEdge", "name": "E_PROC_CAE"}]},
+                {"op": "app", "fn": "edge_ruled", "args": [{"op": "const", "sort": "RelEdge", "name": "E_PROC_CAE"}]},
+                {"op": "not", "arg": {"op": "app", "fn": "edge_stopped", "args": [{"op": "const", "sort": "RelEdge", "name": "E_PROC_CAE"}]}}
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "EXT-07",
+      "scope": "cae_r3_ext",
+      "domain_annotation": "finite_Entity_cardinality_sum_in_z3 / unbounded_List_length_in_lean4",
+      "description": "Approved GranMap non-emptiness, cardinality (1:1, 1:N, N:1), scope anchoring, human authority, src/dst disjointness, and cross-member mismatch blocking.",
+      "formula": {
+        "op": "forall",
+        "vars": [["gm", "GranMap"]],
+        "body": {
+          "op": "implies",
+          "lhs": {"op": "app", "fn": "gm_approved", "args": [{"op": "var", "name": "gm"}]},
+          "rhs": {
+            "op": "and",
+            "args": [
+              {"op": "ge", "lhs": {"op": "count_finite", "pred": "gm_has_src", "fixed_args": [{"op": "var", "name": "gm"}], "domain": "Entity"}, "rhs": {"op": "int", "value": 1}},
+              {"op": "ge", "lhs": {"op": "count_finite", "pred": "gm_has_dst", "fixed_args": [{"op": "var", "name": "gm"}], "domain": "Entity"}, "rhs": {"op": "int", "value": 1}},
+              {
+                "op": "implies",
+                "lhs": {"op": "eq", "lhs": {"op": "app", "fn": "gm_card", "args": [{"op": "var", "name": "gm"}]}, "rhs": {"op": "const", "sort": "Cardinality", "name": "CARD_1_1"}},
+                "rhs": {"op": "and", "args": [
+                  {"op": "eq", "lhs": {"op": "count_finite", "pred": "gm_has_src", "fixed_args": [{"op": "var", "name": "gm"}], "domain": "Entity"}, "rhs": {"op": "int", "value": 1}},
+                  {"op": "eq", "lhs": {"op": "count_finite", "pred": "gm_has_dst", "fixed_args": [{"op": "var", "name": "gm"}], "domain": "Entity"}, "rhs": {"op": "int", "value": 1}}
+                ]}
+              },
+              {
+                "op": "implies",
+                "lhs": {"op": "eq", "lhs": {"op": "app", "fn": "gm_card", "args": [{"op": "var", "name": "gm"}]}, "rhs": {"op": "const", "sort": "Cardinality", "name": "CARD_1_N"}},
+                "rhs": {"op": "and", "args": [
+                  {"op": "eq", "lhs": {"op": "count_finite", "pred": "gm_has_src", "fixed_args": [{"op": "var", "name": "gm"}], "domain": "Entity"}, "rhs": {"op": "int", "value": 1}},
+                  {"op": "ge", "lhs": {"op": "count_finite", "pred": "gm_has_dst", "fixed_args": [{"op": "var", "name": "gm"}], "domain": "Entity"}, "rhs": {"op": "int", "value": 2}}
+                ]}
+              },
+              {
+                "op": "implies",
+                "lhs": {"op": "eq", "lhs": {"op": "app", "fn": "gm_card", "args": [{"op": "var", "name": "gm"}]}, "rhs": {"op": "const", "sort": "Cardinality", "name": "CARD_N_1"}},
+                "rhs": {"op": "and", "args": [
+                  {"op": "ge", "lhs": {"op": "count_finite", "pred": "gm_has_src", "fixed_args": [{"op": "var", "name": "gm"}], "domain": "Entity"}, "rhs": {"op": "int", "value": 2}},
+                  {"op": "eq", "lhs": {"op": "count_finite", "pred": "gm_has_dst", "fixed_args": [{"op": "var", "name": "gm"}], "domain": "Entity"}, "rhs": {"op": "int", "value": 1}}
+                ]}
+              },
+              {"op": "app", "fn": "is_ueo", "args": [{"op": "app", "fn": "gm_ueo_scope", "args": [{"op": "var", "name": "gm"}]}]},
+              {"op": "app", "fn": "is_human_governed_authority", "args": [{"op": "app", "fn": "gm_authority", "args": [{"op": "var", "name": "gm"}]}]},
+              {"op": "not", "arg": {"op": "app", "fn": "is_ai_or_tool", "args": [{"op": "app", "fn": "gm_authority", "args": [{"op": "var", "name": "gm"}]}]}},
+              {
+                "op": "forall_finite",
+                "var": ["ent", "Entity"],
+                "body": {
+                  "op": "and",
+                  "args": [
+                    {"op": "not", "arg": {"op": "and", "args": [
+                      {"op": "app", "fn": "gm_has_src", "args": [{"op": "var", "name": "gm"}, {"op": "var", "name": "ent"}]},
+                      {"op": "app", "fn": "gm_has_dst", "args": [{"op": "var", "name": "gm"}, {"op": "var", "name": "ent"}]}
+                    ]}},
+                    {
+                      "op": "implies",
+                      "lhs": {"op": "app", "fn": "gm_has_src", "args": [{"op": "var", "name": "gm"}, {"op": "var", "name": "ent"}]},
+                      "rhs": {"op": "and", "args": [
+                        {"op": "app", "fn": "is_representation", "args": [{"op": "var", "name": "ent"}]},
+                        {"op": "eq", "lhs": {"op": "app", "fn": "anchor_ueo", "args": [{"op": "var", "name": "ent"}]}, "rhs": {"op": "app", "fn": "gm_ueo_scope", "args": [{"op": "var", "name": "gm"}]}},
+                        {"op": "eq", "lhs": {"op": "app", "fn": "rep_cfg", "args": [{"op": "var", "name": "ent"}]}, "rhs": {"op": "app", "fn": "gm_cfg", "args": [{"op": "var", "name": "gm"}]}}
+                      ]}
+                    },
+                    {
+                      "op": "implies",
+                      "lhs": {"op": "app", "fn": "gm_has_dst", "args": [{"op": "var", "name": "gm"}, {"op": "var", "name": "ent"}]},
+                      "rhs": {"op": "and", "args": [
+                        {"op": "app", "fn": "is_representation", "args": [{"op": "var", "name": "ent"}]},
+                        {"op": "eq", "lhs": {"op": "app", "fn": "anchor_ueo", "args": [{"op": "var", "name": "ent"}]}, "rhs": {"op": "app", "fn": "gm_ueo_scope", "args": [{"op": "var", "name": "gm"}]}},
+                        {"op": "eq", "lhs": {"op": "app", "fn": "rep_cfg", "args": [{"op": "var", "name": "ent"}]}, "rhs": {"op": "app", "fn": "gm_cfg", "args": [{"op": "var", "name": "gm"}]}}
+                      ]}
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "forall",
+                "vars": [["r1", "Entity"], ["r2", "Entity"]],
+                "body": {
+                  "op": "implies",
+                  "lhs": {"op": "and", "args": [
+                    {"op": "app", "fn": "gm_has_src", "args": [{"op": "var", "name": "gm"}, {"op": "var", "name": "r1"}]},
+                    {"op": "app", "fn": "gm_has_dst", "args": [{"op": "var", "name": "gm"}, {"op": "var", "name": "r2"}]},
+                    {"op": "neq", "lhs": {"op": "app", "fn": "rep_param_flow", "args": [{"op": "var", "name": "r1"}]}, "rhs": {"op": "app", "fn": "rep_param_flow", "args": [{"op": "var", "name": "r2"}]}}
+                  ]},
+                  "rhs": {"op": "app", "fn": "cross_rep_blocked", "args": [{"op": "app", "fn": "gm_ueo_scope", "args": [{"op": "var", "name": "gm"}]}, {"op": "app", "fn": "gm_cfg", "args": [{"op": "var", "name": "gm"}]}]}
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "lean_unbounded_specs": [
+    {
+      "id": "gen_EXT01_repClassDisjoint",
+      "axiom_ref": "EXT-01",
+      "type_params": ["Rep"],
+      "params": [["classOf", "Rep → UEOT.RepClass"], ["r", "Rep"]],
+      "ret": "Prop",
+      "formula": {
+        "op": "and",
+        "args": [
+          {"op": "not", "arg": {"op": "and", "args": [
+            {"op": "eq", "lhs": {"op": "app", "fn": "classOf", "args": [{"op": "var", "name": "r"}]}, "rhs": {"op": "raw", "code": "UEOT.RepClass.rep2D"}},
+            {"op": "eq", "lhs": {"op": "app", "fn": "classOf", "args": [{"op": "var", "name": "r"}]}, "rhs": {"op": "raw", "code": "UEOT.RepClass.rep3D"}}
+          ]}},
+          {"op": "not", "arg": {"op": "and", "args": [
+            {"op": "eq", "lhs": {"op": "app", "fn": "classOf", "args": [{"op": "var", "name": "r"}]}, "rhs": {"op": "raw", "code": "UEOT.RepClass.rep3D"}},
+            {"op": "eq", "lhs": {"op": "app", "fn": "classOf", "args": [{"op": "var", "name": "r"}]}, "rhs": {"op": "raw", "code": "UEOT.RepClass.repCAE"}}
+          ]}},
+          {"op": "not", "arg": {"op": "and", "args": [
+            {"op": "eq", "lhs": {"op": "app", "fn": "classOf", "args": [{"op": "var", "name": "r"}]}, "rhs": {"op": "raw", "code": "UEOT.RepClass.rep2D"}},
+            {"op": "eq", "lhs": {"op": "app", "fn": "classOf", "args": [{"op": "var", "name": "r"}]}, "rhs": {"op": "raw", "code": "UEOT.RepClass.repCAE"}}
+          ]}}
+        ]
+      }
+    },
+    {
+      "id": "gen_EXT02_validCAEPromotionBinding",
+      "axiom_ref": "EXT-02",
+      "type_params": ["UEO", "Rep", "Cfg", "Actor", "PropKey", "Val", "Hash"],
+      "params": [
+        ["anchorOf", "Rep → UEO"],
+        ["classOf", "Rep → UEOT.RepClass"],
+        ["pkg", "UEOT.CAEPackageCore UEO Rep Cfg Hash"],
+        ["asn", "UEOT.AssertionCore UEO Actor PropKey Val Cfg"]
+      ],
+      "ret": "Prop",
+      "formula": {
+        "op": "and",
+        "args": [
+          {"op": "eq", "lhs": {"op": "raw", "code": "asn.role"}, "rhs": {"op": "raw", "code": "UEOT.ValueRole.calculated"}},
+          {"op": "eq", "lhs": {"op": "app", "fn": "classOf", "args": [{"op": "raw", "code": "pkg.repCae"}]}, "rhs": {"op": "raw", "code": "UEOT.RepClass.repCAE"}},
+          {"op": "eq", "lhs": {"op": "raw", "code": "pkg.pkgUeo"}, "rhs": {"op": "app", "fn": "anchorOf", "args": [{"op": "raw", "code": "pkg.repCae"}]}},
+          {"op": "eq", "lhs": {"op": "raw", "code": "asn.subjectUeo"}, "rhs": {"op": "app", "fn": "anchorOf", "args": [{"op": "raw", "code": "pkg.repCae"}]}}
+        ]
+      }
+    },
+    {
+      "id": "gen_EXT03_hasParamMismatch",
+      "axiom_ref": "EXT-03",
+      "type_params": ["Rep", "PropKey", "Val"],
+      "params": [
+        ["reps", "List Rep"],
+        ["paramVal", "Rep → PropKey → Option Val"],
+        ["p", "PropKey"]
+      ],
+      "ret": "Prop",
+      "formula": {
+        "op": "or",
+        "args": [
+          {
+            "op": "exists",
+            "vars": [["r", "Rep"]],
+            "body": {"op": "and", "args": [
+              {"op": "mem", "elem": {"op": "var", "name": "r"}, "list": {"op": "var", "name": "reps"}},
+              {"op": "eq", "lhs": {"op": "app", "fn": "paramVal", "args": [{"op": "var", "name": "r"}, {"op": "var", "name": "p"}]}, "rhs": {"op": "raw", "code": "none"}}
+            ]}
+          },
+          {
+            "op": "exists",
+            "vars": [["r1", "Rep"], ["r2", "Rep"], ["v1", "Val"], ["v2", "Val"]],
+            "body": {"op": "and", "args": [
+              {"op": "mem", "elem": {"op": "var", "name": "r1"}, "list": {"op": "var", "name": "reps"}},
+              {"op": "mem", "elem": {"op": "var", "name": "r2"}, "list": {"op": "var", "name": "reps"}},
+              {"op": "eq", "lhs": {"op": "app", "fn": "paramVal", "args": [{"op": "var", "name": "r1"}, {"op": "var", "name": "p"}]}, "rhs": {"op": "raw", "code": "some v1"}},
+              {"op": "eq", "lhs": {"op": "app", "fn": "paramVal", "args": [{"op": "var", "name": "r2"}, {"op": "var", "name": "p"}]}, "rhs": {"op": "raw", "code": "some v2"}},
+              {"op": "neq", "lhs": {"op": "var", "name": "v1"}, "rhs": {"op": "var", "name": "v2"}}
+            ]}
+          }
+        ]
+      }
+    },
+    {
+      "id": "gen_EXT04_EXT05_canPromoteCalculated",
+      "axiom_ref": "EXT-04/EXT-05",
+      "type_params": ["UEO", "Rep", "Cfg", "Actor", "Hash"],
+      "params": [
+        ["anchorOf", "Rep → UEO"],
+        ["classOf", "Rep → UEOT.RepClass"],
+        ["req", "UEOT.PromotionRequest UEO Rep Cfg Actor Hash"]
+      ],
+      "ret": "Prop",
+      "formula": {
+        "op": "and",
+        "args": [
+          {"op": "eq", "lhs": {"op": "raw", "code": "req.pkg.pkgUeo"}, "rhs": {"op": "app", "fn": "anchorOf", "args": [{"op": "raw", "code": "req.pkg.repCae"}]}},
+          {"op": "eq", "lhs": {"op": "app", "fn": "classOf", "args": [{"op": "raw", "code": "req.pkg.repCae"}]}, "rhs": {"op": "raw", "code": "UEOT.RepClass.repCAE"}},
+          {"op": "eq", "lhs": {"op": "raw", "code": "req.signerType"}, "rhs": {"op": "raw", "code": "UEOT.ActorType.humanGoverned"}},
+          {"op": "eq", "lhs": {"op": "raw", "code": "req.pkg.targetCfg"}, "rhs": {"op": "raw", "code": "req.targetCfg"}},
+          {"op": "eq", "lhs": {"op": "raw", "code": "req.pkg.inputSnapHash"}, "rhs": {"op": "raw", "code": "req.activeSnapHash"}},
+          {"op": "eq", "lhs": {"op": "raw", "code": "req.marginOk"}, "rhs": {"op": "bool", "value": true}},
+          {"op": "neq", "lhs": {"op": "raw", "code": "req.gates"}, "rhs": {"op": "raw", "code": "[]"}},
+          {"op": "eq", "lhs": {"op": "raw", "code": "UEOT.Kleene3.andKList req.gates"}, "rhs": {"op": "raw", "code": "UEOT.Kleene3.T"}}
+        ]
+      }
+    },
+    {
+      "id": "gen_EXT06_unblockedTypedEdge",
+      "axiom_ref": "EXT-06",
+      "type_params": ["V"],
+      "params": [["G", "UEOT.ImpactGraph V"], ["u", "V"], ["w", "V"]],
+      "ret": "Prop",
+      "formula": {
+        "op": "and",
+        "args": [
+          {"op": "app", "fn": "G.typedEdge", "args": [{"op": "var", "name": "u"}, {"op": "var", "name": "w"}]},
+          {"op": "not", "arg": {"op": "app", "fn": "G.stopped", "args": [{"op": "var", "name": "u"}]}},
+          {"op": "not", "arg": {"op": "app", "fn": "G.stopped", "args": [{"op": "var", "name": "w"}]}},
+          {"op": "not", "arg": {"op": "app", "fn": "G.stopEdge", "args": [{"op": "var", "name": "u"}, {"op": "var", "name": "w"}]}}
+        ]
+      }
+    },
+    {
+      "id": "gen_EXT06_unblockedConfirmedEdge",
+      "axiom_ref": "EXT-06/AX-11",
+      "type_params": ["V"],
+      "params": [["G", "UEOT.ImpactGraph V"], ["u", "V"], ["w", "V"]],
+      "ret": "Prop",
+      "formula": {
+        "op": "and",
+        "args": [
+          {"op": "app", "fn": "G.confirmedEdge", "args": [{"op": "var", "name": "u"}, {"op": "var", "name": "w"}]},
+          {"op": "not", "arg": {"op": "app", "fn": "G.stopped", "args": [{"op": "var", "name": "u"}]}},
+          {"op": "not", "arg": {"op": "app", "fn": "G.stopped", "args": [{"op": "var", "name": "w"}]}},
+          {"op": "not", "arg": {"op": "app", "fn": "G.stopEdge", "args": [{"op": "var", "name": "u"}, {"op": "var", "name": "w"}]}}
+        ]
+      }
+    },
+    {
+      "id": "gen_EXT06_unblockedTypedPath",
+      "axiom_ref": "EXT-06",
+      "type_params": ["V"],
+      "params": [["G", "UEOT.ImpactGraph V"], ["u", "V"], ["v", "V"], ["verts", "List V"], ["edges", "List (V × V)"]],
+      "ret": "Prop",
+      "formula": {
+        "op": "and",
+        "args": [
+          {"op": "raw", "code": "UEOT.TypedPath G u v verts edges"},
+          {
+            "op": "forall",
+            "vars": [["x", "V"]],
+            "body": {"op": "implies", "lhs": {"op": "mem", "elem": {"op": "var", "name": "x"}, "list": {"op": "var", "name": "verts"}}, "rhs": {"op": "not", "arg": {"op": "app", "fn": "G.stopped", "args": [{"op": "var", "name": "x"}]}}}
+          },
+          {
+            "op": "forall",
+            "vars": [["e", "V × V"]],
+            "body": {"op": "implies", "lhs": {"op": "mem", "elem": {"op": "var", "name": "e"}, "list": {"op": "var", "name": "edges"}}, "rhs": {"op": "not", "arg": {"op": "raw", "code": "G.stopEdge e.1 e.2"}}}
+          }
+        ]
+      }
+    },
+    {
+      "id": "gen_EXT07_cardinalitySatisfies",
+      "axiom_ref": "EXT-07",
+      "type_params": [],
+      "params": [["c", "UEOT.Cardinality"], ["srcLen", "Nat"], ["dstLen", "Nat"]],
+      "ret": "Prop",
+      "formula": {
+        "op": "or",
+        "args": [
+          {"op": "and", "args": [
+            {"op": "eq", "lhs": {"op": "var", "name": "c"}, "rhs": {"op": "raw", "code": "UEOT.Cardinality.oneToOne"}},
+            {"op": "eq", "lhs": {"op": "var", "name": "srcLen"}, "rhs": {"op": "int", "value": 1}},
+            {"op": "eq", "lhs": {"op": "var", "name": "dstLen"}, "rhs": {"op": "int", "value": 1}}
+          ]},
+          {"op": "and", "args": [
+            {"op": "eq", "lhs": {"op": "var", "name": "c"}, "rhs": {"op": "raw", "code": "UEOT.Cardinality.oneToMany"}},
+            {"op": "eq", "lhs": {"op": "var", "name": "srcLen"}, "rhs": {"op": "int", "value": 1}},
+            {"op": "ge", "lhs": {"op": "var", "name": "dstLen"}, "rhs": {"op": "int", "value": 2}}
+          ]},
+          {"op": "and", "args": [
+            {"op": "eq", "lhs": {"op": "var", "name": "c"}, "rhs": {"op": "raw", "code": "UEOT.Cardinality.manyToOne"}},
+            {"op": "ge", "lhs": {"op": "var", "name": "srcLen"}, "rhs": {"op": "int", "value": 2}},
+            {"op": "eq", "lhs": {"op": "var", "name": "dstLen"}, "rhs": {"op": "int", "value": 1}}
+          ]}
+        ]
+      }
+    },
+    {
+      "id": "gen_EXT07_validGranMap",
+      "axiom_ref": "EXT-07",
+      "type_params": ["UEO", "Rep", "Cfg", "PropKey", "ActorId"],
+      "params": [
+        ["anchorOf", "Rep → UEO"],
+        ["cfgOf", "Rep → Cfg"],
+        ["classOf", "Rep → UEOT.RepClass"],
+        ["gm", "UEOT.GranMap UEO Rep Cfg PropKey ActorId"]
+      ],
+      "ret": "Prop",
+      "formula": {
+        "op": "and",
+        "args": [
+          {"op": "eq", "lhs": {"op": "raw", "code": "gm.approved"}, "rhs": {"op": "bool", "value": true}},
+          {"op": "eq", "lhs": {"op": "raw", "code": "gm.authority.actorType"}, "rhs": {"op": "raw", "code": "UEOT.ActorType.humanGoverned"}},
+          {"op": "neq", "lhs": {"op": "raw", "code": "gm.srcReps"}, "rhs": {"op": "raw", "code": "[]"}},
+          {"op": "neq", "lhs": {"op": "raw", "code": "gm.dstReps"}, "rhs": {"op": "raw", "code": "[]"}},
+          {
+            "op": "forall",
+            "vars": [["x", "Rep"]],
+            "body": {"op": "implies", "lhs": {"op": "mem", "elem": {"op": "var", "name": "x"}, "list": {"op": "raw", "code": "gm.srcReps"}}, "rhs": {"op": "not", "arg": {"op": "mem", "elem": {"op": "var", "name": "x"}, "list": {"op": "raw", "code": "gm.dstReps"}}}}
+          },
+          {"op": "raw", "code": "gen_EXT07_cardinalitySatisfies gm.cardinality gm.srcReps.length gm.dstReps.length"},
+          {
+            "op": "forall",
+            "vars": [["r", "Rep"]],
+            "body": {"op": "implies", "lhs": {"op": "mem", "elem": {"op": "var", "name": "r"}, "list": {"op": "raw", "code": "gm.srcReps"}}, "rhs": {"op": "and", "args": [
+              {"op": "eq", "lhs": {"op": "app", "fn": "anchorOf", "args": [{"op": "var", "name": "r"}]}, "rhs": {"op": "raw", "code": "gm.ueoScope"}},
+              {"op": "eq", "lhs": {"op": "app", "fn": "cfgOf", "args": [{"op": "var", "name": "r"}]}, "rhs": {"op": "raw", "code": "gm.cfg"}}
+            ]}}
+          },
+          {
+            "op": "forall",
+            "vars": [["r", "Rep"]],
+            "body": {"op": "implies", "lhs": {"op": "mem", "elem": {"op": "var", "name": "r"}, "list": {"op": "raw", "code": "gm.dstReps"}}, "rhs": {"op": "and", "args": [
+              {"op": "eq", "lhs": {"op": "app", "fn": "anchorOf", "args": [{"op": "var", "name": "r"}]}, "rhs": {"op": "raw", "code": "gm.ueoScope"}},
+              {"op": "eq", "lhs": {"op": "app", "fn": "cfgOf", "args": [{"op": "var", "name": "r"}]}, "rhs": {"op": "raw", "code": "gm.cfg"}}
+            ]}}
+          },
+          {
+            "op": "forall",
+            "vars": [["rs", "Rep"]],
+            "body": {"op": "implies", "lhs": {"op": "mem", "elem": {"op": "var", "name": "rs"}, "list": {"op": "raw", "code": "gm.srcReps"}}, "rhs": {
+              "op": "forall",
+              "vars": [["rd", "Rep"]],
+              "body": {"op": "implies", "lhs": {"op": "mem", "elem": {"op": "var", "name": "rd"}, "list": {"op": "raw", "code": "gm.dstReps"}}, "rhs": {
+                "op": "neq", "lhs": {"op": "app", "fn": "classOf", "args": [{"op": "var", "name": "rs"}]}, "rhs": {"op": "app", "fn": "classOf", "args": [{"op": "var", "name": "rd"}]}
+              }}
+            }}
+          }
+        ]
+      }
+    },
+    {
+      "id": "gen_AX02_occupiesBidir",
+      "axiom_ref": "AX-02-OCCUPIES",
+      "type_params": ["Entity"],
+      "params": [
+        ["isUeo", "Entity → Prop"],
+        ["isFp", "Entity → Prop"],
+        ["occupies", "Entity → Entity → Prop"],
+        ["fpOccupiedBy", "Entity → Entity → Prop"]
+      ],
+      "ret": "Prop",
+      "formula": {
+        "op": "forall",
+        "vars": [["u", "Entity"], ["fp", "Entity"]],
+        "body": {
+          "op": "and",
+          "args": [
+            {"op": "implies", "lhs": {"op": "app", "fn": "occupies", "args": [{"op": "var", "name": "u"}, {"op": "var", "name": "fp"}]}, "rhs": {"op": "and", "args": [
+              {"op": "app", "fn": "isUeo", "args": [{"op": "var", "name": "u"}]},
+              {"op": "app", "fn": "isFp", "args": [{"op": "var", "name": "fp"}]}
+            ]}},
+            {"op": "iff", "lhs": {"op": "app", "fn": "fpOccupiedBy", "args": [{"op": "var", "name": "fp"}, {"op": "var", "name": "u"}]}, "rhs": {"op": "app", "fn": "occupies", "args": [{"op": "var", "name": "u"}, {"op": "var", "name": "fp"}]}}
+          ]
+        }
+      }
+    },
+    {
+      "id": "gen_AX06_visibleAt",
+      "axiom_ref": "AX-06",
+      "type_params": ["UEO", "Cfg", "PropKey", "Val"],
+      "params": [["a", "UEOT.BitemporalAssertion UEO Cfg PropKey Val"], ["tValid", "Int"], ["tAsOf", "Int"]],
+      "ret": "Prop",
+      "formula": {
+        "op": "and",
+        "args": [
+          {"op": "and", "args": [
+            {"op": "le", "lhs": {"op": "raw", "code": "a.validTime.tFrom"}, "rhs": {"op": "var", "name": "tValid"}},
+            {"op": "lt", "lhs": {"op": "var", "name": "tValid"}, "rhs": {"op": "raw", "code": "a.validTime.tTo"}}
+          ]},
+          {"op": "le", "lhs": {"op": "raw", "code": "a.recordedAt"}, "rhs": {"op": "var", "name": "tAsOf"}},
+          {"op": "le", "lhs": {"op": "var", "name": "tValid"}, "rhs": {"op": "var", "name": "tAsOf"}}
+        ]
+      }
+    },
+    {
+      "id": "gen_AX09_historicallyQueryable",
+      "axiom_ref": "AX-09-STATUS3",
+      "type_params": ["RecId", "UEO", "Cfg", "PropKey", "Val"],
+      "params": [["e", "UEOT.LedgerEntry RecId UEO Cfg PropKey Val"]],
+      "ret": "Prop",
+      "formula": {
+        "op": "and",
+        "args": [
+          {"op": "eq", "lhs": {"op": "raw", "code": "e.deleted"}, "rhs": {"op": "bool", "value": false}},
+          {"op": "or", "args": [
+            {"op": "eq", "lhs": {"op": "raw", "code": "e.assertion.status"}, "rhs": {"op": "raw", "code": "UEOT.AssertionStatus.active"}},
+            {"op": "eq", "lhs": {"op": "raw", "code": "e.assertion.status"}, "rhs": {"op": "raw", "code": "UEOT.AssertionStatus.superseded"}}
+          ]}
+        ]
+      }
+    },
+    {
+      "id": "gen_Kleene3_andK_isT",
+      "axiom_ref": "AX-08/Kleene3",
+      "type_params": [],
+      "params": [["a", "UEOT.Kleene3"], ["b", "UEOT.Kleene3"]],
+      "ret": "Prop",
+      "formula": {
+        "op": "and",
+        "args": [
+          {"op": "eq", "lhs": {"op": "var", "name": "a"}, "rhs": {"op": "raw", "code": "UEOT.Kleene3.T"}},
+          {"op": "eq", "lhs": {"op": "var", "name": "b"}, "rhs": {"op": "raw", "code": "UEOT.Kleene3.T"}}
+        ]
+      }
+    }
+  ],
+  "violations": [
+    {
+      "id": "V-01",
+      "description": "Pairwise representation class overlap (2D&3D, 2D&CAE, or 3D&CAE)",
+      "skolems": [["sk_x", "Entity"]],
+      "formula": {
+        "op": "or",
+        "args": [
+          {"op": "and", "args": [{"op": "app", "fn": "is_rep_2d", "args": [{"op": "var", "name": "sk_x"}]}, {"op": "app", "fn": "is_rep_3d", "args": [{"op": "var", "name": "sk_x"}]}]},
+          {"op": "and", "args": [{"op": "app", "fn": "is_rep_2d", "args": [{"op": "var", "name": "sk_x"}]}, {"op": "app", "fn": "is_rep_cae", "args": [{"op": "var", "name": "sk_x"}]}]},
+          {"op": "and", "args": [{"op": "app", "fn": "is_rep_3d", "args": [{"op": "var", "name": "sk_x"}]}, {"op": "app", "fn": "is_rep_cae", "args": [{"op": "var", "name": "sk_x"}]}]}
+        ]
+      }
+    },
+    {
+      "id": "V-02",
+      "description": "2D/3D parameter mismatch not triggering cross_rep_blocked",
+      "skolems": [["sk_r1", "Entity"], ["sk_r2", "Entity"]],
+      "formula": {
+        "op": "and",
+        "args": [
+          {"op": "app", "fn": "is_rep_2d", "args": [{"op": "var", "name": "sk_r1"}]},
+          {"op": "app", "fn": "is_rep_3d", "args": [{"op": "var", "name": "sk_r2"}]},
+          {"op": "eq", "lhs": {"op": "app", "fn": "anchor_ueo", "args": [{"op": "var", "name": "sk_r1"}]}, "rhs": {"op": "app", "fn": "anchor_ueo", "args": [{"op": "var", "name": "sk_r2"}]}},
+          {"op": "eq", "lhs": {"op": "app", "fn": "rep_cfg", "args": [{"op": "var", "name": "sk_r1"}]}, "rhs": {"op": "app", "fn": "rep_cfg", "args": [{"op": "var", "name": "sk_r2"}]}},
+          {"op": "neq", "lhs": {"op": "app", "fn": "rep_param_flow", "args": [{"op": "var", "name": "sk_r1"}]}, "rhs": {"op": "app", "fn": "rep_param_flow", "args": [{"op": "var", "name": "sk_r2"}]}},
+          {"op": "not", "arg": {"op": "app", "fn": "cross_rep_blocked", "args": [{"op": "app", "fn": "anchor_ueo", "args": [{"op": "var", "name": "sk_r1"}]}, {"op": "app", "fn": "rep_cfg", "args": [{"op": "var", "name": "sk_r1"}]}]}}
+        ]
+      }
+    },
+    {
+      "id": "V-03",
+      "description": "Non-human or AI/Tool CAE promotion",
+      "skolems": [["sk_p", "CAEPackage"], ["sk_a", "Assertion"], ["sk_c", "Config"]],
+      "formula": {
+        "op": "and",
+        "args": [
+          {"op": "app", "fn": "promoted_to_calc", "args": [{"op": "var", "name": "sk_p"}, {"op": "var", "name": "sk_a"}, {"op": "var", "name": "sk_c"}]},
+          {"op": "or", "args": [
+            {"op": "not", "arg": {"op": "app", "fn": "is_human_governed_authority", "args": [{"op": "app", "fn": "asn_authority_holder", "args": [{"op": "var", "name": "sk_a"}]}]}},
+            {"op": "app", "fn": "is_ai_or_tool", "args": [{"op": "app", "fn": "asn_authority_holder", "args": [{"op": "var", "name": "sk_a"}]}]}
+          ]}
+        ]
+      }
+    },
+    {
+      "id": "V-04",
+      "description": "Stale CAE input snapshot promoted to new baseline",
+      "skolems": [["sk_p", "CAEPackage"], ["sk_a", "Assertion"], ["sk_c", "Config"]],
+      "formula": {
+        "op": "and",
+        "args": [
+          {"op": "app", "fn": "promoted_to_calc", "args": [{"op": "var", "name": "sk_p"}, {"op": "var", "name": "sk_a"}, {"op": "var", "name": "sk_c"}]},
+          {"op": "neq", "lhs": {"op": "app", "fn": "pkg_input_snap", "args": [{"op": "var", "name": "sk_p"}]}, "rhs": {"op": "app", "fn": "active_cfg_snap", "args": [{"op": "var", "name": "sk_c"}]}}
+        ]
+      }
+    },
+    {
+      "id": "V-05",
+      "description": "Superseded historical assertion deleted, marked false, or non-queryable",
+      "skolems": [["sk_a", "Assertion"]],
+      "formula": {
+        "op": "and",
+        "args": [
+          {"op": "eq", "lhs": {"op": "app", "fn": "asn_status", "args": [{"op": "var", "name": "sk_a"}]}, "rhs": {"op": "const", "sort": "LifecycleStatus", "name": "ST_SUPERSEDED"}},
+          {"op": "or", "args": [
+            {"op": "app", "fn": "asn_deleted", "args": [{"op": "var", "name": "sk_a"}]},
+            {"op": "app", "fn": "asn_is_false", "args": [{"op": "var", "name": "sk_a"}]},
+            {"op": "not", "arg": {"op": "app", "fn": "asn_historically_queryable", "args": [{"op": "var", "name": "sk_a"}]}}
+          ]}
+        ]
+      }
+    },
+    {
+      "id": "V-06",
+      "description": "4-node diamond single-branch stop causing missed downstream CAE potential impact",
+      "skolems": [],
+      "formula": {
+        "op": "and",
+        "args": [
+          {"op": "app", "fn": "edge_stopped", "args": [{"op": "const", "sort": "RelEdge", "name": "E_3D_CAE_STOPPED"}]},
+          {"op": "app", "fn": "edge_reachable", "args": [{"op": "const", "sort": "RelEdge", "name": "E_2D_PROC"}]},
+          {"op": "app", "fn": "edge_typed", "args": [{"op": "const", "sort": "RelEdge", "name": "E_2D_PROC"}]},
+          {"op": "app", "fn": "edge_ruled", "args": [{"op": "const", "sort": "RelEdge", "name": "E_2D_PROC"}]},
+          {"op": "not", "arg": {"op": "app", "fn": "edge_stopped", "args": [{"op": "const", "sort": "RelEdge", "name": "E_2D_PROC"}]}},
+          {"op": "app", "fn": "edge_reachable", "args": [{"op": "const", "sort": "RelEdge", "name": "E_PROC_CAE"}]},
+          {"op": "app", "fn": "edge_typed", "args": [{"op": "const", "sort": "RelEdge", "name": "E_PROC_CAE"}]},
+          {"op": "app", "fn": "edge_ruled", "args": [{"op": "const", "sort": "RelEdge", "name": "E_PROC_CAE"}]},
+          {"op": "not", "arg": {"op": "app", "fn": "edge_stopped", "args": [{"op": "const", "sort": "RelEdge", "name": "E_PROC_CAE"}]}},
+          {"op": "not", "arg": {"op": "app", "fn": "cae_node_in_potential_impact", "args": []}}
+        ]
+      }
+    },
+    {
+      "id": "V-07",
+      "description": "Approved GranMap mis-anchored member or bypassed invariant parameter mismatch",
+      "skolems": [["sk_gm", "GranMap"], ["sk_r1", "Entity"], ["sk_r2", "Entity"]],
+      "formula": {
+        "op": "and",
+        "args": [
+          {"op": "app", "fn": "gm_approved", "args": [{"op": "var", "name": "sk_gm"}]},
+          {"op": "or", "args": [
+            {"op": "and", "args": [
+              {"op": "app", "fn": "gm_has_src", "args": [{"op": "var", "name": "sk_gm"}, {"op": "var", "name": "sk_r1"}]},
+              {"op": "neq", "lhs": {"op": "app", "fn": "anchor_ueo", "args": [{"op": "var", "name": "sk_r1"}]}, "rhs": {"op": "app", "fn": "gm_ueo_scope", "args": [{"op": "var", "name": "sk_gm"}]}}
+            ]},
+            {"op": "and", "args": [
+              {"op": "app", "fn": "gm_has_dst", "args": [{"op": "var", "name": "sk_gm"}, {"op": "var", "name": "sk_r2"}]},
+              {"op": "neq", "lhs": {"op": "app", "fn": "anchor_ueo", "args": [{"op": "var", "name": "sk_r2"}]}, "rhs": {"op": "app", "fn": "gm_ueo_scope", "args": [{"op": "var", "name": "sk_gm"}]}}
+            ]},
+            {"op": "and", "args": [
+              {"op": "app", "fn": "gm_has_src", "args": [{"op": "var", "name": "sk_gm"}, {"op": "var", "name": "sk_r1"}]},
+              {"op": "app", "fn": "gm_has_dst", "args": [{"op": "var", "name": "sk_gm"}, {"op": "var", "name": "sk_r2"}]},
+              {"op": "neq", "lhs": {"op": "app", "fn": "rep_param_flow", "args": [{"op": "var", "name": "sk_r1"}]}, "rhs": {"op": "app", "fn": "rep_param_flow", "args": [{"op": "var", "name": "sk_r2"}]}},
+              {"op": "not", "arg": {"op": "app", "fn": "cross_rep_blocked", "args": [{"op": "app", "fn": "gm_ueo_scope", "args": [{"op": "var", "name": "sk_gm"}]}, {"op": "app", "fn": "gm_cfg", "args": [{"op": "var", "name": "sk_gm"}]}]}}
+            ]}
+          ]}
+        ]
+      }
+    },
+    {
+      "id": "V-08",
+      "description": "Cross-object CAE replay violation (asn_subject != anchor_ueo(pkg_rep_cae))",
+      "skolems": [["sk_p", "CAEPackage"], ["sk_a", "Assertion"], ["sk_c", "Config"]],
+      "formula": {
+        "op": "and",
+        "args": [
+          {"op": "app", "fn": "promoted_to_calc", "args": [{"op": "var", "name": "sk_p"}, {"op": "var", "name": "sk_a"}, {"op": "var", "name": "sk_c"}]},
+          {"op": "neq", "lhs": {"op": "app", "fn": "asn_subject", "args": [{"op": "var", "name": "sk_a"}]}, "rhs": {"op": "app", "fn": "anchor_ueo", "args": [{"op": "app", "fn": "pkg_rep_cae", "args": [{"op": "var", "name": "sk_p"}]}]}}
+        ]
+      }
+    },
+    {
+      "id": "V-09",
+      "description": "Approved GranMap cardinality, non-emptiness, or src/dst disjointness violation",
+      "skolems": [["sk_gm", "GranMap"], ["sk_x", "Entity"]],
+      "formula": {
+        "op": "and",
+        "args": [
+          {"op": "app", "fn": "gm_approved", "args": [{"op": "var", "name": "sk_gm"}]},
+          {"op": "or", "args": [
+            {"op": "eq", "lhs": {"op": "count_finite", "pred": "gm_has_src", "fixed_args": [{"op": "var", "name": "sk_gm"}], "domain": "Entity"}, "rhs": {"op": "int", "value": 0}},
+            {"op": "eq", "lhs": {"op": "count_finite", "pred": "gm_has_dst", "fixed_args": [{"op": "var", "name": "sk_gm"}], "domain": "Entity"}, "rhs": {"op": "int", "value": 0}},
+            {"op": "and", "args": [
+              {"op": "eq", "lhs": {"op": "app", "fn": "gm_card", "args": [{"op": "var", "name": "sk_gm"}]}, "rhs": {"op": "const", "sort": "Cardinality", "name": "CARD_1_1"}},
+              {"op": "or", "args": [
+                {"op": "neq", "lhs": {"op": "count_finite", "pred": "gm_has_src", "fixed_args": [{"op": "var", "name": "sk_gm"}], "domain": "Entity"}, "rhs": {"op": "int", "value": 1}},
+                {"op": "neq", "lhs": {"op": "count_finite", "pred": "gm_has_dst", "fixed_args": [{"op": "var", "name": "sk_gm"}], "domain": "Entity"}, "rhs": {"op": "int", "value": 1}}
+              ]}
+            ]},
+            {"op": "and", "args": [
+              {"op": "eq", "lhs": {"op": "app", "fn": "gm_card", "args": [{"op": "var", "name": "sk_gm"}]}, "rhs": {"op": "const", "sort": "Cardinality", "name": "CARD_1_N"}},
+              {"op": "or", "args": [
+                {"op": "neq", "lhs": {"op": "count_finite", "pred": "gm_has_src", "fixed_args": [{"op": "var", "name": "sk_gm"}], "domain": "Entity"}, "rhs": {"op": "int", "value": 1}},
+                {"op": "lt", "lhs": {"op": "count_finite", "pred": "gm_has_dst", "fixed_args": [{"op": "var", "name": "sk_gm"}], "domain": "Entity"}, "rhs": {"op": "int", "value": 2}}
+              ]}
+            ]},
+            {"op": "and", "args": [
+              {"op": "eq", "lhs": {"op": "app", "fn": "gm_card", "args": [{"op": "var", "name": "sk_gm"}]}, "rhs": {"op": "const", "sort": "Cardinality", "name": "CARD_N_1"}},
+              {"op": "or", "args": [
+                {"op": "lt", "lhs": {"op": "count_finite", "pred": "gm_has_src", "fixed_args": [{"op": "var", "name": "sk_gm"}], "domain": "Entity"}, "rhs": {"op": "int", "value": 2}},
+                {"op": "neq", "lhs": {"op": "count_finite", "pred": "gm_has_dst", "fixed_args": [{"op": "var", "name": "sk_gm"}], "domain": "Entity"}, "rhs": {"op": "int", "value": 1}}
+              ]}
+            ]},
+            {"op": "and", "args": [
+              {"op": "app", "fn": "gm_has_src", "args": [{"op": "var", "name": "sk_gm"}, {"op": "var", "name": "sk_x"}]},
+              {"op": "app", "fn": "gm_has_dst", "args": [{"op": "var", "name": "sk_gm"}, {"op": "var", "name": "sk_x"}]}
+            ]}
+          ]}
+        ]
+      }
+    }
+  ],
+  "ablation_targets": [
+    {"drop": "EXT-01", "target": "V-01"},
+    {"drop": "EXT-02", "target": "V-08"},
+    {"drop": "EXT-03", "target": "V-02"},
+    {"drop": "EXT-04", "target": "V-04"},
+    {"drop": "EXT-05", "target": "V-04"},
+    {"drop": "EXT-06", "target": "V-06"},
+    {"drop": "EXT-07", "target": "V-07", "secondary_target": "V-09"}
+  ]
+}

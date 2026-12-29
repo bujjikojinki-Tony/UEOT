@@ -1,0 +1,331 @@
+{
+  "ir_id": "UEOT-V1.1-EXT-SSOT-FOL-IR-20261217",
+  "tcb_classification": "PARTIALLY_MECHANIZED_SSOT_WITH_EXPLICIT_TCB",
+  "status": "BRIDGE_SUBMITTED_PENDING_SUNNY_INDEPENDENT_REVIEW",
+  "redlines": {
+    "UEOT-V1.0": "READ_ONLY",
+    "Baseline_Update": "NO_GO",
+    "Current_Verdict": "MAJOR_REVISION / NO_GO",
+    "theory_PASS": 0,
+    "Industrial_Validation": "NOT_RUN",
+    "CL-010a": "UNPROVEN",
+    "CL-010b": "UNPROVEN",
+    "global_originality_claim": "NOT_CLAIMED"
+  },
+  "z3_version": "5.5.0",
+  "elapsed_ms": 7806.6,
+  "smt2_and_bridge_extensions": {
+    "smt2_assertion_count": 21,
+    "smt2_satisfiability": "sat",
+    "ax02_occupies_bidir_violation": "unsat",
+    "ax09_status3_deleted_queryable_violation": "unsat",
+    "ax09_status3_non_vacuity_witness": "sat",
+    "passed": true
+  },
+  "bidirectional_equivalence_vs_cae_r3": {
+    "axioms_checked": 19,
+    "axioms_equivalent": 19,
+    "joint_conjunction_gen_and_not_hw": "unsat",
+    "joint_conjunction_not_gen_and_hw": "unsat",
+    "all_equivalent": true,
+    "per_axiom": [
+      {
+        "axiom_id": "AX-01",
+        "scope": "cae_r3_core",
+        "gen_and_not_hw": "unsat",
+        "not_gen_and_hw": "unsat",
+        "equivalent": true
+      },
+      {
+        "axiom_id": "AX-02",
+        "scope": "cae_r3_core",
+        "gen_and_not_hw": "unsat",
+        "not_gen_and_hw": "unsat",
+        "equivalent": true
+      },
+      {
+        "axiom_id": "AX-03",
+        "scope": "cae_r3_core",
+        "gen_and_not_hw": "unsat",
+        "not_gen_and_hw": "unsat",
+        "equivalent": true
+      },
+      {
+        "axiom_id": "AX-04",
+        "scope": "cae_r3_core",
+        "gen_and_not_hw": "unsat",
+        "not_gen_and_hw": "unsat",
+        "equivalent": true
+      },
+      {
+        "axiom_id": "AX-05",
+        "scope": "cae_r3_core",
+        "gen_and_not_hw": "unsat",
+        "not_gen_and_hw": "unsat",
+        "equivalent": true
+      },
+      {
+        "axiom_id": "AX-06",
+        "scope": "cae_r3_core",
+        "gen_and_not_hw": "unsat",
+        "not_gen_and_hw": "unsat",
+        "equivalent": true
+      },
+      {
+        "axiom_id": "AX-07",
+        "scope": "cae_r3_core",
+        "gen_and_not_hw": "unsat",
+        "not_gen_and_hw": "unsat",
+        "equivalent": true
+      },
+      {
+        "axiom_id": "AX-08",
+        "scope": "cae_r3_core",
+        "gen_and_not_hw": "unsat",
+        "not_gen_and_hw": "unsat",
+        "equivalent": true
+      },
+      {
+        "axiom_id": "AX-09",
+        "scope": "cae_r3_core",
+        "gen_and_not_hw": "unsat",
+        "not_gen_and_hw": "unsat",
+        "equivalent": true
+      },
+      {
+        "axiom_id": "AX-10",
+        "scope": "cae_r3_core",
+        "gen_and_not_hw": "unsat",
+        "not_gen_and_hw": "unsat",
+        "equivalent": true
+      },
+      {
+        "axiom_id": "AX-11",
+        "scope": "cae_r3_core",
+        "gen_and_not_hw": "unsat",
+        "not_gen_and_hw": "unsat",
+        "equivalent": true
+      },
+      {
+        "axiom_id": "AX-12",
+        "scope": "cae_r3_core",
+        "gen_and_not_hw": "unsat",
+        "not_gen_and_hw": "unsat",
+        "equivalent": true
+      },
+      {
+        "axiom_id": "EXT-01",
+        "scope": "cae_r3_ext",
+        "gen_and_not_hw": "unsat",
+        "not_gen_and_hw": "unsat",
+        "equivalent": true
+      },
+      {
+        "axiom_id": "EXT-02",
+        "scope": "cae_r3_ext",
+        "gen_and_not_hw": "unsat",
+        "not_gen_and_hw": "unsat",
+        "equivalent": true
+      },
+      {
+        "axiom_id": "EXT-03",
+        "scope": "cae_r3_ext",
+        "gen_and_not_hw": "unsat",
+        "not_gen_and_hw": "unsat",
+        "equivalent": true
+      },
+      {
+        "axiom_id": "EXT-04",
+        "scope": "cae_r3_ext",
+        "gen_and_not_hw": "unsat",
+        "not_gen_and_hw": "unsat",
+        "equivalent": true
+      },
+      {
+        "axiom_id": "EXT-05",
+        "scope": "cae_r3_ext",
+        "gen_and_not_hw": "unsat",
+        "not_gen_and_hw": "unsat",
+        "equivalent": true
+      },
+      {
+        "axiom_id": "EXT-06",
+        "scope": "cae_r3_ext",
+        "gen_and_not_hw": "unsat",
+        "not_gen_and_hw": "unsat",
+        "equivalent": true
+      },
+      {
+        "axiom_id": "EXT-07",
+        "scope": "cae_r3_ext",
+        "gen_and_not_hw": "unsat",
+        "not_gen_and_hw": "unsat",
+        "equivalent": true
+      }
+    ]
+  },
+  "generated_axiom_suite": {
+    "joint_consistency_all_21_axioms": "sat",
+    "violations_passed": 9,
+    "violations_total": 9,
+    "violations": [
+      {
+        "id": "V-01",
+        "description": "Pairwise representation class overlap (2D&3D, 2D&CAE, or 3D&CAE)",
+        "expected": "unsat",
+        "actual": "unsat",
+        "unsat_core": [
+          "EXT-01",
+          "VIOLATION_V-01"
+        ],
+        "passed": true
+      },
+      {
+        "id": "V-02",
+        "description": "2D/3D parameter mismatch not triggering cross_rep_blocked",
+        "expected": "unsat",
+        "actual": "unsat",
+        "unsat_core": [
+          "EXT-03",
+          "VIOLATION_V-02"
+        ],
+        "passed": true
+      },
+      {
+        "id": "V-03",
+        "description": "Non-human or AI/Tool CAE promotion",
+        "expected": "unsat",
+        "actual": "unsat",
+        "unsat_core": [
+          "EXT-05",
+          "VIOLATION_V-03"
+        ],
+        "passed": true
+      },
+      {
+        "id": "V-04",
+        "description": "Stale CAE input snapshot promoted to new baseline",
+        "expected": "unsat",
+        "actual": "unsat",
+        "unsat_core": [
+          "EXT-04",
+          "EXT-05",
+          "VIOLATION_V-04"
+        ],
+        "passed": true
+      },
+      {
+        "id": "V-05",
+        "description": "Superseded historical assertion deleted, marked false, or non-queryable",
+        "expected": "unsat",
+        "actual": "unsat",
+        "unsat_core": [
+          "AX-09",
+          "VIOLATION_V-05"
+        ],
+        "passed": true
+      },
+      {
+        "id": "V-06",
+        "description": "4-node diamond single-branch stop causing missed downstream CAE potential impact",
+        "expected": "unsat",
+        "actual": "unsat",
+        "unsat_core": [
+          "EXT-06",
+          "VIOLATION_V-06"
+        ],
+        "passed": true
+      },
+      {
+        "id": "V-07",
+        "description": "Approved GranMap mis-anchored member or bypassed invariant parameter mismatch",
+        "expected": "unsat",
+        "actual": "unsat",
+        "unsat_core": [
+          "EXT-07",
+          "VIOLATION_V-07"
+        ],
+        "passed": true
+      },
+      {
+        "id": "V-08",
+        "description": "Cross-object CAE replay violation (asn_subject != anchor_ueo(pkg_rep_cae))",
+        "expected": "unsat",
+        "actual": "unsat",
+        "unsat_core": [
+          "EXT-02",
+          "VIOLATION_V-08"
+        ],
+        "passed": true
+      },
+      {
+        "id": "V-09",
+        "description": "Approved GranMap cardinality, non-emptiness, or src/dst disjointness violation",
+        "expected": "unsat",
+        "actual": "unsat",
+        "unsat_core": [
+          "EXT-07",
+          "VIOLATION_V-09"
+        ],
+        "passed": true
+      }
+    ],
+    "ablation_passed": 7,
+    "ablation_total": 7,
+    "ablation": [
+      {
+        "dropped_axiom": "EXT-01",
+        "target_violation": "V-01",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true
+      },
+      {
+        "dropped_axiom": "EXT-02",
+        "target_violation": "V-08",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true
+      },
+      {
+        "dropped_axiom": "EXT-03",
+        "target_violation": "V-02",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true
+      },
+      {
+        "dropped_axiom": "EXT-04",
+        "target_violation": "V-04",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true
+      },
+      {
+        "dropped_axiom": "EXT-05",
+        "target_violation": "V-04",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true
+      },
+      {
+        "dropped_axiom": "EXT-06",
+        "target_violation": "V-06",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true
+      },
+      {
+        "dropped_axiom": "EXT-07",
+        "target_violation": "V-07",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "secondary_target_violation": "V-09",
+        "secondary_actual": "sat"
+      }
+    ],
+    "all_passed": true
+  },
+  "overall_passed": true
+}

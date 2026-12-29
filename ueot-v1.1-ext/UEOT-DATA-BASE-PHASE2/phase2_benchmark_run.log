@@ -1,0 +1,11 @@
+=== UEOT Phase 2 Hardening Benchmark (seed=20261217, evidence_tag=SYNTHETIC_BENCHMARK_ONLY) ===
+[P2-B1 4p bare_phase2] ops=400 wall=0.1787s thr=2238.68 ops/s write_p50/p95/p99=0.3544/0.8797/7.5574 ms occ_win/blk=20/60 ax02_violations=0 audit=True
+[P2-B1 8p bare_phase2] ops=800 wall=0.3970s thr=2015.09 ops/s write_p50/p95/p99=0.8216/3.8895/34.0772 ms occ_win/blk=20/140 ax02_violations=0 audit=True
+[P2-B2.1 native 200] completed=200 total=0.0317s first50=0.131ms last50=0.249ms p50/p95/p99=0.1254/0.1404/0.4518ms verify_full=3.65ms db=248.0KB
+[P2-B2.1 native 500] completed=500 total=0.0741s first50=0.130ms last50=0.127ms p50/p95/p99=0.1245/0.1401/0.2554ms verify_full=8.93ms db=400.0KB
+[P2-B2.1 native 1000] completed=1000 total=0.1477s first50=0.128ms last50=0.125ms p50/p95/p99=0.124/0.1398/0.7642ms verify_full=17.67ms db=640.0KB
+[P2-B2.1 native 5000] completed=5000 total=0.7478s first50=0.128ms last50=0.126ms p50/p95/p99=0.1238/0.1409/0.684ms verify_full=89.35ms db=2564.0KB
+[P2-B2.2 scale 1000] biz_rows=4501 db=1320.0KB replay_p50/p95/p99=0.0264/0.0304/0.0395ms occ_p50/p95/p99=0.0106/0.0122/0.0144ms cross_p50/p95/p99=0.0449/0.0528/0.0715ms verify_full_mean=31.092ms verify_inc_mean=13.8607ms
+[P2-B2.2 scale 5000] biz_rows=22501 db=5920.0KB replay_p50/p95/p99=0.0286/0.0354/0.0389ms occ_p50/p95/p99=0.0121/0.0158/0.0314ms cross_p50/p95/p99=0.0477/0.0583/0.0648ms verify_full_mean=156.8306ms verify_inc_mean=70.1869ms
+[P2-B2.2 scale 10000] biz_rows=45001 db=11696.0KB replay_p50/p95/p99=0.0291/0.0321/0.0376ms occ_p50/p95/p99=0.0127/0.0155/0.0191ms cross_p50/p95/p99=0.048/0.0529/0.0758ms verify_full_mean=316.2916ms verify_inc_mean=138.0955ms
+=== Phase 2 Benchmark DONE -> phase2_benchmark_results.json ===

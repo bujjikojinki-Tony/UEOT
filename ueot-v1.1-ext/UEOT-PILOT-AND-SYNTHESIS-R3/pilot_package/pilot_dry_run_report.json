@@ -1,0 +1,221 @@
+{
+  "report_type": "PILOT_PIPELINE_SYNTHETIC_DRY_RUN",
+  "execution_mode": "SYNTHETIC_DRY_RUN_ONLY",
+  "template_status": "PRE_PILOT_TEMPLATE_NOT_RUN",
+  "contains_real_field_data": false,
+  "generated_at_utc": "2026-12-17T02:18:04Z",
+  "upstream_engine_readonly_dir": "UEOT-DATA-BASE-PHASE1-R2",
+  "aligned_template_dimensions": [
+    "P-01",
+    "P-02",
+    "P-03",
+    "P-04",
+    "P-05",
+    "P-06",
+    "P-07"
+  ],
+  "redlines": {
+    "UEOT-V1.0": "READ_ONLY",
+    "Baseline_Update": "NO_GO",
+    "Verdict": "MAJOR_REVISION / NO_GO",
+    "theory_PASS": 0,
+    "Industrial_Validation": "NOT_RUN",
+    "CL-010a": "UNPROVEN",
+    "CL-010b": "UNPROVEN",
+    "global_originality_claim": "NOT_CLAIMED",
+    "template_status": "PRE_PILOT_TEMPLATE_NOT_RUN",
+    "execution_mode": "SYNTHETIC_DRY_RUN_ONLY"
+  },
+  "pipeline_checks": {
+    "ingest_dexpi_ok": true,
+    "ingest_step_ok": true,
+    "consistency_consistent": true,
+    "occupies_consistent": true,
+    "bot_promotion_rejected": true,
+    "stale_snapshot_rejected": true,
+    "margin_fail_ncr_degraded": true,
+    "human_promotion_passed": true,
+    "propagation_subset_invariant": true,
+    "bitemporal_no_lookahead": true,
+    "p07_supersede_preserves_history": true,
+    "audit_checkpoint_verified": true
+  },
+  "all_dry_run_checks_passed": true,
+  "dimension_dry_run_alignment": [
+    {
+      "dimension_id": "P-01",
+      "dry_run_status": "SYNTHETIC_PIPELINE_EXECUTED",
+      "engine_outputs": {
+        "consistency_status": "CONSISTENT",
+        "occupies_status": "CONSISTENT",
+        "occ_id": "OCC_FP001_SSC001_DRYRUN"
+      },
+      "industrial_score": null
+    },
+    {
+      "dimension_id": "P-02",
+      "dry_run_status": "SYNTHETIC_SCHEMA_READY_NOT_FIELD_TESTED",
+      "engine_outputs": {
+        "active_cfg": "CFG_BL_03",
+        "snapshot_hash": "913610bfb96caf9c52364a7f326d0e9af06037c19539baa510bf3fd866dd5218"
+      },
+      "industrial_score": null
+    },
+    {
+      "dimension_id": "P-03",
+      "dry_run_status": "SYNTHETIC_PIPELINE_EXECUTED",
+      "engine_outputs": {
+        "frozen_cfg": "CFG_BL_03",
+        "stale_snapshot_decision": "REJECT",
+        "stale_snapshot_failed_gates": [
+          "B_baseline_snapshot"
+        ]
+      },
+      "industrial_score": null
+    },
+    {
+      "dimension_id": "P-04",
+      "dry_run_status": "SYNTHETIC_PIPELINE_EXECUTED",
+      "engine_outputs": {
+        "R_sigma_reachable": [
+          "UEO_HX_001",
+          "UEO_NOZZLE_001",
+          "UEO_VALVE_001"
+        ],
+        "P_sigma_potential_impact": [
+          "UEO_HX_001",
+          "UEO_NOZZLE_001"
+        ],
+        "C_sigma_confirmed_impact": [
+          "UEO_HX_001"
+        ],
+        "subset_invariant_chain_C_P_R": true
+      },
+      "industrial_score": null
+    },
+    {
+      "dimension_id": "P-05",
+      "dry_run_status": "SYNTHETIC_PIPELINE_EXECUTED",
+      "engine_outputs": {
+        "bot_attempt_decision": "REJECT",
+        "margin_fail_pkg_status": "NCR_DEGRADED",
+        "human_attempt_pkg_status": "PROMOTED"
+      },
+      "industrial_score": null
+    },
+    {
+      "dimension_id": "P-06",
+      "dry_run_status": "SYNTHETIC_PIPELINE_EXECUTED",
+      "engine_outputs": {
+        "replay_at_t120_count": 0,
+        "replay_at_t125_calculated_count": 1,
+        "replay_at_t125_ncr_count": 1
+      },
+      "industrial_score": null
+    },
+    {
+      "dimension_id": "P-07",
+      "dry_run_status": "SYNTHETIC_PIPELINE_EXECUTED",
+      "engine_outputs": {
+        "supersede_target_aid": "ASN_DRYRUN_CALC_001",
+        "supersede_status": "SUPERSEDED",
+        "supersede_historically_queryable": true,
+        "historical_ledger_count": 1,
+        "audit_checkpoint": {
+          "checkpoint_version": "UEOT_PHASE1_R2_AUDIT_CHECKPOINT_V1",
+          "exported_at_utc": "2026-12-17T02:18:04.058449Z",
+          "head_seq": 33,
+          "head_hash": "24da99b82a37f8b722efab444fc122b13b830e61ea8a824907ee08b108ecea2e",
+          "state_hash": "3f62d3bc274549a2d2d1fe4266c3206038991351a2b57065a3d7ac6114b99dee",
+          "audited_tables": [
+            "actors",
+            "ueos",
+            "representations",
+            "gran_maps",
+            "occupies",
+            "cfg_snapshots",
+            "assertions",
+            "cae_packages",
+            "impact_edges",
+            "block_set",
+            "historical_ledger",
+            "recalc_ledger"
+          ]
+        },
+        "audit_verification_valid": true
+      },
+      "industrial_score": null
+    }
+  ],
+  "engine_summary": {
+    "db_path": "/var/folders/98/xt5mwss958j8dk5h96_6j3cw0000gn/T/ueot_pilot_dry_run_loy3q3er/pilot_dry_run.db",
+    "redlines": {
+      "UEOT-V1.0": "READ_ONLY",
+      "Extension_Status": "UEOT-V1.1-EXT_CANDIDATE_ONLY",
+      "Phase": "PHASE1_R2_REMEDIATION_PENDING_SUNNY_REVIEW",
+      "Evidence_Tag": "SYNTHETIC_OPEN_FORMAT_SAMPLE_ONLY",
+      "theory_PASS": 0,
+      "Baseline_Update": "NO_GO",
+      "MAJOR_REVISION": "YES",
+      "Industrial_Validation": "NOT_RUN",
+      "Global_Originality_Claim": "NOT_CLAIMED",
+      "CL-010a": "UNPROVEN",
+      "CL-010b": "UNPROVEN"
+    },
+    "counts": {
+      "actors": 2,
+      "ueos": 5,
+      "representations": 10,
+      "gran_maps": 2,
+      "occupies": 1,
+      "assertions": 2,
+      "cae_packages": 3,
+      "impact_edges": 4,
+      "block_set": 1,
+      "historical_ledger": 1,
+      "recalc_ledger": 2,
+      "audit_ledger": 33
+    },
+    "audit_chain": {
+      "valid": true,
+      "checked_entries": 33,
+      "total_entries": 33,
+      "head_seq": 33,
+      "head_hash": "24da99b82a37f8b722efab444fc122b13b830e61ea8a824907ee08b108ecea2e",
+      "state_hash": "3f62d3bc274549a2d2d1fe4266c3206038991351a2b57065a3d7ac6114b99dee",
+      "first_broken_seq": null,
+      "reason": "OK"
+    }
+  },
+  "audit_checkpoint": {
+    "checkpoint_version": "UEOT_PHASE1_R2_AUDIT_CHECKPOINT_V1",
+    "exported_at_utc": "2026-12-17T02:18:04.058449Z",
+    "head_seq": 33,
+    "head_hash": "24da99b82a37f8b722efab444fc122b13b830e61ea8a824907ee08b108ecea2e",
+    "state_hash": "3f62d3bc274549a2d2d1fe4266c3206038991351a2b57065a3d7ac6114b99dee",
+    "audited_tables": [
+      "actors",
+      "ueos",
+      "representations",
+      "gran_maps",
+      "occupies",
+      "cfg_snapshots",
+      "assertions",
+      "cae_packages",
+      "impact_edges",
+      "block_set",
+      "historical_ledger",
+      "recalc_ledger"
+    ]
+  },
+  "audit_verification": {
+    "valid": true,
+    "checked_entries": 33,
+    "total_entries": 33,
+    "head_seq": 33,
+    "head_hash": "24da99b82a37f8b722efab444fc122b13b830e61ea8a824907ee08b108ecea2e",
+    "state_hash": "3f62d3bc274549a2d2d1fe4266c3206038991351a2b57065a3d7ac6114b99dee",
+    "first_broken_seq": null,
+    "reason": "OK"
+  }
+}

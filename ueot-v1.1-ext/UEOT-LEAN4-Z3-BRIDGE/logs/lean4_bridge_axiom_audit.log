@@ -1,0 +1,23 @@
+'UEOTBridge.Equivalence.thm_bridge_ext01_iff' does not depend on any axioms
+'UEOTBridge.Equivalence.thm_bridge_ext01_holds' depends on axioms: [propext]
+'UEOTBridge.Equivalence.thm_bridge_ext02_binding_iff' does not depend on any axioms
+'UEOTBridge.Equivalence.thm_bridge_ext02_no_replay' depends on axioms: [propext]
+'UEOTBridge.Equivalence.thm_bridge_ext03_mismatch_iff' does not depend on any axioms
+'UEOTBridge.Equivalence.thm_bridge_ext04_ext05_promotion_iff' depends on axioms: [propext, Classical.choice]
+'UEOTBridge.Equivalence.thm_bridge_ext04_ext05_eval_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UEOTBridge.Equivalence.thm_bridge_ext06_unblocked_typed_iff' does not depend on any axioms
+'UEOTBridge.Equivalence.thm_bridge_ext06_unblocked_confirmed_iff' does not depend on any axioms
+'UEOTBridge.Equivalence.thm_bridge_ext06_unblocked_path_iff' does not depend on any axioms
+'UEOTBridge.Equivalence.thm_bridge_ext06_potential_impact_iff' depends on axioms: [propext]
+'UEOTBridge.Equivalence.thm_bridge_ext07_cardinality_iff' depends on axioms: [propext]
+'UEOTBridge.Equivalence.thm_bridge_ext07_granmap_iff' depends on axioms: [propext]
+'UEOTBridge.Equivalence.thm_bridge_ax02_occupies_bidir_iff' does not depend on any axioms
+'UEOTBridge.Equivalence.thm_bridge_fol_ax02_occupies_iff' does not depend on any axioms
+'UEOTBridge.Equivalence.thm_bridge_ax06_visibleAt_iff' does not depend on any axioms
+'UEOTBridge.Equivalence.thm_bridge_ax09_queryable_iff' does not depend on any axioms
+'UEOTBridge.Equivalence.thm_bridge_ax09_deleted_not_queryable' depends on axioms: [propext]
+'UEOTBridge.Equivalence.thm_bridge_kleene_andK_T_iff' depends on axioms: [propext, Classical.choice]
+'UEOTBridge.Equivalence.thm_bridge_fol_ax09_status3_deleted_excludes_queryable' does not depend on any axioms
+'UEOTBridge.ModelCrossCheck.thm_evalCardinality_iff_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UEOTBridge.ModelCrossCheck.thm_evalAX09Status3_iff_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UEOTBridge.ModelCrossCheck.thm_evalPromGates_iff_prop' depends on axioms: [propext, Classical.choice]

@@ -1,0 +1,297 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_id": "UEOT-PILOT-SSC-2026-V1",
+  "template_status": "PRE_PILOT_TEMPLATE_NOT_RUN",
+  "contains_real_field_data": false,
+  "synthetic_dry_run_tag": "SYNTHETIC_DRY_RUN_ONLY",
+  "created_date_utc8": "2026-12-17",
+  "redlines": {
+    "UEOT-V1.0": "READ_ONLY",
+    "Baseline_Update": "NO_GO",
+    "Verdict": "MAJOR_REVISION / NO_GO",
+    "theory_PASS": 0,
+    "Industrial_Validation": "NOT_RUN",
+    "CL-010a": "UNPROVEN",
+    "CL-010b": "UNPROVEN",
+    "global_originality_claim": "NOT_CLAIMED",
+    "template_status": "PRE_PILOT_TEMPLATE_NOT_RUN"
+  },
+  "sme_metadata": {
+    "sme_reviewer_1_anon_id": null,
+    "sme_reviewer_2_anon_id": null,
+    "arbitrator_anon_id": null,
+    "conflict_of_interest_declaration_signed": null,
+    "ground_truth_locked_utc": null,
+    "ground_truth_sha256": null,
+    "authorized_dataset_id": null,
+    "desensitization_gate_passed": null
+  },
+  "iso_iec_paid_standards_checklist": [
+    {
+      "id": "ISO-01",
+      "standard": "ISO/IEC 21838-2:2021",
+      "full_text_status": "UNKNOWN",
+      "clause_level_compliance_claimed": false,
+      "review_notes": null
+    },
+    {
+      "id": "ISO-02",
+      "standard": "ISO/IEC 9075-2:2023",
+      "full_text_status": "UNKNOWN",
+      "clause_level_compliance_claimed": false,
+      "review_notes": null
+    },
+    {
+      "id": "ISO-03",
+      "standard": "ISO 10007:2017",
+      "full_text_status": "UNKNOWN",
+      "clause_level_compliance_claimed": false,
+      "review_notes": null
+    },
+    {
+      "id": "ISO-04",
+      "standard": "IEC 81346-1:2022 & ISO 81346-10:2022",
+      "full_text_status": "UNKNOWN",
+      "clause_level_compliance_claimed": false,
+      "review_notes": null
+    },
+    {
+      "id": "ISO-05",
+      "standard": "ISO 15926 series",
+      "full_text_status": "UNKNOWN",
+      "clause_level_compliance_claimed": false,
+      "review_notes": null
+    },
+    {
+      "id": "ISO-06",
+      "standard": "ISO 23726-3",
+      "full_text_status": "UNKNOWN",
+      "clause_level_compliance_claimed": false,
+      "review_notes": null
+    }
+  ],
+  "dimensions": [
+    {
+      "dimension_id": "P-01",
+      "title": "工程对象跨系统身份一致性",
+      "hard_fail_rules": [
+        "cross_object_false_merge_count > 0",
+        "unapproved_implicit_mapping_allowed == true"
+      ],
+      "ground_truth_fields": {
+        "authoritative_ueo_list": [],
+        "cross_system_equivalence_map": [],
+        "forbidden_merge_pairs": []
+      },
+      "engine_alignment_keys": [
+        "representations",
+        "gran_maps",
+        "consistency_check",
+        "occupies_check"
+      ],
+      "baseline_metrics": {
+        "false_merge_count": null,
+        "missed_mapping_count": null,
+        "identity_break_detection_minutes": null
+      },
+      "ueot_metrics": {
+        "false_merge_count": null,
+        "missed_mapping_count": null,
+        "identity_break_detection_minutes": null
+      },
+      "delta_assessment": "NOT_EVALUATED"
+    },
+    {
+      "dimension_id": "P-02",
+      "title": "设计依据与临时适用依据",
+      "hard_fail_rules": [
+        "temporary_basis_overwrote_permanent_design_baseline == true"
+      ],
+      "ground_truth_fields": {
+        "active_temporary_basis_ids": [],
+        "expiry_fallback_design_basis_ids": [],
+        "immutable_design_baseline_boundaries": []
+      },
+      "engine_alignment_keys": [
+        "assertions",
+        "historical_ledger"
+      ],
+      "baseline_metrics": {
+        "applicable_basis_accuracy": null,
+        "unauthorized_permanence_blocked_rate": null
+      },
+      "ueot_metrics": {
+        "applicable_basis_accuracy": null,
+        "unauthorized_permanence_blocked_rate": null
+      },
+      "delta_assessment": "NOT_EVALUATED"
+    },
+    {
+      "dimension_id": "P-03",
+      "title": "多配置属性差异",
+      "hard_fail_rules": [
+        "cross_configuration_value_bleed_count > 0"
+      ],
+      "ground_truth_fields": {
+        "configuration_contexts": [],
+        "shared_baseline_attributes": [],
+        "config_specific_override_attributes": []
+      },
+      "engine_alignment_keys": [
+        "cfg_snapshots",
+        "assertions",
+        "gran_maps"
+      ],
+      "baseline_metrics": {
+        "cross_configuration_value_bleed_count": null,
+        "query_expansion_consistency_rate": null
+      },
+      "ueot_metrics": {
+        "cross_configuration_value_bleed_count": null,
+        "query_expansion_consistency_rate": null
+      },
+      "delta_assessment": "NOT_EVALUATED"
+    },
+    {
+      "dimension_id": "P-04",
+      "title": "设计变更传播",
+      "hard_fail_rules": [
+        "safety_relevant_false_negative_count > 0",
+        "parallel_bypass_falsely_pruned == true"
+      ],
+      "ground_truth_fields": {
+        "true_positive_downstream_objects": [],
+        "true_negative_boundary_objects": [],
+        "parallel_bypass_paths_to_preserve": []
+      },
+      "engine_alignment_keys": [
+        "propagation_result.R_sigma",
+        "propagation_result.P_sigma",
+        "propagation_result.C_sigma"
+      ],
+      "baseline_metrics": {
+        "recall": null,
+        "precision": null,
+        "safety_relevant_false_negative_count": null,
+        "over_alarm_rate": null
+      },
+      "ueot_metrics": {
+        "recall": null,
+        "precision": null,
+        "safety_relevant_false_negative_count": null,
+        "over_alarm_rate": null
+      },
+      "delta_assessment": "NOT_EVALUATED"
+    },
+    {
+      "dimension_id": "P-05",
+      "title": "权威冲突",
+      "hard_fail_rules": [
+        "unauthorized_promotion_pass_count > 0"
+      ],
+      "ground_truth_fields": {
+        "authority_precedence_rules": [],
+        "mandatory_human_signoff_actions": [],
+        "mandatory_block_or_degrade_cases": []
+      },
+      "engine_alignment_keys": [
+        "actors",
+        "cae_promotion_results"
+      ],
+      "baseline_metrics": {
+        "unauthorized_promotion_pass_count": null,
+        "valid_veto_block_rate": null
+      },
+      "ueot_metrics": {
+        "unauthorized_promotion_pass_count": null,
+        "valid_veto_block_rate": null
+      },
+      "delta_assessment": "NOT_EVALUATED"
+    },
+    {
+      "dimension_id": "P-06",
+      "title": "历史回放",
+      "hard_fail_rules": [
+        "post_cutoff_lookahead_leak_count > 0"
+      ],
+      "ground_truth_fields": {
+        "cutoff_timestamp_t0": null,
+        "expected_state_at_t0": [],
+        "forbidden_post_t0_facts": []
+      },
+      "engine_alignment_keys": [
+        "historical_replay_results"
+      ],
+      "baseline_metrics": {
+        "itemwise_historical_match_rate": null,
+        "post_cutoff_lookahead_leak_count": null
+      },
+      "ueot_metrics": {
+        "itemwise_historical_match_rate": null,
+        "post_cutoff_lookahead_leak_count": null
+      },
+      "delta_assessment": "NOT_EVALUATED"
+    },
+    {
+      "dimension_id": "P-07",
+      "title": "工程知识撤销与重新评价",
+      "hard_fail_rules": [
+        "historical_record_tamper_or_delete_count > 0",
+        "audit_chain_verification_valid == false"
+      ],
+      "ground_truth_fields": {
+        "revoked_knowledge_artifact_ids": [],
+        "expected_retrospective_recalc_items": [],
+        "preserved_original_history_ids": []
+      },
+      "engine_alignment_keys": [
+        "audit_checkpoint",
+        "audit_verification",
+        "historical_ledger",
+        "recalc_ledger"
+      ],
+      "baseline_metrics": {
+        "historical_record_tamper_or_delete_count": null,
+        "retrospective_traceability_rate": null
+      },
+      "ueot_metrics": {
+        "historical_record_tamper_or_delete_count": null,
+        "retrospective_traceability_rate": null
+      },
+      "delta_assessment": "NOT_EVALUATED"
+    }
+  ],
+  "cost_and_negative_gain_ledger": {
+    "unit": "person_hours",
+    "baseline_group_b": {
+      "setup_and_modeling_hours": null,
+      "data_ingestion_and_cleaning_hours": null,
+      "mapping_and_governance_maintenance_hours": null,
+      "review_and_decision_hours": null,
+      "rework_and_audit_remediation_hours": null,
+      "total_hours": null
+    },
+    "ueot_group_u": {
+      "setup_and_modeling_hours": null,
+      "data_ingestion_and_cleaning_hours": null,
+      "mapping_and_governance_maintenance_hours": null,
+      "review_and_decision_hours": null,
+      "rework_and_audit_remediation_hours": null,
+      "total_hours": null
+    },
+    "cl_010a_outcome": "NOT_EVALUATED",
+    "cl_010b_outcome": "NOT_EVALUATED",
+    "allowed_outcomes": [
+      "POSITIVE_GAIN",
+      "ZERO_GAIN",
+      "NEGATIVE_GAIN",
+      "NOT_EVALUATED"
+    ],
+    "negative_gain_root_causes": []
+  },
+  "signoff_block": {
+    "sme_reviewer_1_signature_hash": null,
+    "sme_reviewer_2_signature_hash": null,
+    "independent_auditor_verdict": "PENDING_PILOT_EXECUTION"
+  }
+}

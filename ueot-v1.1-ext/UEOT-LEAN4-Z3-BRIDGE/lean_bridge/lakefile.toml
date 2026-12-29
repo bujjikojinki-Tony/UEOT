@@ -1,0 +1,14 @@
+name = "ueot_bridge"
+version = "1.0.0"
+defaultTargets = ["UEOTBridge", "ueot_crosscheck"]
+
+[[require]]
+name = "ueot"
+path = "../../UEOT-LEAN4-FORMALIZATION-R3"
+
+[[lean_lib]]
+name = "UEOTBridge"
+
+[[lean_exe]]
+name = "ueot_crosscheck"
+root = "UEOTBridge.ModelCrossCheck"

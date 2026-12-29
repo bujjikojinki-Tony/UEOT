@@ -1,0 +1,370 @@
+{
+  "suite": "UEOT_PHASE2_HARDENING",
+  "evidence_tag": "SYNTHETIC_BENCHMARK_ONLY",
+  "redlines": {
+    "UEOT-V1.0": "READ_ONLY",
+    "Extension_Status": "UEOT-V1.1-EXT_CANDIDATE_ONLY",
+    "Phase": "PHASE2_SUBMITTED_PENDING_SUNNY_INDEPENDENT_REVIEW",
+    "Evidence_Tag": "SYNTHETIC_OPEN_FORMAT_SAMPLE_ONLY",
+    "theory_PASS": 0,
+    "Baseline_Update": "NO_GO",
+    "Current_Verdict": "MAJOR_REVISION / NO_GO",
+    "MAJOR_REVISION": "YES",
+    "Industrial_Validation": "NOT_RUN",
+    "Global_Originality_Claim": "NOT_CLAIMED",
+    "CL-010a": "UNPROVEN",
+    "CL-010b": "UNPROVEN"
+  },
+  "passed": 7,
+  "total": 7,
+  "results": [
+    {
+      "id": "T-P2-01",
+      "title": "H2 O(1) incremental 12-table state_hash bit-exact equivalence",
+      "status": "PASS",
+      "elapsed_s": 0.018,
+      "result": {
+        "incremental_hash": "3c9cda3d8232f5c729c6304f76b9ffc00f7371f005737943033880f0489da8ab",
+        "full_recompute_hash": "3c9cda3d8232f5c729c6304f76b9ffc00f7371f005737943033880f0489da8ab",
+        "bit_exact_match": true,
+        "table_counts": {
+          "actors": 2,
+          "ueos": 3,
+          "representations": 4,
+          "gran_maps": 1,
+          "occupies": 1,
+          "cfg_snapshots": 2,
+          "assertions": 2,
+          "cae_packages": 1,
+          "impact_edges": 1,
+          "block_set": 1,
+          "historical_ledger": 1,
+          "recalc_ledger": 2
+        },
+        "head_seq": 19
+      }
+    },
+    {
+      "id": "T-P2-02",
+      "title": "H2 12/12 audited tables silent SQL tamper detection (36 cases + meta)",
+      "status": "PASS",
+      "elapsed_s": 0.2279,
+      "result": {
+        "tables_tested": 12,
+        "total_tamper_cases": 36,
+        "detected_cases": 36,
+        "detection_rate": "36/36 (100%)",
+        "digest_meta_tamper_detected": true,
+        "digest_meta_reason": "AUDIT_STATE_DIGEST_DRIFT:ueos",
+        "per_table": {
+          "actors": {
+            "INSERT": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "UPDATE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "DELETE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            }
+          },
+          "ueos": {
+            "INSERT": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "UPDATE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "DELETE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            }
+          },
+          "representations": {
+            "INSERT": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "UPDATE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "DELETE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            }
+          },
+          "gran_maps": {
+            "INSERT": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "UPDATE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "DELETE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            }
+          },
+          "occupies": {
+            "INSERT": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "UPDATE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "DELETE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            }
+          },
+          "cfg_snapshots": {
+            "INSERT": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "UPDATE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "DELETE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            }
+          },
+          "assertions": {
+            "INSERT": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "UPDATE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "DELETE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            }
+          },
+          "cae_packages": {
+            "INSERT": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "UPDATE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "DELETE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            }
+          },
+          "impact_edges": {
+            "INSERT": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "UPDATE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "DELETE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            }
+          },
+          "block_set": {
+            "INSERT": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "UPDATE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "DELETE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            }
+          },
+          "historical_ledger": {
+            "INSERT": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "UPDATE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "DELETE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            }
+          },
+          "recalc_ledger": {
+            "INSERT": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "UPDATE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            },
+            "DELETE": {
+              "detected": true,
+              "reason": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "T-P2-03",
+      "title": "H1 bare register_occupies() 4p/8p WAL race (AX-02 violations = 0)",
+      "status": "PASS",
+      "elapsed_s": 0.5088,
+      "result": {
+        "4_procs": {
+          "n_procs": 4,
+          "n_slots": 20,
+          "total_attempts": 80,
+          "winners": 20,
+          "blocked_into_block_set": 60,
+          "ax02_overlap_violations": 0,
+          "integrity_check": "ok",
+          "audit_valid": true,
+          "head_seq": 281,
+          "elapsed_s": 0.1443
+        },
+        "8_procs": {
+          "n_procs": 8,
+          "n_slots": 20,
+          "total_attempts": 160,
+          "winners": 20,
+          "blocked_into_block_set": 140,
+          "ax02_overlap_violations": 0,
+          "integrity_check": "ok",
+          "audit_valid": true,
+          "head_seq": 521,
+          "elapsed_s": 0.2111
+        }
+      }
+    },
+    {
+      "id": "T-P2-04",
+      "title": "H1 bare add_assertion() 4p/8p WAL race (same_aid + overlap D-H5 = 0)",
+      "status": "PASS",
+      "elapsed_s": 0.7203,
+      "result": {
+        "same_aid_4p": {
+          "mode": "same_aid",
+          "n_procs": 4,
+          "n_slots": 20,
+          "winners": 20,
+          "rejected": 60,
+          "block_set_rows": 0,
+          "dh5_overlap_violations": 0,
+          "integrity_check": "ok",
+          "audit_valid": true,
+          "elapsed_s": 0.1249
+        },
+        "same_aid_8p": {
+          "mode": "same_aid",
+          "n_procs": 8,
+          "n_slots": 20,
+          "winners": 20,
+          "rejected": 140,
+          "block_set_rows": 0,
+          "dh5_overlap_violations": 0,
+          "integrity_check": "ok",
+          "audit_valid": true,
+          "elapsed_s": 0.1934
+        },
+        "overlap_window_4p": {
+          "mode": "overlap_window",
+          "n_procs": 4,
+          "n_slots": 20,
+          "winners": 20,
+          "rejected": 60,
+          "block_set_rows": 60,
+          "dh5_overlap_violations": 0,
+          "integrity_check": "ok",
+          "audit_valid": true,
+          "elapsed_s": 0.1341
+        },
+        "overlap_window_8p": {
+          "mode": "overlap_window",
+          "n_procs": 8,
+          "n_slots": 20,
+          "winners": 20,
+          "rejected": 140,
+          "block_set_rows": 140,
+          "dh5_overlap_violations": 0,
+          "integrity_check": "ok",
+          "audit_valid": true,
+          "elapsed_s": 0.1996
+        }
+      }
+    },
+    {
+      "id": "T-P2-05",
+      "title": "H1 low busy_timeout SQLITE_BUSY exponential backoff retry recovery",
+      "status": "PASS",
+      "elapsed_s": 0.2151,
+      "result": {
+        "n_procs": 8,
+        "total_writes": 200,
+        "busy_timeout_ms": 1,
+        "total_busy_retries_triggered": 2,
+        "total_busy_exhausted": 0,
+        "audit_valid": true
+      }
+    },
+    {
+      "id": "T-P2-06",
+      "title": "H3 composite secondary indexes EXPLAIN QUERY PLAN verification",
+      "status": "PASS",
+      "elapsed_s": 0.0125,
+      "result": {
+        "verified_queries": 7,
+        "plans": {
+          "occupies_overlap_fp": "SEARCH occupies USING INDEX idx_occupies_status_fp_cfg (status=? AND fp_ueo_id=? AND cfg=? AND t_from<?)",
+          "occupies_overlap_phys": "SEARCH occupies USING INDEX idx_occupies_status_phys_cfg (status=? AND phys_ueo_id=? AND cfg=? AND t_from<?)",
+          "get_occupies_by_fp_cfg": "SEARCH occupies USING INDEX idx_occupies_status_fp_cfg (status=? AND fp_ueo_id=? AND cfg=?) | USE TEMP B-TREE FOR ORDER BY",
+          "assertions_replay": "SEARCH assertions USING INDEX idx_assertions_replay (ueo_id=? AND prop=? AND cfg=? AND deleted=? AND is_false=? AND historically_queryable=? AND t_from<?)",
+          "assertions_active_overlap": "SEARCH assertions USING INDEX idx_assertions_active_overlap (ueo_id=? AND prop=? AND cfg=? AND value_role=? AND status=? AND deleted=? AND t_from<?)",
+          "reps_by_anchor_cfg": "SEARCH representations USING INDEX idx_reps_anchor_cfg (anchor_ueo=? AND cfg=?)",
+          "gran_maps_by_scope_cfg": "SEARCH gran_maps USING INDEX idx_gran_maps_scope_cfg_approved (ueo_scope=? AND cfg=? AND approved=?)"
+        }
+      }
+    },
+    {
+      "id": "T-P2-07",
+      "title": "WAL checkpoint(TRUNCATE) + 3 rollback recovery zero-drift verification",
+      "status": "PASS",
+      "elapsed_s": 0.0163,
+      "result": {
+        "wal_before_bytes": 799312,
+        "wal_after_bytes": 0,
+        "checkpoint_ms": 3.818,
+        "checkpoint_result": [
+          0,
+          0,
+          0
+        ],
+        "zero_drift_all_3_rollback_scenarios": true,
+        "reopen_state_hash_exact_match": true
+      }
+    }
+  ]
+}

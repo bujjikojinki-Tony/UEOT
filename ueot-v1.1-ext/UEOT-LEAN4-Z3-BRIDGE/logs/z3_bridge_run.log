@@ -1,0 +1,6 @@
+[UEOT-Z3-BRIDGE] Z3 Version: 5.5.0 | elapsed 7806.6 ms
+  1) SMT-LIB2 file (21 assertions): sat | AX-02-OCCUPIES=unsat | AX-09-STATUS3=unsat / nonvac=sat
+  2) Bidirectional Equivalence vs CAE R3: 19/19 axioms unsat/unsat | joint=unsat/unsat
+  3) Generated Axioms Suite: joint=sat | V-01..V-09=9/9 unsat | Ablation=7/7 sat
+  4) JSON written to: z3_bridge/z3_bridge_results.json
+[UEOT-Z3-BRIDGE] Overall: PASS

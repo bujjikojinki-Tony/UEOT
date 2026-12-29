@@ -1,0 +1,21 @@
+{
+  "sample_classification": "SYNTHETIC_OPEN_FORMAT_SAMPLE",
+  "notice": "Synthetic CAE pending-evidence sample for D-L5 Strong Kleene UNKNOWN (U) verification ONLY.",
+  "pkg_id": "CAE_PKG_BL03_PENDING_EVIDENCE",
+  "rep_cae_id": "REP_CAE_LUMPED_PUMP_001",
+  "ueo_id": "UEO_SSC_001",
+  "prop": "peak_casing_stress",
+  "calc_value": 152.0,
+  "unit": "MPa",
+  "target_cfg": "CFG_BL_03",
+  "input_snapshot_hash": "USE_LIVE_CFG_SNAPSHOT",
+  "solver_ver": "SyntheticFEA-2026.1",
+  "mesh_fingerprint": "PENDING",
+  "bc_hash": "sha256:bc_bl03_loca_seismic_envelope",
+  "converged": null,
+  "margin_ok": true,
+  "rep_params": {
+    "rated_flow": 500,
+    "dn": 200
+  }
+}

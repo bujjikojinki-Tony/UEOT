@@ -1,0 +1,16 @@
+=== UEOT Route C R3 Pilot Package Validation (2026-12-17T02:18:33Z) ===
+OVERALL_STATUS: PASS
+[1] template_integrity: PASS (dims=7, iso_checklist=6)
+[2] redlines_and_dossier: PASS (docs=4)
+[3] archived_dry_run_consistency: PASS (head_match=True, seq=33, head_hash=24da99b82a37f8b722efab444fc122b13b830e61ea8a824907ee08b108ecea2e)
+[4] fresh_synthetic_dry_run: PASS (exit_code=0, checks=12/12, historical_ledger=1)
+[5] upstream_9_dirs_zero_diff: PASS (dirs=9, local_pyc=0)
+    - UEOT-DATA-BASE-2D3D-CAE: 9/9 OK | manifest=1da30d54b22c3c064fe994e1c01d42b66dce94d8147e0baa9a06ffd817b69b13 | PASS
+    - UEOT-DATA-BASE-2D3D-CAE-R2: 13/13 OK | manifest=605e41e13072fe41890fe5f916bf3a3b5b8b1c4be9c67649eb18ccc150c7e027 | PASS
+    - UEOT-DATA-BASE-2D3D-CAE-R3: 16/16 OK | manifest=23c094271bdc85e16eb8b8e17be56cac0671fdd3489b55e2e2a325c6b8068a6a | PASS
+    - UEOT-DATA-BASE-PHASE1: 20/20 OK | manifest=0b4045fb958a6ff9e346db490b7f9a0beb71231e04ca271576ad20f1e319a1fa | PASS
+    - UEOT-DATA-BASE-PHASE1-R2: 24/24 OK | manifest=51e451523e6a0de23b2a2269d3006dca3ff7b638c9674992aa9b75754d4931ae | PASS
+    - UEOT-LEAN4-FORMALIZATION: 14/14 OK | manifest=d7e2e09d9aa9a6c8ba39b360636e1d1fc1ad3eb26e5180722b57ae1e1dbb973e | PASS
+    - UEOT-LEAN4-FORMALIZATION-R2: 15/15 OK | manifest=b57a42ed885dc9fdbd973b0f6d4ec7aabd9ef08ad09078ee87931a5588f35859 | PASS
+    - UEOT-PILOT-AND-SYNTHESIS: 10/10 OK | manifest=57a4ed51c18b7b2542acfb83a2b66336858e1c723458c4830695a578dc811e65 | PASS
+    - UEOT-PILOT-AND-SYNTHESIS-R2: 13/13 OK | manifest=4b0f78edf1fb645bcd10c3d23fb2b11ef5657b3e14a9c1bc6ccaa08ac277a8cc | PASS

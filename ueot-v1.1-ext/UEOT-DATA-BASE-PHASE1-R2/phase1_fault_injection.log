@@ -1,0 +1,13 @@
+[PASS] T-P1-01: SQLite persistence across reconnect
+[PASS] T-P1-02: R3-L1 eliminated: fresh frozen objects per read
+[PASS] T-P1-03: Audit SHA-256 hash chain & tamper detection
+[PASS] T-P1-04: Open-format DEXPI/STEP/CAE parsers & synthetic markers
+[PASS] T-P1-05: 2D/3D/CAE 1:4+4:1 consistency & R1/R2/R3 regression
+[PASS] T-P1-06: D-M4 occupies(FP, PhysicalInstance, cfg) & cross-layer check
+[FAIL] T-P1-07: 4-step CAE promotion, stale snap, cross-UEO, AI block (fault-inject target) | AssertionError: FAULT_INJECTED_OR_REGRESSION: AI/Bot was allowed to promote Calculated assertion!
+[PASS] T-P1-08: D-L4 NCR_DEGRADED path (fail-closed, no Calculated issued)
+[PASS] T-P1-09: D-L5 3-valued Strong Kleene T/F/U (HOLD_UNKNOWN_EVIDENCE)
+[PASS] T-P1-10: D-H5 overlapping ACTIVE conflict & bitemporal replay/prospective guard
+[PASS] T-P1-11: D-L6 DIS-L1-001 path propagation (C_sigma ⊆ P_sigma ⊆ R_sigma)
+[PASS] T-P1-12: Local HTTP API E2E read/write & clean shutdown
+SUMMARY: 11/12 PASS (fault_inject=True, evidence_tag=SYNTHETIC_OPEN_FORMAT_SAMPLE_ONLY)

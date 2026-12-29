@@ -1,0 +1,6 @@
+name = "ueot"
+version = "1.1.0-ext"
+defaultTargets = ["UEOT"]
+
+[[lean_lib]]
+name = "UEOT"

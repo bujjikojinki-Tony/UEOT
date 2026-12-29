@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SYNTHETIC_OPEN_FORMAT_SAMPLE (Proteus / DEXPI XML 2D P&ID Style)
+  NOTICE: This file is a synthetic engineering sample for UEOT Phase 1 prototype verification ONLY.
+  It is NOT real nuclear power plant production CAD/P&ID data.
+-->
+<PlantModel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <PlantInformation
+      SchemaVersion="DEXPI-1.3-SYNTHETIC-SUBSET"
+      SampleClassification="SYNTHETIC_OPEN_FORMAT_SAMPLE"
+      ConfigurationBaseline="CFG_BL_03"
+      Discipline="ProcessPID"
+      OriginatingSystem="UEOT-Phase1-SyntheticGenerator" />
+
+  <Equipment
+      ID="REP_2D_PID_PUMP_001"
+      TagName="SIS-P-001"
+      UEOID="UEO_SSC_001"
+      UEOKind="PHYSICAL_INSTANCE"
+      FunctionalPositionUEO="FP_001"
+      ComponentClass="CentrifugalPump"
+      Role="SafetyInjectionPumpRole"
+      Function="SafetyInjectionFunction">
+    <GenericAttributes Set="ProcessDesign">
+      <GenericAttribute Name="rated_flow" Value="500" Type="int" Units="m3/h" />
+      <GenericAttribute Name="dn" Value="200" Type="int" Units="mm" />
+      <GenericAttribute Name="design_pressure" Value="12.5" Type="float" Units="MPa" />
+      <GenericAttribute Name="sample_classification" Value="SYNTHETIC_OPEN_FORMAT_SAMPLE" Type="string" />
+    </GenericAttributes>
+  </Equipment>
+
+  <Equipment
+      ID="REP_2D_PID_VALVE_001"
+      TagName="SIS-V-001"
+      UEOID="UEO_VALVE_001"
+      UEOKind="PHYSICAL_INSTANCE"
+      ComponentClass="CheckValve"
+      Role="IsolationCheckValve"
+      Function="BackflowPrevention">
+    <GenericAttributes Set="ProcessDesign">
+      <GenericAttribute Name="rated_flow" Value="500" Type="int" Units="m3/h" />
+      <GenericAttribute Name="dn" Value="200" Type="int" Units="mm" />
+    </GenericAttributes>
+  </Equipment>
+
+  <Equipment
+      ID="REP_2D_PID_HX_001"
+      TagName="SIS-HX-001"
+      UEOID="UEO_HX_001"
+      UEOKind="PHYSICAL_INSTANCE"
+      ComponentClass="HeatExchanger"
+      Role="ResidualHeatExchanger"
+      Function="DecayHeatRemoval">
+    <GenericAttributes Set="ProcessDesign">
+      <GenericAttribute Name="rated_flow" Value="500" Type="int" Units="m3/h" />
+      <GenericAttribute Name="dn" Value="200" Type="int" Units="mm" />
+    </GenericAttributes>
+  </Equipment>
+
+  <Equipment
+      ID="REP_2D_PID_NOZZLE_001"
+      TagName="SIS-NZ-001"
+      UEOID="UEO_NOZZLE_001"
+      UEOKind="PHYSICAL_INSTANCE"
+      ComponentClass="VesselNozzle"
+      Role="InjectionNozzle"
+      Function="CoolantInjectionBoundary">
+    <GenericAttributes Set="ProcessDesign">
+      <GenericAttribute Name="dn" Value="200" Type="int" Units="mm" />
+    </GenericAttributes>
+  </Equipment>
+
+  <PipingNetworkSystem ID="PNS_SIS_TRAIN_A">
+    <!-- 路径 1：经 StopRule 隔离阀阻断 -->
+    <PipingNetworkSegment ID="EDGE_PUMP_TO_VALVE">
+      <Connection FromUEO="UEO_SSC_001" ToUEO="UEO_VALVE_001" RelationType="HydraulicDischarge" Typed="true" Ruled="true" Stopped="true" Confirmed="false" Reason="StopRule:PressureIsolationBoundary" />
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="EDGE_VALVE_TO_NOZZLE">
+      <Connection FromUEO="UEO_VALVE_001" ToUEO="UEO_NOZZLE_001" RelationType="HydraulicDischarge" Typed="true" Ruled="true" Stopped="false" Confirmed="false" Reason="DownstreamPipe" />
+    </PipingNetworkSegment>
+    <!-- 路径 2：并行热工约束边，其中 PUMP->HX 为经核验确定约束边 (Confirmed=true)，HX->NOZZLE 为潜在未核验影响边 (Confirmed=false) -->
+    <PipingNetworkSegment ID="EDGE_PUMP_TO_HX">
+      <Connection FromUEO="UEO_SSC_001" ToUEO="UEO_HX_001" RelationType="ThermalHydraulicCoupling" Typed="true" Ruled="true" Stopped="false" Confirmed="true" Reason="VerifiedMandatoryHydraulicCoupling" />
+    </PipingNetworkSegment>
+    <PipingNetworkSegment ID="EDGE_HX_TO_NOZZLE">
+      <Connection FromUEO="UEO_HX_001" ToUEO="UEO_NOZZLE_001" RelationType="ThermalLoadTransfer" Typed="true" Ruled="true" Stopped="false" Confirmed="false" Reason="PotentialThermalEnvelopeImpact" />
+    </PipingNetworkSegment>
+  </PipingNetworkSystem>
+</PlantModel>

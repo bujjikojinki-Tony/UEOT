@@ -1,0 +1,1521 @@
+{
+  "benchmark_suite": "UEOT_PHASE1_R2_WAL_BENCHMARK_V1",
+  "redlines": {
+    "Evidence_Tag": "SYNTHETIC_BENCHMARK_ONLY",
+    "UEOT-V1.0": "READ_ONLY",
+    "Baseline_Update": "NO_GO",
+    "Current_Verdict": "MAJOR_REVISION / NO_GO",
+    "theory_PASS": 0,
+    "Industrial_Validation": "NOT_RUN",
+    "CL-010a": "UNPROVEN",
+    "CL-010b": "UNPROVEN",
+    "global_originality_claim": "NOT_CLAIMED",
+    "Submission_Status": "PHASE1_BENCH_SUBMITTED_PENDING_SUNNY_INDEPENDENT_REVIEW"
+  },
+  "run_config": {
+    "quick": false,
+    "seed": 20261217,
+    "b1_writes_per_worker": 20,
+    "b1_reads_per_worker": 40,
+    "b1_race_slots_fp": 10,
+    "b1_race_slots_phys": 10,
+    "b2_native_scales": [
+      200,
+      500,
+      1000,
+      5000
+    ],
+    "b2_native_cutoff_s": 60.0,
+    "b2_scale_points": [
+      1000,
+      5000,
+      10000
+    ],
+    "b2_query_iters": 60,
+    "b2_verify_iters": 5
+  },
+  "environment": {
+    "timestamp_utc": "2026-12-17T03:28:19.245798Z",
+    "python_version": "3.9.6 (default, May 22 2026, 11:13:45)  [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "sqlite3_version": "3.51.0",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_brand": "Apple M2",
+    "cpu_count": 8,
+    "memory_gb": 16.0,
+    "r2_baseline_dir": "/Users/maolei/.openmausbot/task-workspaces/73bc71da-4bc4-49af-8125-b70c11f4b50d/e244b828-115a-4edd-b576-2fdadaf8090d/UEOT-DATA-BASE-PHASE1-R2",
+    "bench_output_dir": "/Users/maolei/.openmausbot/task-workspaces/73bc71da-4bc4-49af-8125-b70c11f4b50d/e244b828-115a-4edd-b576-2fdadaf8090d/UEOT-DATA-BASE-PHASE1-BENCH"
+  },
+  "b1_concurrency_wal": [
+    {
+      "n_procs": 4,
+      "mode": "bare_r2",
+      "wall_time_s": 0.9655,
+      "total_ops": 400,
+      "throughput_ops_per_s": 414.29,
+      "latency_overall_ms": {
+        "count": 400,
+        "min_ms": 0.009,
+        "p50_ms": 4.167,
+        "p95_ms": 19.899,
+        "p99_ms": 53.322,
+        "max_ms": 142.362,
+        "mean_ms": 6.054
+      },
+      "latency_by_op_ms": {
+        "write": {
+          "count": 160,
+          "min_ms": 2.951,
+          "p50_ms": 5.558,
+          "p95_ms": 24.871,
+          "p99_ms": 57.899,
+          "max_ms": 142.362,
+          "mean_ms": 9.111
+        },
+        "read": {
+          "count": 160,
+          "min_ms": 0.009,
+          "p50_ms": 0.028,
+          "p95_ms": 0.047,
+          "p99_ms": 0.094,
+          "max_ms": 0.111,
+          "mean_ms": 0.027
+        },
+        "occupies_race": {
+          "count": 80,
+          "min_ms": 4.367,
+          "p50_ms": 12.186,
+          "p95_ms": 20.117,
+          "p99_ms": 22.002,
+          "max_ms": 24.099,
+          "mean_ms": 11.994
+        }
+      },
+      "outcomes": {
+        "write": {
+          "OK": 160,
+          "EXPECTED_CONFLICT": 0,
+          "BUSY_EXHAUSTED": 0,
+          "ERROR": 0
+        },
+        "read": {
+          "OK": 160,
+          "EXPECTED_CONFLICT": 0,
+          "BUSY_EXHAUSTED": 0,
+          "ERROR": 0
+        },
+        "occupies_race": {
+          "OK": 80,
+          "EXPECTED_CONFLICT": 0,
+          "BUSY_EXHAUSTED": 0,
+          "ERROR": 0
+        }
+      },
+      "sqlite_busy_trigger_count": 0,
+      "retries_used": 0,
+      "ops_hitting_busy": 0,
+      "retry_recovered_ops": 0,
+      "busy_exhausted_ops": 0,
+      "retry_success_rate": 1.0,
+      "contested_slots_total": 20,
+      "occupies_race_succeeded": 80,
+      "occupies_race_blocked_conflict": 0,
+      "sample_errors": [],
+      "post_verification": {
+        "pragma_integrity_check": "ok",
+        "audit_chain_valid": true,
+        "audit_chain_reason": "OK",
+        "audit_total_entries": 381,
+        "audit_head_seq": 381,
+        "audit_head_hash": "68288d02fd9678c55a1239815761db5aef8a54767f89f9aa804c335f80ba0cde",
+        "state_hash": "2291673335a0119df487138cc90a83cd90df591c73085c2543432f3b622d135b",
+        "ax02_overlap_violation_count": 120,
+        "ax02_violated_fp_slots": 10,
+        "ax02_violated_phys_slots": 10,
+        "ax02_overlap_samples": [
+          {
+            "occ_a": "OCC-RACE-FP-000-W0",
+            "occ_b": "OCC-RACE-FP-000-W1",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W0",
+            "phys_b": "PHYS-RACE-FP-000-W1",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W0",
+            "occ_b": "OCC-RACE-FP-000-W2",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W0",
+            "phys_b": "PHYS-RACE-FP-000-W2",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W0",
+            "occ_b": "OCC-RACE-FP-000-W3",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W0",
+            "phys_b": "PHYS-RACE-FP-000-W3",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W1",
+            "occ_b": "OCC-RACE-FP-000-W2",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W1",
+            "phys_b": "PHYS-RACE-FP-000-W2",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W1",
+            "occ_b": "OCC-RACE-FP-000-W3",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W1",
+            "phys_b": "PHYS-RACE-FP-000-W3",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W2",
+            "occ_b": "OCC-RACE-FP-000-W3",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W2",
+            "phys_b": "PHYS-RACE-FP-000-W3",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-001-W0",
+            "occ_b": "OCC-RACE-FP-001-W1",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-001",
+            "fp_b": "FP-RACE-001",
+            "phys_a": "PHYS-RACE-FP-001-W0",
+            "phys_b": "PHYS-RACE-FP-001-W1",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-001-W0",
+            "occ_b": "OCC-RACE-FP-001-W2",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-001",
+            "fp_b": "FP-RACE-001",
+            "phys_a": "PHYS-RACE-FP-001-W0",
+            "phys_b": "PHYS-RACE-FP-001-W2",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-001-W0",
+            "occ_b": "OCC-RACE-FP-001-W3",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-001",
+            "fp_b": "FP-RACE-001",
+            "phys_a": "PHYS-RACE-FP-001-W0",
+            "phys_b": "PHYS-RACE-FP-001-W3",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-001-W1",
+            "occ_b": "OCC-RACE-FP-001-W2",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-001",
+            "fp_b": "FP-RACE-001",
+            "phys_a": "PHYS-RACE-FP-001-W1",
+            "phys_b": "PHYS-RACE-FP-001-W2",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          }
+        ],
+        "table_counts": {
+          "actors": 1,
+          "ueos": 200,
+          "representations": 0,
+          "gran_maps": 0,
+          "occupies": 90,
+          "cfg_snapshots": 0,
+          "assertions": 90,
+          "cae_packages": 0,
+          "impact_edges": 0,
+          "block_set": 0,
+          "historical_ledger": 90,
+          "recalc_ledger": 0,
+          "audit_ledger": 381
+        }
+      }
+    },
+    {
+      "n_procs": 4,
+      "mode": "retry_backoff_only",
+      "wall_time_s": 0.9697,
+      "total_ops": 400,
+      "throughput_ops_per_s": 412.51,
+      "latency_overall_ms": {
+        "count": 400,
+        "min_ms": 0.01,
+        "p50_ms": 4.273,
+        "p95_ms": 20.227,
+        "p99_ms": 45.146,
+        "max_ms": 166.834,
+        "mean_ms": 6.227
+      },
+      "latency_by_op_ms": {
+        "write": {
+          "count": 160,
+          "min_ms": 2.598,
+          "p50_ms": 5.766,
+          "p95_ms": 27.189,
+          "p99_ms": 72.459,
+          "max_ms": 166.834,
+          "mean_ms": 9.351
+        },
+        "read": {
+          "count": 160,
+          "min_ms": 0.01,
+          "p50_ms": 0.029,
+          "p95_ms": 0.046,
+          "p99_ms": 0.086,
+          "max_ms": 0.1,
+          "mean_ms": 0.027
+        },
+        "occupies_race": {
+          "count": 80,
+          "min_ms": 4.357,
+          "p50_ms": 12.537,
+          "p95_ms": 21.264,
+          "p99_ms": 25.24,
+          "max_ms": 27.483,
+          "mean_ms": 12.38
+        }
+      },
+      "outcomes": {
+        "write": {
+          "OK": 160,
+          "EXPECTED_CONFLICT": 0,
+          "BUSY_EXHAUSTED": 0,
+          "ERROR": 0
+        },
+        "read": {
+          "OK": 160,
+          "EXPECTED_CONFLICT": 0,
+          "BUSY_EXHAUSTED": 0,
+          "ERROR": 0
+        },
+        "occupies_race": {
+          "OK": 80,
+          "EXPECTED_CONFLICT": 0,
+          "BUSY_EXHAUSTED": 0,
+          "ERROR": 0
+        }
+      },
+      "sqlite_busy_trigger_count": 0,
+      "retries_used": 0,
+      "ops_hitting_busy": 0,
+      "retry_recovered_ops": 0,
+      "busy_exhausted_ops": 0,
+      "retry_success_rate": 1.0,
+      "contested_slots_total": 20,
+      "occupies_race_succeeded": 80,
+      "occupies_race_blocked_conflict": 0,
+      "sample_errors": [],
+      "post_verification": {
+        "pragma_integrity_check": "ok",
+        "audit_chain_valid": true,
+        "audit_chain_reason": "OK",
+        "audit_total_entries": 381,
+        "audit_head_seq": 381,
+        "audit_head_hash": "d8cda2ec0bffddd439fc82504aa0a027a1503679dea629646457ce13a8e9ba4f",
+        "state_hash": "1c3f08e5a926d349be7098aed71996cd58fa06a687032a9c2c1a56218d2937f6",
+        "ax02_overlap_violation_count": 120,
+        "ax02_violated_fp_slots": 10,
+        "ax02_violated_phys_slots": 10,
+        "ax02_overlap_samples": [
+          {
+            "occ_a": "OCC-RACE-FP-000-W0",
+            "occ_b": "OCC-RACE-FP-000-W1",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W0",
+            "phys_b": "PHYS-RACE-FP-000-W1",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W0",
+            "occ_b": "OCC-RACE-FP-000-W2",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W0",
+            "phys_b": "PHYS-RACE-FP-000-W2",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W0",
+            "occ_b": "OCC-RACE-FP-000-W3",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W0",
+            "phys_b": "PHYS-RACE-FP-000-W3",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W1",
+            "occ_b": "OCC-RACE-FP-000-W2",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W1",
+            "phys_b": "PHYS-RACE-FP-000-W2",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W1",
+            "occ_b": "OCC-RACE-FP-000-W3",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W1",
+            "phys_b": "PHYS-RACE-FP-000-W3",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W2",
+            "occ_b": "OCC-RACE-FP-000-W3",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W2",
+            "phys_b": "PHYS-RACE-FP-000-W3",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-001-W0",
+            "occ_b": "OCC-RACE-FP-001-W1",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-001",
+            "fp_b": "FP-RACE-001",
+            "phys_a": "PHYS-RACE-FP-001-W0",
+            "phys_b": "PHYS-RACE-FP-001-W1",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-001-W0",
+            "occ_b": "OCC-RACE-FP-001-W2",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-001",
+            "fp_b": "FP-RACE-001",
+            "phys_a": "PHYS-RACE-FP-001-W0",
+            "phys_b": "PHYS-RACE-FP-001-W2",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-001-W0",
+            "occ_b": "OCC-RACE-FP-001-W3",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-001",
+            "fp_b": "FP-RACE-001",
+            "phys_a": "PHYS-RACE-FP-001-W0",
+            "phys_b": "PHYS-RACE-FP-001-W3",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-001-W1",
+            "occ_b": "OCC-RACE-FP-001-W2",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-001",
+            "fp_b": "FP-RACE-001",
+            "phys_a": "PHYS-RACE-FP-001-W1",
+            "phys_b": "PHYS-RACE-FP-001-W2",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          }
+        ],
+        "table_counts": {
+          "actors": 1,
+          "ueos": 200,
+          "representations": 0,
+          "gran_maps": 0,
+          "occupies": 90,
+          "cfg_snapshots": 0,
+          "assertions": 90,
+          "cae_packages": 0,
+          "impact_edges": 0,
+          "block_set": 0,
+          "historical_ledger": 90,
+          "recalc_ledger": 0,
+          "audit_ledger": 381
+        }
+      }
+    },
+    {
+      "n_procs": 4,
+      "mode": "retry_plus_immediate_tx",
+      "wall_time_s": 0.949,
+      "total_ops": 400,
+      "throughput_ops_per_s": 421.49,
+      "latency_overall_ms": {
+        "count": 400,
+        "min_ms": 0.009,
+        "p50_ms": 3.971,
+        "p95_ms": 18.408,
+        "p99_ms": 36.534,
+        "max_ms": 166.13,
+        "mean_ms": 5.706
+      },
+      "latency_by_op_ms": {
+        "write": {
+          "count": 160,
+          "min_ms": 2.813,
+          "p50_ms": 5.001,
+          "p95_ms": 19.452,
+          "p99_ms": 82.974,
+          "max_ms": 166.13,
+          "mean_ms": 8.355
+        },
+        "read": {
+          "count": 160,
+          "min_ms": 0.009,
+          "p50_ms": 0.028,
+          "p95_ms": 0.045,
+          "p99_ms": 0.094,
+          "max_ms": 0.118,
+          "mean_ms": 0.027
+        },
+        "occupies_race": {
+          "count": 80,
+          "min_ms": 4.293,
+          "p50_ms": 12.143,
+          "p95_ms": 19.329,
+          "p99_ms": 21.653,
+          "max_ms": 24.364,
+          "mean_ms": 11.767
+        }
+      },
+      "outcomes": {
+        "write": {
+          "OK": 160,
+          "EXPECTED_CONFLICT": 0,
+          "BUSY_EXHAUSTED": 0,
+          "ERROR": 0
+        },
+        "read": {
+          "OK": 160,
+          "EXPECTED_CONFLICT": 0,
+          "BUSY_EXHAUSTED": 0,
+          "ERROR": 0
+        },
+        "occupies_race": {
+          "OK": 20,
+          "EXPECTED_CONFLICT": 60,
+          "BUSY_EXHAUSTED": 0,
+          "ERROR": 0
+        }
+      },
+      "sqlite_busy_trigger_count": 0,
+      "retries_used": 0,
+      "ops_hitting_busy": 0,
+      "retry_recovered_ops": 0,
+      "busy_exhausted_ops": 0,
+      "retry_success_rate": 1.0,
+      "contested_slots_total": 20,
+      "occupies_race_succeeded": 20,
+      "occupies_race_blocked_conflict": 60,
+      "sample_errors": [],
+      "post_verification": {
+        "pragma_integrity_check": "ok",
+        "audit_chain_valid": true,
+        "audit_chain_reason": "OK",
+        "audit_total_entries": 381,
+        "audit_head_seq": 381,
+        "audit_head_hash": "7e7082ee76410c70018610ddc9807d642bee2c61419aacc9d9452f73fb14d937",
+        "state_hash": "4ad674ce8285e17d633bcff6c818758abdb36393eaa5a6b69cd4d2289992e237",
+        "ax02_overlap_violation_count": 0,
+        "ax02_violated_fp_slots": 0,
+        "ax02_violated_phys_slots": 0,
+        "ax02_overlap_samples": [],
+        "table_counts": {
+          "actors": 1,
+          "ueos": 200,
+          "representations": 0,
+          "gran_maps": 0,
+          "occupies": 30,
+          "cfg_snapshots": 0,
+          "assertions": 90,
+          "cae_packages": 0,
+          "impact_edges": 0,
+          "block_set": 60,
+          "historical_ledger": 90,
+          "recalc_ledger": 0,
+          "audit_ledger": 381
+        }
+      }
+    },
+    {
+      "n_procs": 8,
+      "mode": "bare_r2",
+      "wall_time_s": 3.1332,
+      "total_ops": 800,
+      "throughput_ops_per_s": 255.33,
+      "latency_overall_ms": {
+        "count": 800,
+        "min_ms": 0.01,
+        "p50_ms": 7.545,
+        "p95_ms": 68.808,
+        "p99_ms": 235.555,
+        "max_ms": 714.708,
+        "mean_ms": 19.454
+      },
+      "latency_by_op_ms": {
+        "write": {
+          "count": 320,
+          "min_ms": 3.729,
+          "p50_ms": 11.033,
+          "p95_ms": 114.967,
+          "p99_ms": 313.938,
+          "max_ms": 714.708,
+          "mean_ms": 29.056
+        },
+        "read": {
+          "count": 320,
+          "min_ms": 0.01,
+          "p50_ms": 0.03,
+          "p95_ms": 0.057,
+          "p99_ms": 0.112,
+          "max_ms": 0.216,
+          "mean_ms": 0.03
+        },
+        "occupies_race": {
+          "count": 160,
+          "min_ms": 7.853,
+          "p50_ms": 39.365,
+          "p95_ms": 70.389,
+          "p99_ms": 74.52,
+          "max_ms": 78.682,
+          "mean_ms": 39.096
+        }
+      },
+      "outcomes": {
+        "write": {
+          "OK": 320,
+          "EXPECTED_CONFLICT": 0,
+          "BUSY_EXHAUSTED": 0,
+          "ERROR": 0
+        },
+        "read": {
+          "OK": 320,
+          "EXPECTED_CONFLICT": 0,
+          "BUSY_EXHAUSTED": 0,
+          "ERROR": 0
+        },
+        "occupies_race": {
+          "OK": 160,
+          "EXPECTED_CONFLICT": 0,
+          "BUSY_EXHAUSTED": 0,
+          "ERROR": 0
+        }
+      },
+      "sqlite_busy_trigger_count": 0,
+      "retries_used": 0,
+      "ops_hitting_busy": 0,
+      "retry_recovered_ops": 0,
+      "busy_exhausted_ops": 0,
+      "retry_success_rate": 1.0,
+      "contested_slots_total": 20,
+      "occupies_race_succeeded": 160,
+      "occupies_race_blocked_conflict": 0,
+      "sample_errors": [],
+      "post_verification": {
+        "pragma_integrity_check": "ok",
+        "audit_chain_valid": true,
+        "audit_chain_reason": "OK",
+        "audit_total_entries": 701,
+        "audit_head_seq": 701,
+        "audit_head_hash": "e3c199117139aeb1b171d8d2ded9b19336daa93bf3c2ff13c27b0b609c56be9b",
+        "state_hash": "5c2e2704344201b724b772f7f09a7a5c8ccd744f57ad79d22a53e3022b454ddc",
+        "ax02_overlap_violation_count": 560,
+        "ax02_violated_fp_slots": 10,
+        "ax02_violated_phys_slots": 10,
+        "ax02_overlap_samples": [
+          {
+            "occ_a": "OCC-RACE-FP-000-W0",
+            "occ_b": "OCC-RACE-FP-000-W1",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W0",
+            "phys_b": "PHYS-RACE-FP-000-W1",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W0",
+            "occ_b": "OCC-RACE-FP-000-W2",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W0",
+            "phys_b": "PHYS-RACE-FP-000-W2",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W0",
+            "occ_b": "OCC-RACE-FP-000-W3",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W0",
+            "phys_b": "PHYS-RACE-FP-000-W3",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W0",
+            "occ_b": "OCC-RACE-FP-000-W4",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W0",
+            "phys_b": "PHYS-RACE-FP-000-W4",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W0",
+            "occ_b": "OCC-RACE-FP-000-W5",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W0",
+            "phys_b": "PHYS-RACE-FP-000-W5",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W0",
+            "occ_b": "OCC-RACE-FP-000-W6",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W0",
+            "phys_b": "PHYS-RACE-FP-000-W6",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W0",
+            "occ_b": "OCC-RACE-FP-000-W7",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W0",
+            "phys_b": "PHYS-RACE-FP-000-W7",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W1",
+            "occ_b": "OCC-RACE-FP-000-W2",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W1",
+            "phys_b": "PHYS-RACE-FP-000-W2",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W1",
+            "occ_b": "OCC-RACE-FP-000-W3",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W1",
+            "phys_b": "PHYS-RACE-FP-000-W3",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W1",
+            "occ_b": "OCC-RACE-FP-000-W4",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W1",
+            "phys_b": "PHYS-RACE-FP-000-W4",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          }
+        ],
+        "table_counts": {
+          "actors": 1,
+          "ueos": 360,
+          "representations": 0,
+          "gran_maps": 0,
+          "occupies": 170,
+          "cfg_snapshots": 0,
+          "assertions": 170,
+          "cae_packages": 0,
+          "impact_edges": 0,
+          "block_set": 0,
+          "historical_ledger": 170,
+          "recalc_ledger": 0,
+          "audit_ledger": 701
+        }
+      }
+    },
+    {
+      "n_procs": 8,
+      "mode": "retry_backoff_only",
+      "wall_time_s": 3.2575,
+      "total_ops": 800,
+      "throughput_ops_per_s": 245.59,
+      "latency_overall_ms": {
+        "count": 800,
+        "min_ms": 0.009,
+        "p50_ms": 7.478,
+        "p95_ms": 73.776,
+        "p99_ms": 181.862,
+        "max_ms": 520.05,
+        "mean_ms": 20.115
+      },
+      "latency_by_op_ms": {
+        "write": {
+          "count": 320,
+          "min_ms": 3.705,
+          "p50_ms": 10.8,
+          "p95_ms": 128.361,
+          "p99_ms": 338.643,
+          "max_ms": 520.05,
+          "mean_ms": 29.085
+        },
+        "read": {
+          "count": 320,
+          "min_ms": 0.009,
+          "p50_ms": 0.03,
+          "p95_ms": 0.065,
+          "p99_ms": 0.124,
+          "max_ms": 0.239,
+          "mean_ms": 0.031
+        },
+        "occupies_race": {
+          "count": 160,
+          "min_ms": 7.836,
+          "p50_ms": 43.553,
+          "p95_ms": 74.921,
+          "p99_ms": 79.129,
+          "max_ms": 87.707,
+          "mean_ms": 42.343
+        }
+      },
+      "outcomes": {
+        "write": {
+          "OK": 320,
+          "EXPECTED_CONFLICT": 0,
+          "BUSY_EXHAUSTED": 0,
+          "ERROR": 0
+        },
+        "read": {
+          "OK": 320,
+          "EXPECTED_CONFLICT": 0,
+          "BUSY_EXHAUSTED": 0,
+          "ERROR": 0
+        },
+        "occupies_race": {
+          "OK": 160,
+          "EXPECTED_CONFLICT": 0,
+          "BUSY_EXHAUSTED": 0,
+          "ERROR": 0
+        }
+      },
+      "sqlite_busy_trigger_count": 0,
+      "retries_used": 0,
+      "ops_hitting_busy": 0,
+      "retry_recovered_ops": 0,
+      "busy_exhausted_ops": 0,
+      "retry_success_rate": 1.0,
+      "contested_slots_total": 20,
+      "occupies_race_succeeded": 160,
+      "occupies_race_blocked_conflict": 0,
+      "sample_errors": [],
+      "post_verification": {
+        "pragma_integrity_check": "ok",
+        "audit_chain_valid": true,
+        "audit_chain_reason": "OK",
+        "audit_total_entries": 701,
+        "audit_head_seq": 701,
+        "audit_head_hash": "bb1bc8b1bf6a8bf33e770a83940d6760f11fe6e1c6a7140501005b437fd34b3a",
+        "state_hash": "067582aa40592cec853b88a30b95b92083a060ce0006e13e7c69385e38c56cad",
+        "ax02_overlap_violation_count": 560,
+        "ax02_violated_fp_slots": 10,
+        "ax02_violated_phys_slots": 10,
+        "ax02_overlap_samples": [
+          {
+            "occ_a": "OCC-RACE-FP-000-W0",
+            "occ_b": "OCC-RACE-FP-000-W1",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W0",
+            "phys_b": "PHYS-RACE-FP-000-W1",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W0",
+            "occ_b": "OCC-RACE-FP-000-W2",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W0",
+            "phys_b": "PHYS-RACE-FP-000-W2",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W0",
+            "occ_b": "OCC-RACE-FP-000-W3",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W0",
+            "phys_b": "PHYS-RACE-FP-000-W3",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W0",
+            "occ_b": "OCC-RACE-FP-000-W4",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W0",
+            "phys_b": "PHYS-RACE-FP-000-W4",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W0",
+            "occ_b": "OCC-RACE-FP-000-W5",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W0",
+            "phys_b": "PHYS-RACE-FP-000-W5",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W0",
+            "occ_b": "OCC-RACE-FP-000-W6",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W0",
+            "phys_b": "PHYS-RACE-FP-000-W6",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W0",
+            "occ_b": "OCC-RACE-FP-000-W7",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W0",
+            "phys_b": "PHYS-RACE-FP-000-W7",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W1",
+            "occ_b": "OCC-RACE-FP-000-W2",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W1",
+            "phys_b": "PHYS-RACE-FP-000-W2",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W1",
+            "occ_b": "OCC-RACE-FP-000-W3",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W1",
+            "phys_b": "PHYS-RACE-FP-000-W3",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          },
+          {
+            "occ_a": "OCC-RACE-FP-000-W1",
+            "occ_b": "OCC-RACE-FP-000-W4",
+            "cfg": "CFG-RACE",
+            "fp_a": "FP-RACE-000",
+            "fp_b": "FP-RACE-000",
+            "phys_a": "PHYS-RACE-FP-000-W1",
+            "phys_b": "PHYS-RACE-FP-000-W4",
+            "a_from": 100,
+            "a_to": 200,
+            "b_from": 100,
+            "b_to": 200
+          }
+        ],
+        "table_counts": {
+          "actors": 1,
+          "ueos": 360,
+          "representations": 0,
+          "gran_maps": 0,
+          "occupies": 170,
+          "cfg_snapshots": 0,
+          "assertions": 170,
+          "cae_packages": 0,
+          "impact_edges": 0,
+          "block_set": 0,
+          "historical_ledger": 170,
+          "recalc_ledger": 0,
+          "audit_ledger": 701
+        }
+      }
+    },
+    {
+      "n_procs": 8,
+      "mode": "retry_plus_immediate_tx",
+      "wall_time_s": 3.096,
+      "total_ops": 800,
+      "throughput_ops_per_s": 258.4,
+      "latency_overall_ms": {
+        "count": 800,
+        "min_ms": 0.01,
+        "p50_ms": 8.512,
+        "p95_ms": 70.603,
+        "p99_ms": 153.71,
+        "max_ms": 579.094,
+        "mean_ms": 19.724
+      },
+      "latency_by_op_ms": {
+        "write": {
+          "count": 320,
+          "min_ms": 3.802,
+          "p50_ms": 13.166,
+          "p95_ms": 111.438,
+          "p99_ms": 317.093,
+          "max_ms": 579.094,
+          "mean_ms": 30.304
+        },
+        "read": {
+          "count": 320,
+          "min_ms": 0.01,
+          "p50_ms": 0.029,
+          "p95_ms": 0.053,
+          "p99_ms": 0.105,
+          "max_ms": 0.132,
+          "mean_ms": 0.029
+        },
+        "occupies_race": {
+          "count": 160,
+          "min_ms": 7.825,
+          "p50_ms": 38.079,
+          "p95_ms": 68.403,
+          "p99_ms": 70.814,
+          "max_ms": 74.069,
+          "mean_ms": 37.951
+        }
+      },
+      "outcomes": {
+        "write": {
+          "OK": 320,
+          "EXPECTED_CONFLICT": 0,
+          "BUSY_EXHAUSTED": 0,
+          "ERROR": 0
+        },
+        "read": {
+          "OK": 320,
+          "EXPECTED_CONFLICT": 0,
+          "BUSY_EXHAUSTED": 0,
+          "ERROR": 0
+        },
+        "occupies_race": {
+          "OK": 20,
+          "EXPECTED_CONFLICT": 140,
+          "BUSY_EXHAUSTED": 0,
+          "ERROR": 0
+        }
+      },
+      "sqlite_busy_trigger_count": 0,
+      "retries_used": 0,
+      "ops_hitting_busy": 0,
+      "retry_recovered_ops": 0,
+      "busy_exhausted_ops": 0,
+      "retry_success_rate": 1.0,
+      "contested_slots_total": 20,
+      "occupies_race_succeeded": 20,
+      "occupies_race_blocked_conflict": 140,
+      "sample_errors": [],
+      "post_verification": {
+        "pragma_integrity_check": "ok",
+        "audit_chain_valid": true,
+        "audit_chain_reason": "OK",
+        "audit_total_entries": 701,
+        "audit_head_seq": 701,
+        "audit_head_hash": "2a10c682eb0104d770d823228c949382ff7ed12ce1a69937de73ebe5fe3a613f",
+        "state_hash": "9a574d518a3fce47a2cbcab76e9b2915e761c4a778db255ac5a030604020872b",
+        "ax02_overlap_violation_count": 0,
+        "ax02_violated_fp_slots": 0,
+        "ax02_violated_phys_slots": 0,
+        "ax02_overlap_samples": [],
+        "table_counts": {
+          "actors": 1,
+          "ueos": 360,
+          "representations": 0,
+          "gran_maps": 0,
+          "occupies": 30,
+          "cfg_snapshots": 0,
+          "assertions": 170,
+          "cae_packages": 0,
+          "impact_edges": 0,
+          "block_set": 140,
+          "historical_ledger": 170,
+          "recalc_ledger": 0,
+          "audit_ledger": 701
+        }
+      }
+    }
+  ],
+  "b2_scale_curve": {
+    "native_r2_api_ingest_probe": [
+      {
+        "target_ueos": 200,
+        "completed_ueos": 200,
+        "completed_writes": 201,
+        "timed_out_at_cutoff_s": false,
+        "cutoff_s": 60.0,
+        "elapsed_s": 0.1528,
+        "first_50_writes_mean_ms": 0.268,
+        "last_50_writes_mean_ms": 1.254,
+        "db_size_kb": 188.0,
+        "wal_size_kb": 0.0,
+        "verify_audit_chain_ms": 4.22,
+        "audit_valid": true
+      },
+      {
+        "target_ueos": 500,
+        "completed_ueos": 500,
+        "completed_writes": 501,
+        "timed_out_at_cutoff_s": false,
+        "cutoff_s": 60.0,
+        "elapsed_s": 0.9116,
+        "first_50_writes_mean_ms": 0.359,
+        "last_50_writes_mean_ms": 3.386,
+        "db_size_kb": 324.0,
+        "wal_size_kb": 0.0,
+        "verify_audit_chain_ms": 10.36,
+        "audit_valid": true
+      },
+      {
+        "target_ueos": 1000,
+        "completed_ueos": 1000,
+        "completed_writes": 1001,
+        "timed_out_at_cutoff_s": false,
+        "cutoff_s": 60.0,
+        "elapsed_s": 3.4445,
+        "first_50_writes_mean_ms": 0.265,
+        "last_50_writes_mean_ms": 6.516,
+        "db_size_kb": 540.0,
+        "wal_size_kb": 0.0,
+        "verify_audit_chain_ms": 22.05,
+        "audit_valid": true
+      },
+      {
+        "target_ueos": 5000,
+        "completed_ueos": 4163,
+        "completed_writes": 4164,
+        "timed_out_at_cutoff_s": true,
+        "cutoff_s": 60.0,
+        "elapsed_s": 60.0211,
+        "first_50_writes_mean_ms": 0.267,
+        "last_50_writes_mean_ms": 28.437,
+        "db_size_kb": 1932.0,
+        "wal_size_kb": 0.0,
+        "verify_audit_chain_ms": 88.93,
+        "audit_valid": true
+      }
+    ],
+    "full_scale_query_and_audit_curve": [
+      {
+        "n_ueos": 1000,
+        "n_pairs": 500,
+        "build_info": {
+          "batch_build_time_s": 0.0891,
+          "db_size_kb": 900.0,
+          "wal_size_kb": 0.0,
+          "total_business_rows": 4001,
+          "audit_entries": 1000
+        },
+        "post_checkpoint_db_size_kb": 900.0,
+        "post_checkpoint_wal_size_kb": 0.0,
+        "checkpoint_result": [
+          0,
+          0,
+          0
+        ],
+        "query_by_cfg_replay_ms": {
+          "count": 60,
+          "min_ms": 0.052,
+          "p50_ms": 0.052,
+          "p95_ms": 0.057,
+          "p99_ms": 0.099,
+          "max_ms": 0.149,
+          "mean_ms": 0.054
+        },
+        "query_occupies_lookup_ms": {
+          "count": 60,
+          "min_ms": 0.039,
+          "p50_ms": 0.039,
+          "p95_ms": 0.04,
+          "p99_ms": 0.055,
+          "max_ms": 0.075,
+          "mean_ms": 0.04
+        },
+        "query_cross_layer_trace_ms": {
+          "count": 60,
+          "min_ms": 7.699,
+          "p50_ms": 7.886,
+          "p95_ms": 8.45,
+          "p99_ms": 9.339,
+          "max_ms": 9.369,
+          "mean_ms": 7.982
+        },
+        "verify_audit_chain_ms": {
+          "count": 5,
+          "min_ms": 62.519,
+          "p50_ms": 62.829,
+          "p95_ms": 96.806,
+          "p99_ms": 103.426,
+          "max_ms": 105.081,
+          "mean_ms": 71.376
+        },
+        "compute_state_hash_only_ms": {
+          "count": 5,
+          "min_ms": 47.984,
+          "p50_ms": 48.481,
+          "p95_ms": 48.707,
+          "p99_ms": 48.732,
+          "max_ms": 48.739,
+          "mean_ms": 48.405
+        },
+        "verify_audit_chain_valid": true,
+        "verify_ms_per_1k_ueos": 71.376
+      },
+      {
+        "n_ueos": 5000,
+        "n_pairs": 2500,
+        "build_info": {
+          "batch_build_time_s": 0.4439,
+          "db_size_kb": 4060.0,
+          "wal_size_kb": 0.0,
+          "total_business_rows": 20001,
+          "audit_entries": 5000
+        },
+        "post_checkpoint_db_size_kb": 4060.0,
+        "post_checkpoint_wal_size_kb": 0.0,
+        "checkpoint_result": [
+          0,
+          0,
+          0
+        ],
+        "query_by_cfg_replay_ms": {
+          "count": 60,
+          "min_ms": 0.155,
+          "p50_ms": 0.157,
+          "p95_ms": 0.16,
+          "p99_ms": 0.261,
+          "max_ms": 0.392,
+          "mean_ms": 0.161
+        },
+        "query_occupies_lookup_ms": {
+          "count": 60,
+          "min_ms": 0.165,
+          "p50_ms": 0.166,
+          "p95_ms": 0.181,
+          "p99_ms": 0.235,
+          "max_ms": 0.253,
+          "mean_ms": 0.169
+        },
+        "query_cross_layer_trace_ms": {
+          "count": 30,
+          "min_ms": 39.497,
+          "p50_ms": 40.043,
+          "p95_ms": 42.875,
+          "p99_ms": 44.159,
+          "max_ms": 44.517,
+          "mean_ms": 40.642
+        },
+        "verify_audit_chain_ms": {
+          "count": 5,
+          "min_ms": 317.133,
+          "p50_ms": 319.334,
+          "p95_ms": 324.884,
+          "p99_ms": 325.719,
+          "max_ms": 325.927,
+          "mean_ms": 320.45
+        },
+        "compute_state_hash_only_ms": {
+          "count": 5,
+          "min_ms": 243.48,
+          "p50_ms": 244.927,
+          "p95_ms": 248.423,
+          "p99_ms": 248.949,
+          "max_ms": 249.081,
+          "mean_ms": 245.627
+        },
+        "verify_audit_chain_valid": true,
+        "verify_ms_per_1k_ueos": 64.09
+      },
+      {
+        "n_ueos": 10000,
+        "n_pairs": 5000,
+        "build_info": {
+          "batch_build_time_s": 0.884,
+          "db_size_kb": 8016.0,
+          "wal_size_kb": 0.0,
+          "total_business_rows": 40001,
+          "audit_entries": 10000
+        },
+        "post_checkpoint_db_size_kb": 8016.0,
+        "post_checkpoint_wal_size_kb": 0.0,
+        "checkpoint_result": [
+          0,
+          0,
+          0
+        ],
+        "query_by_cfg_replay_ms": {
+          "count": 60,
+          "min_ms": 0.286,
+          "p50_ms": 0.295,
+          "p95_ms": 0.313,
+          "p99_ms": 0.477,
+          "max_ms": 0.708,
+          "mean_ms": 0.303
+        },
+        "query_occupies_lookup_ms": {
+          "count": 60,
+          "min_ms": 0.32,
+          "p50_ms": 0.322,
+          "p95_ms": 0.339,
+          "p99_ms": 0.404,
+          "max_ms": 0.47,
+          "mean_ms": 0.327
+        },
+        "query_cross_layer_trace_ms": {
+          "count": 30,
+          "min_ms": 80.352,
+          "p50_ms": 82.589,
+          "p95_ms": 85.947,
+          "p99_ms": 86.584,
+          "max_ms": 86.674,
+          "mean_ms": 82.692
+        },
+        "verify_audit_chain_ms": {
+          "count": 5,
+          "min_ms": 631.521,
+          "p50_ms": 636.448,
+          "p95_ms": 706.486,
+          "p99_ms": 720.095,
+          "max_ms": 723.497,
+          "mean_ms": 653.155
+        },
+        "compute_state_hash_only_ms": {
+          "count": 5,
+          "min_ms": 486.76,
+          "p50_ms": 491.732,
+          "p95_ms": 501.699,
+          "p99_ms": 503.522,
+          "max_ms": 503.978,
+          "mean_ms": 492.396
+        },
+        "verify_audit_chain_valid": true,
+        "verify_ms_per_1k_ueos": 65.316
+      }
+    ]
+  },
+  "b3_checkpoint_and_rollback": {
+    "wal_checkpoint_truncate": {
+      "before_files": {
+        "db_bytes": 4096,
+        "wal_bytes": 3135352,
+        "shm_bytes": 32768
+      },
+      "after_files": {
+        "db_bytes": 196608,
+        "wal_bytes": 0,
+        "shm_bytes": 32768
+      },
+      "checkpoint_ms": 6.472,
+      "checkpoint_pragma_result": {
+        "busy": 0,
+        "log_frames": 0,
+        "checkpointed_frames": 0
+      },
+      "before_state_hash": "4d5a2a224227ff5233932621435f21392146c0d0f0c2fe64a42c08f03fd1c073",
+      "after_state_hash": "4d5a2a224227ff5233932621435f21392146c0d0f0c2fe64a42c08f03fd1c073",
+      "after_reopen_integrity": "ok",
+      "after_reopen_audit_valid": true,
+      "consistent": true
+    },
+    "rollback_recovery": {
+      "pre_state_hash": "4d5a2a224227ff5233932621435f21392146c0d0f0c2fe64a42c08f03fd1c073",
+      "pre_head_seq": 161,
+      "pre_table_counts": {
+        "actors": 1,
+        "ueos": 80,
+        "representations": 0,
+        "gran_maps": 0,
+        "occupies": 40,
+        "cfg_snapshots": 0,
+        "assertions": 40,
+        "cae_packages": 0,
+        "impact_edges": 0,
+        "block_set": 0,
+        "historical_ledger": 40,
+        "recalc_ledger": 0,
+        "audit_ledger": 161
+      },
+      "scenario_1_explicit_mid_tx_rollback": {
+        "exception_caught": true,
+        "post_state_hash": "4d5a2a224227ff5233932621435f21392146c0d0f0c2fe64a42c08f03fd1c073",
+        "post_audit_valid": true,
+        "zero_drift": true
+      },
+      "scenario_2_uncommitted_abrupt_close": {
+        "post_state_hash": "4d5a2a224227ff5233932621435f21392146c0d0f0c2fe64a42c08f03fd1c073",
+        "post_audit_valid": true,
+        "zero_drift": true
+      },
+      "scenario_3_api_rejection_rollback": {
+        "api_errors_caught": 2,
+        "post_state_hash": "4d5a2a224227ff5233932621435f21392146c0d0f0c2fe64a42c08f03fd1c073",
+        "post_audit_valid": true,
+        "zero_drift": true
+      },
+      "all_scenarios_zero_drift": true
+    }
+  },
+  "r2_readonly_integrity_check": {
+    "r2_sha256sums_sha256": "51e451523e6a0de23b2a2269d3006dca3ff7b638c9674992aa9b75754d4931ae",
+    "expected_r2_sha256sums_sha256": "51e451523e6a0de23b2a2269d3006dca3ff7b638c9674992aa9b75754d4931ae",
+    "r2_sha256sums_match": true,
+    "r2_files_verified_ok": 24,
+    "r2_check_returncode": 0,
+    "r2_pycache_count": 0,
+    "r2_pycache_paths": []
+  }
+}

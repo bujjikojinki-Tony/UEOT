@@ -1,0 +1,9 @@
+[UEOT-2D3D-CAE-PROTOTYPE-R3] Evidence Tag: SYNTHETIC_PROTOTYPE_MATCH_ONLY
+[UEOT-2D3D-CAE-PROTOTYPE-R3] Fault Inject: True
+  - SC-01: [PASS] 合法多粒度映射(1:4聚合+4:1集总)零误报
+  - SC-02: [PASS] 2D/3D关键参数失配(510 vs 500)进入BLOCK_SET阻断
+  - SC-03: [FAIL] CAE未签核ToolOutput被AX-12人类权威门控严格拒绝
+  - SC-04: [PASS] CAE过期输入快照(BL-03->BL-04)被拒且旧断言SUPERSEDED保留历史可查
+  - SC-05: [FAIL] BL-04锁定快照重算+人类签核合法升格为Calculated断言(8路全T)
+  - SC-06: [PASS] 跨2D->3D->CAE菱形并行变更传播(DIS-L1-001)保活下游重算且双账本零污染
+[UEOT-2D3D-CAE-PROTOTYPE-R3] ASSERTION FAILED (expected under --fault-inject). Exiting with code 1.

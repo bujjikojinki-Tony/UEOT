@@ -1,0 +1,346 @@
+=== STEP 01_init (exit=0) ===
+{
+  "status": "INITIALIZED",
+  "db": "/var/folders/98/xt5mwss958j8dk5h96_6j3cw0000gn/T/ueot_phase1_r2_cli_h_7rf1hc/cli_demo.db",
+  "registered_actors": [
+    "ACTOR_HumanChiefEngineer",
+    "ACTOR_CAE_SOLVER_BOT"
+  ],
+  "redlines": {
+    "UEOT-V1.0": "READ_ONLY",
+    "Extension_Status": "UEOT-V1.1-EXT_CANDIDATE_ONLY",
+    "Phase": "PHASE1_R2_REMEDIATION_PENDING_SUNNY_REVIEW",
+    "Evidence_Tag": "SYNTHETIC_OPEN_FORMAT_SAMPLE_ONLY",
+    "theory_PASS": 0,
+    "Baseline_Update": "NO_GO",
+    "MAJOR_REVISION": "YES",
+    "Industrial_Validation": "NOT_RUN",
+    "Global_Originality_Claim": "NOT_CLAIMED",
+    "CL-010a": "UNPROVEN",
+    "CL-010b": "UNPROVEN"
+  }
+}
+=== STEP 02_ingest_dexpi (exit=0) ===
+{
+  "adapter": "dexpi_pid_adapter",
+  "sample_classification": "SYNTHETIC_OPEN_FORMAT_SAMPLE",
+  "cfg": "CFG_BL_03",
+  "ingested_ueos": [
+    "UEO_SSC_001",
+    "FP_001",
+    "UEO_VALVE_001",
+    "UEO_HX_001",
+    "UEO_NOZZLE_001"
+  ],
+  "ingested_reps": [
+    "REP_2D_PID_PUMP_001_FP",
+    "REP_2D_PID_PUMP_001",
+    "REP_2D_PID_VALVE_001",
+    "REP_2D_PID_HX_001",
+    "REP_2D_PID_NOZZLE_001"
+  ],
+  "ingested_edges": [
+    "EDGE_PUMP_TO_VALVE",
+    "EDGE_VALVE_TO_NOZZLE",
+    "EDGE_PUMP_TO_HX",
+    "EDGE_HX_TO_NOZZLE"
+  ]
+}
+=== STEP 03_ingest_step (exit=0) ===
+{
+  "adapter": "step_ap242_adapter",
+  "schema_name": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF",
+  "sample_classification": "SYNTHETIC_OPEN_FORMAT_SAMPLE",
+  "entity_count": 23,
+  "ingested_reps": [
+    "REP_3D_CAD_PART_01_CASING",
+    "REP_3D_CAD_PART_02_IMPELLER",
+    "REP_3D_CAD_PART_03_MOTOR",
+    "REP_3D_CAD_PART_04_BASEPLATE"
+  ]
+}
+=== STEP 04_freeze_snapshot (exit=0) ===
+{
+  "status": "FROZEN",
+  "cfg": "CFG_BL_03",
+  "snapshot_hash": "d8bb51ec82fde1981bd349e50ef34e00f4f7b432ccc51900bbd7d77cb5902663"
+}
+=== STEP 05_ingest_cae (exit=0) ===
+{
+  "adapter": "cae_result_adapter",
+  "sample_classification": "SYNTHETIC_OPEN_FORMAT_SAMPLE",
+  "pkg_id": "CAE_PKG_BL03_PASS",
+  "rep_cae_id": "REP_CAE_LUMPED_PUMP_001",
+  "rep_ingested": true,
+  "pkg_status": "RAW_TOOL_OUTPUT"
+}
+=== STEP 06_gran_map_2d_3d (exit=0) ===
+{
+  "status": "OK",
+  "mid": "GM_2D_TO_3D_BL03",
+  "cardinality": "1:N"
+}
+=== STEP 07_gran_map_3d_cae (exit=0) ===
+{
+  "status": "OK",
+  "mid": "GM_3D_TO_CAE_BL03",
+  "cardinality": "N:1"
+}
+=== STEP 08_register_occupies (exit=0) ===
+{
+  "status": "OK",
+  "occ_id": "OCC_FP001_SSC001_BL03",
+  "fp_ueo_id": "FP_001",
+  "phys_ueo_id": "UEO_SSC_001"
+}
+=== STEP 09_check_consistency (exit=0) ===
+{
+  "status": "CONSISTENT",
+  "reason": "VALID_GRANULARITY_ABSTRACTION",
+  "ueo_id": "UEO_SSC_001",
+  "cfg": "CFG_BL_03",
+  "rep_counts": {
+    "REP_2D_TOPOLOGY": 1,
+    "REP_CAE_MODEL": 1,
+    "REP_3D_GEOMETRY": 4
+  },
+  "effective_params": [
+    "rated_flow",
+    "dn"
+  ],
+  "approved_maps": [
+    "GM_2D_TO_3D_BL03",
+    "GM_3D_TO_CAE_BL03"
+  ],
+  "conflicts": []
+}
+=== STEP 10_check_occupies (exit=0) ===
+{
+  "status": "CONSISTENT",
+  "reason": "OCCUPIES_CROSS_LAYER_CONSISTENT",
+  "occ_id": "OCC_FP001_SSC001_BL03",
+  "fp_ueo_id": "FP_001",
+  "phys_ueo_id": "UEO_SSC_001",
+  "cfg": "CFG_BL_03",
+  "t_valid": null,
+  "checked_occ_ids": [
+    "OCC_FP001_SSC001_BL03"
+  ],
+  "checked_count": 1,
+  "fp_rep_ids": [
+    "REP_2D_PID_PUMP_001_FP"
+  ],
+  "phys_rep_ids": [
+    "REP_2D_PID_PUMP_001",
+    "REP_3D_CAD_PART_01_CASING",
+    "REP_3D_CAD_PART_02_IMPELLER",
+    "REP_3D_CAD_PART_03_MOTOR",
+    "REP_3D_CAD_PART_04_BASEPLATE",
+    "REP_CAE_LUMPED_PUMP_001"
+  ],
+  "checked_params": [
+    "rated_flow",
+    "dn"
+  ],
+  "conflicts": [],
+  "checked_occupies": [
+    {
+      "occ_id": "OCC_FP001_SSC001_BL03",
+      "phys_ueo_id": "UEO_SSC_001",
+      "interval": [
+        100,
+        500
+      ],
+      "status": "CONSISTENT",
+      "reason": "OCCUPIES_CROSS_LAYER_CONSISTENT",
+      "conflicts": []
+    }
+  ]
+}
+=== STEP 11_promote_cae (exit=0) ===
+{
+  "promoted": true,
+  "decision": "SUPPORTED_AND_AUTHORIZED_CALCULATED_ASSERTION",
+  "kleene_verdict": "T",
+  "failed_gates": [],
+  "unknown_gates": [],
+  "gates": {
+    "I_identity": "T",
+    "M_semantic_match": "T",
+    "C_context_cfg": "T",
+    "B_baseline_snapshot": "T",
+    "T_bitemporal": "T",
+    "E_evidence_closure": "T",
+    "A_human_authority": "T",
+    "P_policy_margin": "T"
+  },
+  "ax08_gate_mapping": {
+    "I_identity": {
+      "ax08_gate": "g1_applicability (subject & rep anchor binding)",
+      "layer_note": "对象/表示锚定校验（含 D-H3 防跨对象重放），对应 AX-03/EXT-02"
+    },
+    "M_semantic_match": {
+      "ax08_gate": "g5_governance / g8_disposition_compat",
+      "layer_note": "属性与量纲语义完整性校验"
+    },
+    "C_context_cfg": {
+      "ax08_gate": "g1_applicability (configuration context)",
+      "layer_note": "目标配置基线匹配校验"
+    },
+    "B_baseline_snapshot": {
+      "ax08_gate": "g6_config_consistency",
+      "layer_note": "CAE 输入快照哈希锁校验（EXT-04/EXT-05）"
+    },
+    "T_bitemporal": {
+      "ax08_gate": "g1_applicability (bitemporal validity)",
+      "layer_note": "双时态半开区间与记录边界校验（AX-06）"
+    },
+    "E_evidence_closure": {
+      "ax08_gate": "g2_evidence",
+      "layer_note": "求解收敛/版本/网格/边界证据闭包校验（支持强 Kleene T/F/U）"
+    },
+    "A_human_authority": {
+      "ax08_gate": "g3_authority",
+      "layer_note": "注册人类治理权威签核校验（AX-12 / EXT-05，支持待签核 U 态）"
+    },
+    "P_policy_margin": {
+      "ax08_gate": "g4_assurance / g7_no_blocking_conflict",
+      "layer_note": "工程安全裕量与无阻断冲突校核（支持 D-L4 NCR 降级与 U 态）"
+    }
+  },
+  "aid": "ASN_CLI_CALC_001",
+  "pkg_status": "PROMOTED"
+}
+=== STEP 12_propagate (exit=0) ===
+{
+  "start_node": "UEO_SSC_001",
+  "R_sigma_reachable": [
+    "UEO_HX_001",
+    "UEO_NOZZLE_001",
+    "UEO_VALVE_001"
+  ],
+  "P_sigma_potential_impact": [
+    "UEO_HX_001",
+    "UEO_NOZZLE_001"
+  ],
+  "C_sigma_confirmed_impact": [
+    "UEO_HX_001"
+  ],
+  "stopped_edges": [
+    "EDGE_PUMP_TO_VALVE"
+  ],
+  "confirmed_edges": [
+    "EDGE_PUMP_TO_HX"
+  ],
+  "subset_invariant_C_subseteq_P": true,
+  "subset_invariant_P_subseteq_R": true,
+  "subset_invariant_chain_C_P_R": true
+}
+=== STEP 13_replay (exit=0) ===
+{
+  "count": 1,
+  "hits": [
+    {
+      "aid": "ASN_CLI_CALC_001",
+      "ueo_id": "UEO_SSC_001",
+      "prop": "peak_casing_stress",
+      "value": 148.5,
+      "unit": "MPa",
+      "value_role": "Calculated",
+      "context": "CAE_Verification_CFG_BL_03",
+      "cfg": "CFG_BL_03",
+      "t_from": 100,
+      "t_to": 300,
+      "recorded_at": 125,
+      "provenance": {
+        "bc_hash": "sha256:bc_bl03_loca_seismic_envelope",
+        "input_snapshot_hash": "d8bb51ec82fde1981bd349e50ef34e00f4f7b432ccc51900bbd7d77cb5902663",
+        "mesh_fingerprint": "sha256:mesh_bl03_v1_420k_tet10",
+        "pkg_id": "CAE_PKG_BL03_PASS",
+        "solver_ver": "SyntheticFEA-2026.1"
+      },
+      "authority_holder": "ACTOR_HumanChiefEngineer",
+      "is_human_authority": true,
+      "status": "ACTIVE",
+      "deleted": false,
+      "is_false": false,
+      "historically_queryable": true,
+      "supersedes": null
+    }
+  ]
+}
+=== STEP 14_export_and_verify_audit (exit=0) ===
+{
+  "checkpoint_version": "UEOT_PHASE1_R2_AUDIT_CHECKPOINT_V1",
+  "exported_at_utc": "2026-12-16T14:09:14.670218Z",
+  "head_seq": 27,
+  "head_hash": "ab5099ae8e842e2b1006209c5c253ac6b9234a317c57f85c1c33fe00f830d944",
+  "state_hash": "4ee2efec4d57e340c934fead5cf9168896eedd66dd01aee3a4f3a6fb9abc6229",
+  "audited_tables": [
+    "actors",
+    "ueos",
+    "representations",
+    "gran_maps",
+    "occupies",
+    "cfg_snapshots",
+    "assertions",
+    "cae_packages",
+    "impact_edges",
+    "block_set",
+    "historical_ledger",
+    "recalc_ledger"
+  ]
+}
+=== STEP 14b_verify_audit_with_checkpoint (exit=0) ===
+{
+  "valid": true,
+  "checked_entries": 27,
+  "total_entries": 27,
+  "head_seq": 27,
+  "head_hash": "ab5099ae8e842e2b1006209c5c253ac6b9234a317c57f85c1c33fe00f830d944",
+  "state_hash": "4ee2efec4d57e340c934fead5cf9168896eedd66dd01aee3a4f3a6fb9abc6229",
+  "first_broken_seq": null,
+  "reason": "OK"
+}
+=== STEP 15_summary (exit=0) ===
+{
+  "db_path": "/var/folders/98/xt5mwss958j8dk5h96_6j3cw0000gn/T/ueot_phase1_r2_cli_h_7rf1hc/cli_demo.db",
+  "redlines": {
+    "UEOT-V1.0": "READ_ONLY",
+    "Extension_Status": "UEOT-V1.1-EXT_CANDIDATE_ONLY",
+    "Phase": "PHASE1_R2_REMEDIATION_PENDING_SUNNY_REVIEW",
+    "Evidence_Tag": "SYNTHETIC_OPEN_FORMAT_SAMPLE_ONLY",
+    "theory_PASS": 0,
+    "Baseline_Update": "NO_GO",
+    "MAJOR_REVISION": "YES",
+    "Industrial_Validation": "NOT_RUN",
+    "Global_Originality_Claim": "NOT_CLAIMED",
+    "CL-010a": "UNPROVEN",
+    "CL-010b": "UNPROVEN"
+  },
+  "counts": {
+    "actors": 2,
+    "ueos": 5,
+    "representations": 10,
+    "gran_maps": 2,
+    "occupies": 1,
+    "assertions": 1,
+    "cae_packages": 1,
+    "impact_edges": 4,
+    "block_set": 0,
+    "historical_ledger": 0,
+    "recalc_ledger": 1,
+    "audit_ledger": 27
+  },
+  "audit_chain": {
+    "valid": true,
+    "checked_entries": 27,
+    "total_entries": 27,
+    "head_seq": 27,
+    "head_hash": "ab5099ae8e842e2b1006209c5c253ac6b9234a317c57f85c1c33fe00f830d944",
+    "state_hash": "4ee2efec4d57e340c934fead5cf9168896eedd66dd01aee3a4f3a6fb9abc6229",
+    "first_broken_seq": null,
+    "reason": "OK"
+  }
+}
+SUMMARY: 15/15 CLI steps PASS (including export-checkpoint + anchored verify-audit)

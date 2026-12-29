@@ -1,0 +1,84 @@
+{
+  "suite": "UEOT_PHASE1_R2_REMEDIATION",
+  "evidence_tag": "SYNTHETIC_OPEN_FORMAT_SAMPLE_ONLY",
+  "redlines": {
+    "UEOT-V1.0": "READ_ONLY",
+    "Extension_Status": "UEOT-V1.1-EXT_CANDIDATE_ONLY",
+    "Phase": "PHASE2_SUBMITTED_PENDING_SUNNY_INDEPENDENT_REVIEW",
+    "Evidence_Tag": "SYNTHETIC_OPEN_FORMAT_SAMPLE_ONLY",
+    "theory_PASS": 0,
+    "Baseline_Update": "NO_GO",
+    "Current_Verdict": "MAJOR_REVISION / NO_GO",
+    "MAJOR_REVISION": "YES",
+    "Industrial_Validation": "NOT_RUN",
+    "Global_Originality_Claim": "NOT_CLAIMED",
+    "CL-010a": "UNPROVEN",
+    "CL-010b": "UNPROVEN"
+  },
+  "all_passed": true,
+  "passed_count": 6,
+  "total_count": 6,
+  "tests": {
+    "T-R2-H1a": {
+      "title": "P1-H1: Direct UPDATE/INSERT/DELETE on business tables detected as INVALID",
+      "passed": true,
+      "detail": {
+        "assertions_update_detected": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED",
+        "cfg_snapshots_update_detected": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED",
+        "ueos_insert_detected": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED",
+        "impact_edges_delete_detected": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED"
+      }
+    },
+    "T-R2-H1b": {
+      "title": "P1-H1: Audit tail DELETE, wipe & external checkpoint joint-rollback detection",
+      "passed": true,
+      "detail": {
+        "tail_delete_in_db_detected": "BUSINESS_STATE_HASH_MISMATCH_OR_AUDIT_TAIL_TRUNCATED",
+        "audit_wipe_detected": "UNAUDITED_BUSINESS_STATE_OR_AUDIT_WIPED",
+        "joint_rollback_detected_by_min_seq": "AUDIT_TAIL_TRUNCATED_BELOW_MIN_SEQ:expected_at_least_24_got_23",
+        "joint_rollback_detected_by_head_hash": "EXTERNAL_CHECKPOINT_HEAD_HASH_MISMATCH"
+      }
+    },
+    "T-R2-M1": {
+      "title": "P1-M1: Well-formed empty DEXPI/STEP files fail-closed with ValueError",
+      "passed": true,
+      "detail": {
+        "all_6_empty_wellformed_cases_rejected": true
+      }
+    },
+    "T-R2-M2": {
+      "title": "P1-M2: occupies cross-layer check (t_valid=None) traverses ALL active links",
+      "passed": true,
+      "detail": {
+        "t_valid_150": "CONSISTENT",
+        "t_valid_none_status": "BLOCK_SET",
+        "checked_occ_ids": [
+          "OCC_01_GOOD",
+          "OCC_02_BAD"
+        ],
+        "failed_occ_ids": [
+          "OCC_02_BAD"
+        ]
+      }
+    },
+    "T-R2-M3": {
+      "title": "P1-M3: promote_cae_output single-transaction atomicity (PROMOTED & NCR)",
+      "passed": true,
+      "detail": {
+        "promoted_rollback_then_retry": "PASS",
+        "ncr_rollback_then_retry": "PASS"
+      }
+    },
+    "T-R2-L1": {
+      "title": "P1-L1: HTTP API malformed/non-object JSON returns 400 + checkpoint endpoints",
+      "passed": true,
+      "detail": {
+        "malformed_json_status": 400,
+        "array_json_status": 400,
+        "string_json_status": 400,
+        "duplicate_actor_conflict_status": 409,
+        "checkpoint_endpoint_status": 200
+      }
+    }
+  }
+}

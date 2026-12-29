@@ -1,0 +1,32 @@
+'UEOT.thm_ext01_rep_class_disjoint' does not depend on any axioms
+'UEOT.thm_ext01_representation_record_disjoint' does not depend on any axioms
+'UEOT.thm_ext02_no_cross_object_replay' does not depend on any axioms
+'UEOT.thm_ext02_promoted_subject_matches_package' does not depend on any axioms
+'UEOT.thm_ext07_cardinality_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UEOT.thm_l4l4_granmap_requires_human_authority' does not depend on any axioms
+'UEOT.thm_ext03_mismatch_forces_block' does not depend on any axioms
+'UEOT.thm_l4l2_missing_param_blocks' does not depend on any axioms
+'UEOT.Kleene3.thm_kleene_and_comm' depends on axioms: [propext, Classical.choice]
+'UEOT.Kleene3.thm_kleene_and_assoc' depends on axioms: [propext, Classical.choice]
+'UEOT.Kleene3.thm_kleene_and_false_dom_left' depends on axioms: [propext, Classical.choice]
+'UEOT.Kleene3.thm_kleene_and_false_dom_right' depends on axioms: [propext, Classical.choice]
+'UEOT.Kleene3.thm_kleene_and_eq_T_iff' depends on axioms: [propext, Classical.choice]
+'UEOT.Kleene3.thm_kleene_list_eq_T_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UEOT.Kleene3.thm_kleene_list_unknown_not_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UEOT.thm_l4l1_empty_gates_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UEOT.thm_ext05_promotion_requires_human_and_fresh_snapshot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UEOT.thm_dl4_margin_fail_blocks_calculated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UEOT.thm_dl5_unknown_gate_blocks_promotion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UEOT.thm_bitemporal_no_lookahead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UEOT.thm_active_non_overlap' does not depend on any axioms
+'UEOT.thm_l4r2l1_deleted_not_queryable' does not depend on any axioms
+'UEOT.thm_ax09_supersede_preserves_history' depends on axioms: [propext, Quot.sound]
+'UEOT.thm_v05_no_historical_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UEOT.thm_confirmed_subset_potential' does not depend on any axioms
+'UEOT.thm_potential_subset_reachable' does not depend on any axioms
+'UEOT.thm_parallel_bypass_preserved' depends on axioms: [propext]
+'UEOT.thm_parallel_bypass_preserved_edge' depends on axioms: [propext]
+'UEOT.thm_cut_set_blocks_impact' depends on axioms: [propext]
+'UEOT.thm_stop_endpoint_blocks_propagation' depends on axioms: [propext]
+'UEOT.thm_stopped_edge_blocks_propagation' depends on axioms: [propext]
+'UEOT.thm_model_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
